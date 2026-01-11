@@ -1,17 +1,35 @@
-import { Table, TableHeader, TableBody, TableColumn, TableRow, TableCell, Avatar } from '@nextui-org/react';
-import noPic from '@/assets/students/noPic.svg';
-import EditIcon from '@/assets/settings/vuesax/linear/vuesax/linear/user-edit.svg';
-import DarkEditIcon from '@/assets/settings/dark/vuesax/linear/user-edit.svg';
-import { useThemeStore } from '@/stores/ThemeStore';
-import useTranslationStore from '@/stores/LanguageStore';
-import { Link } from 'react-router-dom';
-import { cn } from '@/lib/utils';
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableColumn,
+  TableRow,
+  TableCell,
+  Avatar,
+} from "@nextui-org/react";
+import noPic from "@/assets/students/noPic.svg";
+import EditIcon from "@/assets/settings/vuesax/linear/vuesax/linear/user-edit.svg";
+import DarkEditIcon from "@/assets/settings/dark/vuesax/linear/user-edit.svg";
+import { useThemeStore } from "@/stores/ThemeStore";
+import useTranslationStore from "@/stores/LanguageStore";
 
 type Student = {
   studentId: string;
   imageUrl: string;
   name: string;
   facilityId: string;
+  stage: {
+    name: string;
+  };
+  grade: {
+    name: string;
+  };
+  section: {
+    name: string;
+  };
+  school: {
+    name: string;
+  };
   device: {
     name: string;
   };
@@ -19,79 +37,272 @@ type Student = {
 
 type StudentStackProps = {
   students: Student[];
+  onEditStudent?: (studentId: string) => void;
 };
 
-const StudentsStackViews = ({ students }) => {
+const StudentsStackViews = ({ students, onEditStudent }: StudentStackProps) => {
   const { dark } = useThemeStore();
   const { getTranslation, language } = useTranslationStore();
 
+  const columns = [
+    // { key: "image", label: getTranslation("image") },
+    { key: "username", label: getTranslation("username") },
+    { key: "access_code", label: getTranslation("access_code") },
+    { key: "school", label: getTranslation("school") },
+    { key: "stage", label: getTranslation("stage") },
+    { key: "grade", label: getTranslation("grade") },
+    { key: "section", label: getTranslation("section") },
+    { key: "status", label: getTranslation("status") },
+    { key: "actions", label: getTranslation("actions") },
+  ];
+
+  const handleEdit = (studentId: string) => {
+    if (onEditStudent) {
+      onEditStudent(studentId);
+    }
+  };
+
   return (
-    <Table
-      isHeaderSticky
-      classNames={{
-        base: 'rounded-none',
-        wrapper: 'rounded-none bg-transparent shadow-none',
-        table: 'rounded-none',
-        tr: 'rounded-none bg-white dark:bg-[#252A33] text-center border-b border-[#292d32]/50',
-        thead: 'rounded-none w-full border-b border-white dark:border-[#77777782]',
-        th: 'text-[#292D32] bg-[#52d969]/[0.12] dark:bg-[#1F2329] dark:text-white border-b border-black/25 rounded-none py-5 h-[41px] text-center',
-        sortIcon: 'rounded-none',
-      }}
-      style={{
-        direction: language === 'ar' ? 'rtl' : 'ltr',
-      }}
+    <div
+      className="
+        w-full
+        bg-white/70 dark:bg-[#1e2330]/80
+        backdrop-blur-xl
+        rounded-2xl
+        border border-gray-200/50 dark:border-gray-700/30
+        overflow-hidden
+        shadow-sm
+      "
     >
-      <TableHeader className="bg-primary text-white rounded-none">
-        <TableColumn className="rounded-none">{getTranslation('image')}</TableColumn>
-        <TableColumn>{getTranslation('username')}</TableColumn>
-        <TableColumn>{getTranslation('access_code')}</TableColumn>
-        <TableColumn>{getTranslation('status')}</TableColumn>
-        <TableColumn>{getTranslation('edit')}</TableColumn>
-      </TableHeader>
+      <Table
+        isHeaderSticky
+        classNames={{
+          base: "rounded-none",
+          wrapper: "rounded-none bg-transparent shadow-none p-0",
+          table: "rounded-none",
+          tr: `
+            bg-white/50 dark:bg-[#1e2330]/50 
+            hover:bg-primary/5 dark:hover:bg-primary/10 
+            transition-colors duration-200 
+            border-b border-gray-100 dark:border-gray-800
+          `,
+          thead: "rounded-none",
+          th: `
+            bg-gradient-to-b from-primary/10 via-primary/5 to-transparent
+            dark:from-primary/20 dark:via-primary/10 dark:to-transparent
+            font-bold text-xs uppercase tracking-wider
+            text-gray-700 dark:text-gray-200
+            border-b-2 border-primary/30 dark:border-primary/40
+            py-5 text-start
+          `,
+          sortIcon: "rounded-none",
+        }}
+        style={{
+          direction: language === "ar" ? "rtl" : "ltr",
+        }}
+      >
+        <TableHeader>
+          {columns.map((column, index) => (
+            <TableColumn
+              key={column.key}
+              className={`
+                relative
+                ${index === 0 ? "rounded-tl-2xl" : ""}
+                ${index === columns.length - 1 ? "rounded-tr-2xl" : ""}
+              `}
+            >
+              <span className="relative inline-flex items-center justify-center">
+                <span className="relative z-10">{column.label}</span>
+              </span>
+            </TableColumn>
+          ))}
+        </TableHeader>
 
-      <TableBody>
-        {students.map((student, index) => (
-          <TableRow key={index}>
-            <TableCell className="flex items-center justify-center">
-              <div className="w-12 h-12 bg-[#F6F6F6] rounded-full flex items-center justify-center">
-                {student.imageUrl ? (
-                  <Avatar className="w-full h-full" src={`${import.meta.env.VITE_API_URL}${student.imageUrl}`} fallback={noPic} />
-                ) : (
-                  <img src={noPic} alt="" />
-                )}
-              </div>
-            </TableCell>
-            <TableCell>
-              <span className="text-text-black dark:text-white text-sm font-bold">{student.name}</span>
-            </TableCell>
-            <TableCell>
-              <div className="flex items-center justify-center text-xs font-semibold text-primary">
-                <span className="">{student.facilityId}</span>
-                <span>#</span>
-              </div>
-            </TableCell>
-            <TableCell className=" w-full flex items-center justify-center pb-5">
-              <div className={`  w-[60px] h-[26px] ${student.device?.name ? "bg-primary" : "bg-disconnected-gradient"} rounded flex flex-row-reverse items-center justify-center gap-x-[4px]`}>
-                <div className="w-[6px] h-[6px] rounded-full bg-white mt-[2px]" />
-                <span className="text-white text-[8px]">
-                  {student.device?.name ? getTranslation('connected-now') : getTranslation('disconnected')}
+        <TableBody
+          emptyContent={
+            <div className="py-16 text-gray-400 text-center">
+              <svg
+                className="w-16 h-16 mx-auto mb-4 opacity-40"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                />
+              </svg>
+              <p className="text-sm font-medium">No students found</p>
+            </div>
+          }
+        >
+          {students.map((student, index) => (
+            <TableRow key={student.studentId || index}>
+              {/* Avatar */}
+              {/* <TableCell>
+                <div className="flex items-center justify-center">
+                  <div
+                    className={`
+                      w-12 h-12 rounded-xl
+                      bg-gradient-to-br from-gray-100 to-gray-50
+                      dark:from-gray-700 dark:to-gray-800
+                      flex items-center justify-center
+                      ring-2 ring-offset-2 ring-offset-white dark:ring-offset-[#1e2330]
+                      transition-all duration-300
+                      ${
+                        student.device?.name
+                          ? "ring-primary/50"
+                          : "ring-gray-200 dark:ring-gray-600"
+                      }
+                    `}
+                  >
+                    {student.imageUrl ? (
+                      <Avatar
+                        className="w-full h-full rounded-xl"
+                        radius="sm"
+                        src={`${import.meta.env.VITE_API_URL}${
+                          student.imageUrl
+                        }`}
+                        fallback={
+                          <img
+                            src={noPic}
+                            alt=""
+                            className="w-6 h-6 opacity-50"
+                          />
+                        }
+                      />
+                    ) : (
+                      <img src={noPic} alt="" className="w-6 h-6 opacity-50" />
+                    )}
+                  </div>
+                </div>
+              </TableCell> */}
+
+              {/* Name */}
+              <TableCell>
+                <span className="text-gray-800 dark:text-white text-sm font-semibold">
+                  {student.name}
                 </span>
-              </div>
-            </TableCell>
+              </TableCell>
 
-            <TableCell className="relative">
-              <div className={cn("absolute top-[40%] ",
-                language === 'ar' ? 'right-[30%]' : 'left-[40%]',
-              )}>
-                <Link to={`/students/update/${student.studentId}`}>
-                  <img src={dark ? DarkEditIcon : EditIcon} alt="" />
-                </Link>
-              </div>
-            </TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+              {/* Access Code */}
+              <TableCell>
+                <div className="flex items-center justify-start">
+                  <span
+                    className="
+                      text-xs font-bold
+                      text-primary
+                      bg-gradient-to-r from-primary/10 to-emerald-500/10
+                      px-3 py-1.5 rounded-lg
+                      border border-primary/20
+                    "
+                  >
+                    #{student.facilityId}
+                  </span>
+                </div>
+              </TableCell>
+              {/* School */}
+              <TableCell>
+                <div className="flex items-center justify-start">
+                  <span>{student?.school?.name || getTranslation("n_a")}</span>
+                </div>
+              </TableCell>
+
+              {/* Stage */}
+              <TableCell>
+                <div className="flex items-center justify-start">
+                  <span>{getTranslation(student?.stage?.name || "n_a")}</span>
+                </div>
+              </TableCell>
+
+              {/* Grade */}
+              <TableCell>
+                <div className="flex items-center justify-start">
+                  <span>{getTranslation(student?.grade?.name || "n_a")}</span>
+                </div>
+              </TableCell>
+
+              {/* Section */}
+              <TableCell>
+                <div className="flex items-center justify-start">
+                  <span>{student?.section?.name || getTranslation("n_a")}</span>
+                </div>
+              </TableCell>
+              {/* Status */}
+              <TableCell>
+                <div className="flex items-center justify-start">
+                  <div
+                    className={`
+                      inline-flex items-center gap-2
+                      px-4 py-2 rounded-xl
+                      text-xs font-bold
+                      transition-all duration-300
+                      ${
+                        student.device?.name
+                          ? "bg-gradient-to-r from-primary to-emerald-400 text-white shadow-lg shadow-primary/25"
+                          : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
+                      }
+                    `}
+                  >
+                    <div
+                      className={`
+                        w-2 h-2 rounded-full
+                        ${
+                          student.device?.name
+                            ? "bg-white animate-pulse"
+                            : "bg-gray-400"
+                        }
+                      `}
+                    />
+                    <span>
+                      {student.device?.name
+                        ? getTranslation("connected-now")
+                        : getTranslation("disconnected")}
+                    </span>
+                  </div>
+                </div>
+              </TableCell>
+
+              
+
+              
+
+              
+
+              {/* Edit */}
+              <TableCell>
+                <div className="flex items-center justify-start">
+                  <button
+                    onClick={() => handleEdit(student.studentId)}
+                    className="
+                      w-10 h-10 rounded-xl
+                      flex items-center justify-center
+                      bg-gradient-to-br from-gray-100 to-gray-50
+                      dark:from-gray-700 dark:to-gray-800
+                      hover:from-primary/20 hover:to-primary/10
+                      dark:hover:from-primary/30 dark:hover:to-primary/20
+                      border border-gray-200/50 dark:border-gray-700/50
+                      hover:border-primary/30
+                      transition-all duration-300
+                      hover:scale-110 hover:shadow-lg hover:shadow-primary/10
+                      group
+                    "
+                  >
+                    <img
+                      src={dark ? DarkEditIcon : EditIcon}
+                      alt="Edit"
+                      className="w-5 h-5 transition-transform duration-300 group-hover:scale-110"
+                    />
+                  </button>
+                </div>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
   );
 };
 

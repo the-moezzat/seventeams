@@ -1,10 +1,2 @@
-.Control-card-bg-dark {
-    background-image: url("../../assets/ControlCard/dark/bg-dark.png");
-}
-
-.Control-card-bg {
-    background-image: url("../../assets//ControlCard/bg-light.png");
-}
-.card{
-    background-color: red;
-}
+/* ControlCard styles - kept for backwards compatibility */
+/* Main styling now uses Tailwind classes */

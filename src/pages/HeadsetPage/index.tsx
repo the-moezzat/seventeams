@@ -16,6 +16,7 @@ import { useDisclosure } from "@nextui-org/react";
 import UploadVideoModal from "./_components/UploadVideoModal";
 import useTranslationStore from "@/stores/LanguageStore";
 import { chemistryOptions, physicsOptions } from "../../data/expermients";
+
 type isImageUploadingState = {
   isImageUploading: boolean | null;
 };
@@ -39,6 +40,9 @@ const dispacth = (
   }
 };
 
+// Check if we're in an Electron environment
+const isElectron = typeof (window as any).ipcRenderer !== 'undefined';
+
 const HeadsetPage = () => {
   const { mac } = useParams<{ mac: string }>();
   const navigate = useNavigate();
@@ -61,7 +65,8 @@ const HeadsetPage = () => {
   } = useDisclosure();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
-  const ipcRenderer = (window as any).ipcRenderer;
+  // Only access ipcRenderer if in Electron environment
+  const ipcRenderer = isElectron ? (window as any).ipcRenderer : null;
 
   const {
     data: device,
@@ -85,7 +90,7 @@ const HeadsetPage = () => {
 
     const handleIPQuery = (snapshot) => {
       const ipInfo = snapshot.val();
-      if (ipInfo !== "get") {
+      if (ipInfo !== "get" && ipcRenderer) {
         ipcRenderer.send("connect", ipInfo);
       }
     };
@@ -93,10 +98,19 @@ const HeadsetPage = () => {
     onValue(deviceQuery, handleDeviceQuery);
     onValue(ipQuery, handleIPQuery);
 
+    // In web mode, don't wait for IPC connection
+    if (!isElectron) {
+      setIsLoading(false);
+      return;
+    }
+
     const connectReplyHandler = (event, arg) => {
       if (arg === "Connected") setIsLoading(false);
     };
-    ipcRenderer.on("connect-reply", connectReplyHandler);
+    
+    if (ipcRenderer) {
+      ipcRenderer.on("connect-reply", connectReplyHandler);
+    }
 
     const timeout = setTimeout(() => {
       if (isLoading) {
@@ -112,6 +126,8 @@ const HeadsetPage = () => {
   }, [mac, isLoading]);
 
   useEffect(() => {
+    if (!ipcRenderer) return;
+    
     ipcRenderer.on("screenshot-reply", (event, arg) => {
       console.log(arg + " " + Date.now());
       setUploadPath(arg);
@@ -192,6 +208,7 @@ const HeadsetPage = () => {
               device={device.deviceByMac}
               dispatchIsImageUpload={dispatchIsImageUpload}
               onOpen={onOpenImage}
+              isElectron={isElectron}
             />
           </div>
           <div className="w-full flex items-center gap-x-4">

@@ -1,148 +1,433 @@
-import React, { useState } from 'react';
-import ControlCard from '@/Components/ControlCard';
-import { Image, Button, Tabs, Tab } from '@nextui-org/react';
-import SearchIcon from '@/assets/Landing/ChooseHeadset/search.png';
-import AddIcon from '@/assets/students/add.svg';
-import UserIcon from '@/assets/students/user.svg';
-import ChooseGrade from './ChooseGrade';
-import ChooseClass from './ChooseClass';
-import GridSelected from '@/assets/students/grid-selected.svg';
-import GridUnSelected from '@/assets/students/grid-unselected.svg';
-import StackSelected from '@/assets/students/stack-selected.svg';
-import StackUnSelected from '@/assets/students/stack-unselected.svg';
-import StudentsStackViews from '@/Components/StudentsView/Stack';
-import StudentsGridView from '@/Components/StudentsView/Grid';
-import { useNavigate } from 'react-router-dom';
-import { getStudents } from '@/graphql/students';
-import { useQuery } from '@apollo/client';
-import Loading from '@/Components/Loading';
-import { useThemeStore } from '@/stores/ThemeStore';
-import useTranslationStore from '@/stores/LanguageStore';
-import { cn } from '@/lib/utils';
+import React, { useState, useCallback, useEffect } from "react";
+import ControlCard from "@/Components/ControlCard";
+import { Image, Button, useDisclosure } from "@nextui-org/react";
+import AddIcon from "@/assets/students/add.svg";
+import UserIcon from "@/assets/students/user.svg";
+import ChooseGrade from "./ChooseGrade";
+import ChooseClass from "./ChooseClass";
+import GridSelected from "@/assets/students/grid-selected.svg";
+import GridUnSelected from "@/assets/students/grid-unselected.svg";
+import StackSelected from "@/assets/students/stack-selected.svg";
+import StackUnSelected from "@/assets/students/stack-unselected.svg";
+import StudentsStackViews from "@/Components/StudentsView/Stack";
+import StudentsGridView from "@/Components/StudentsView/Grid";
+import { GET_STUDENTS_PAGINATED } from "@/graphql/students";
+import { useQuery } from "@apollo/client";
+import Loading from "@/Components/Loading";
+import { useThemeStore } from "@/stores/ThemeStore";
+import useTranslationStore from "@/stores/LanguageStore";
+import CreateStudentModal from "./CreateStudentModal";
+import UpdateStudentModal from "./UpdateStudentModal";
+import { Pagination, SearchInput } from "@/Components/shared";
+import { GET_SECTIONS, GET_STAGES } from "@/graphql/EducationalStructure";
+import SelectFilter from "@/Components/SelectFilter";
+import { GET_SCHOOLS_PAGINATED } from "@/graphql/School";
+
+const PAGE_SIZE = 12;
+
+// Close Icon for clear filter
+const CloseIcon = () => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M18 6L6 18M6 6L18 18"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
 
 const StudentsPage = () => {
   const { language, getTranslation } = useTranslationStore();
-  const { loading, error, data: studentsData } = useQuery(getStudents, { fetchPolicy: 'no-cache' });
-  const [activeTab, setActiveTab] = useState('stack');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedLevel, setSelectedLevel] = useState('');
-  const [selectedClass, setSelectedClass] = useState('');
+  const [activeTab, setActiveTab] = useState("stack");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedLevel, setSelectedLevel] = useState("");
+  const [selectedClass, setSelectedClass] = useState("");
+  const [selectedStudentId, setSelectedStudentId] = useState<string | null>(
+    null
+  );
+  const [selectedStage, setSelectedStage] = useState<string | null>(null);
+  const [selectedGrade, setSelectedGrade] = useState<string | null>(null);
+  const [selectedSchool, setSelectedSchool] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
 
   const { dark } = useThemeStore();
 
-  const handleSearch = (event) => {
-    setSearchQuery(event.target.value.toString().toLowerCase());
+  const { data: stagesData } = useQuery(GET_STAGES);
+  const { data: schoolsData } = useQuery(GET_SCHOOLS_PAGINATED, {
+    variables: {
+      skip: 0,
+      take: 100,
+      search: "",
+      includeDeleted: false,
+    },
+  });
+
+  const schoolsOption =
+    schoolsData?.schools?.items?.map((s: any) => ({
+      value: s.schoolId,
+      label: s.name,
+    })) || [];
+
+  const stages =
+    stagesData?.stages?.items?.map((s: any) => ({
+      value: s.id,
+      label: s.name,
+    })) || [];
+
+  const grades =
+    stagesData?.stages?.items
+      ?.find((s: any) => s.id === selectedStage)
+      ?.grades.map((g: any) => ({
+        value: g.id,
+        label: g.name,
+      })) || [];
+
+  // Modal controls
+  const createModal = useDisclosure();
+  const updateModal = useDisclosure();
+
+  // Server-side paginated query
+  const {
+    loading,
+    error,
+    data: studentsData,
+    refetch,
+  } = useQuery(GET_STUDENTS_PAGINATED, {
+    variables: {
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+      search: searchQuery || undefined,
+      schoolId: selectedSchool || undefined,
+      stageId: selectedStage || undefined,
+      gradeId: selectedGrade || undefined,
+    },
+    fetchPolicy: "cache-and-network",
+  });
+
+  const handleSearchChange = useCallback((value: string) => {
+    setSearchQuery(value);
+    setPage(1); // Reset to first page on search
+  }, []);
+
+  useEffect(() => {
+    setPage(1); // Reset to first page when filters change
+    refetch();
+  }, [selectedSchool, selectedStage, selectedGrade, refetch]);
+
+  // const handleSelectFilterChange = useCallback((value: string) => {
+  //   setPage(1); // Reset to first page on search
+  // }, []);
+
+  const handleEditStudent = (studentId: string) => {
+    setSelectedStudentId(studentId);
+    updateModal.onOpen();
   };
 
-  let students = studentsData?.admin.students || [];
+  const handlePageChange = useCallback((newPage: number) => {
+    setPage(newPage);
+  }, []);
 
-  if (searchQuery) {
-    students = students.filter((student) => {
-      return (
-        student.name.toLowerCase().includes(searchQuery) ||
-        student.facilityId.toString().includes(searchQuery)
-      );
-    });
-  }
+  // Get data from query result
+  const studentsResult = studentsData?.students || {
+    items: [],
+    totalCount: 0,
+    hasMore: false,
+  };
+  let students = studentsResult.items || [];
+  const totalCount = studentsResult.totalCount || 0;
+  const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+
+  // Client-side filtering for level and class (until we have server-side support)
   if (selectedLevel) {
-    students = students.filter((student) => student?.team.name === selectedLevel);
+    students = students.filter(
+      (student: any) => student?.team?.name === selectedLevel
+    );
   }
   if (selectedClass) {
-    students = students.filter((student) => student?.class.number === selectedClass);
+    students = students.filter(
+      (student: any) => student?.class?.number === selectedClass
+    );
   }
+
   const clearFilters = () => {
-    setSelectedLevel('');
-    setSelectedClass('');
+    setSelectedLevel("");
+    setSelectedClass("");
   };
 
-  const navigate = useNavigate();
-
   if (error) console.log(error.message);
-  const isArabic = language === 'ar';
+  const isArabic = language === "ar";
 
   return (
-    <React.Fragment>
-      <ControlCard icon="Students" title={getTranslation('students')} neasted={false} 
-        info='studentPageDescription'
+    <div className="flex flex-col min-h-full">
+      {/* Full-width navbar */}
+      <ControlCard
+        icon="Students"
+        title={getTranslation("students")}
+        neasted={false}
+        info="studentPageDescription"
       />
 
-      <div className='mt-4 flex flex-col gap-y-5'
-        style={{ direction: isArabic ? 'rtl' : 'ltr' }}
+      {/* Content area */}
+      <div
+        className="flex-1 px-6 py-5"
+        style={{ direction: isArabic ? "rtl" : "ltr" }}
       >
-        <div className={cn('h-36 w-full bg-[#F7F9FC] dark:bg-[#252A33] flex justify-between items-center px-7')}>
+        {/* Top action bar */}
+        <div
+          className="
+            w-full
+            bg-white/70 dark:bg-[#1e2330]/80
+            backdrop-blur-xl
+            rounded-2xl
+            border border-gray-200/50 dark:border-gray-700/30
+            p-4
+            flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between
+          "
+        >
+          {/* Add button */}
           <Button
-            className='px-4 h-12 gap-x-4 flex items-center justify-center bg-primary rounded-lg'
-            onPress={() => navigate('/students/create')}
+            className="
+              h-12 px-5 gap-3
+              bg-gradient-to-r from-primary to-emerald-400
+              hover:from-primary hover:to-primary
+              text-white font-semibold
+              rounded-xl
+              shadow-lg shadow-primary/25
+              hover:shadow-xl hover:shadow-primary/30
+              transition-all duration-300
+              hover:scale-[1.02] active:scale-[0.98]
+            "
+            onPress={createModal.onOpen}
           >
-            <Image src={AddIcon} />
-            <span className='text-white text-sm font-bold'>{getTranslation('add_student')}</span>
-            <Image src={UserIcon} />
+            <Image src={AddIcon} width={20} height={20} />
+            <span>{getTranslation("add_student")}</span>
+            <Image src={UserIcon} width={20} height={20} />
           </Button>
 
-          <div className='w-[346px] h-12 bg-[#F0F2F4] dark:bg-[#F0F2F421] rounded-lg px-[18px] gap-x-[10px] flex items-center justify-center'>
-            <input
-              type='text'
-              className='flex-1 bg-transparent text-xs placeholder:text-[#929496] font-medium'
-              placeholder={getTranslation('search')}
-              onChange={handleSearch}
-            />
-            <img src={SearchIcon} alt='' />
-          </div>
+          {/* Search box - now with debounced server-side search */}
+          <SearchInput
+            value={searchQuery}
+            onChange={handleSearchChange}
+            placeholder={getTranslation("search")}
+            loading={loading}
+          />
         </div>
 
-        <div className='flex w-full items-center justify-between '>
-          <div className='flex  items-center gap-x-2 text-text-black dark:text-white'>
-            <h3 className='text-lg font-bold'>{getTranslation('registered_students')}</h3>
-            <span className='text-xs font-medium'>{getTranslation('student_count').replace('{count}', studentsData?.admin.students.length)}</span>
+        {/* Header with filters */}
+        <div className="mt-6 flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between">
+          {/* Title & count */}
+          <div className="flex items-center gap-3">
+            <h2 className="text-xl font-bold text-gray-800 dark:text-white">
+              {getTranslation("registered_students")}
+            </h2>
+            <span
+              className="
+                text-xs font-semibold
+                text-primary
+                bg-primary/10
+                px-3 py-1 rounded-full
+              "
+            >
+              {getTranslation("student_count").replace(
+                "{count}",
+                String(totalCount)
+              )}
+            </span>
           </div>
-          <div className='flex gap-x-4  items-center'>
-            <div className='flex items-center  gap-x-[10px]'>
-              <ChooseGrade
-                selectedLevel={selectedLevel}
-                setSelectedLevel={setSelectedLevel}
+
+          {/* Filters & view toggle */}
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Filters */}
+            <div className="flex items-center gap-2">
+              {/* <ChooseGrade
+                stages={stages}
+                selectedLevel={selectedStage}
+                setSelectedLevel={setSelectedStage}
+              /> */}
+              <SelectFilter
+                options={schoolsOption}
+                selectedValue={selectedSchool}
+                handleSelect={(option: any) => {
+                  setSelectedSchool(option?.value || "");
+                }}
+                translated={false}
+                placeholder={getTranslation("choose_school")}
+                handleReset={() => {
+                  setSelectedSchool("");
+                }}
               />
-              <ChooseClass
+              <SelectFilter
+                options={stages}
+                selectedValue={selectedStage}
+                handleSelect={(option: any) => {
+                  console.log("handleSelect 1");
+                  setSelectedStage(option?.value || "");
+                }}
+                translated
+                placeholder={getTranslation("choose_stage")}
+                handleReset={() => {
+                  setSelectedStage("");
+                  setSelectedClass("");
+                }}
+              />
+              {/* <ChooseClass
+                grades={grades}
                 selectedClass={selectedClass}
                 setSelectedClass={setSelectedClass}
+              /> */}
+              <SelectFilter
+                options={grades}
+                selectedValue={selectedGrade}
+                translated
+                placeholder={getTranslation("choose_class")}
+                handleReset={() => {
+                  setSelectedGrade("");
+                }}
+                handleSelect={(option: any) => {
+                  setSelectedGrade(option?.value || "");
+                }}
               />
               {(selectedLevel || selectedClass) && (
-                <Button isIconOnly color='danger' onPress={clearFilters} radius='full'>
-                  x
+                <Button
+                  isIconOnly
+                  size="sm"
+                  className="
+                    w-9 h-9 min-w-0 rounded-xl
+                    bg-red-500/10 hover:bg-red-500/20
+                    text-red-500
+                    transition-all duration-300
+                  "
+                  onPress={clearFilters}
+                >
+                  <CloseIcon />
                 </Button>
               )}
             </div>
-            <Tabs
-              color='primary'
-              classNames={{
-                base: 'rounded',
-                tabList: 'w-[168px] h-10 rounded p-0 border-none',
-                cursor: 'rounded px-4',
-                tab: 'h-full'
-              }}
-              selectedKey={activeTab}
-              onSelectionChange={(key : string) => setActiveTab(key)}
-              aria-label='sidebar tabs'
+
+            {/* View toggle */}
+            {/* <div
+              className="
+                flex items-center
+                bg-gray-100 dark:bg-white/5
+                rounded-xl p-1
+                border border-gray-200/50 dark:border-gray-700/50
+              "
             >
-              <Tab
-                key='stack'
-                title={<Image src={activeTab === 'stack' || dark ? StackSelected : StackUnSelected} radius='none' />}
-              />
-              <Tab
-                key='grid'
-                title={<Image src={activeTab === 'grid' || dark ? GridSelected : GridUnSelected} radius='none' />}
-              />
-            </Tabs>
+              <button
+                onClick={() => setActiveTab("stack")}
+                className={`
+                  w-10 h-9 rounded-lg
+                  flex items-center justify-center
+                  transition-all duration-300
+                  ${
+                    activeTab === "stack"
+                      ? "bg-gradient-to-r from-primary to-emerald-400  shadow-sm"
+                      : "hover:bg-white/50 dark:hover:bg-gray-700/50"
+                  }
+                `}
+              >
+                <Image
+                  src={
+                    activeTab === "stack" || dark
+                      ? StackSelected
+                      : StackUnSelected
+                  }
+                  width={20}
+                  height={20}
+                  radius="none"
+                />
+              </button>
+              <button
+                onClick={() => setActiveTab("grid")}
+                className={`
+                  w-10 h-9 rounded-lg
+                  flex items-center justify-center
+                  transition-all duration-300
+                  ${
+                    activeTab === "grid"
+                      ? "bg-gradient-to-r from-primary to-emerald-400 shadow-sm"
+                      : "hover:bg-white/50 dark:hover:bg-gray-700/50"
+                  }
+                `}
+              >
+                <Image
+                  src={
+                    activeTab === "grid" || dark ? GridSelected : GridUnSelected
+                  }
+                  width={20}
+                  height={20}
+                  radius="none"
+                />
+              </button>
+            </div> */}
           </div>
         </div>
-        {loading ? (
-          <div className='mt-7'>
-            <Loading />
-          </div>
-        ) : (
-          students && (activeTab === 'stack' ? <StudentsStackViews students={students} /> : <StudentsGridView students={students} />)
-        )}
+
+        {/* Content */}
+        <div className="mt-6">
+          {loading && !studentsData ? (
+            <div className="py-12">
+              <Loading />
+            </div>
+          ) : (
+            students &&
+            (activeTab === "stack" ? (
+              <StudentsStackViews
+                students={students}
+                onEditStudent={handleEditStudent}
+              />
+            ) : (
+              <StudentsGridView
+                students={students}
+                onEditStudent={handleEditStudent}
+              />
+            ))
+          )}
+        </div>
+
+        {/* Pagination */}
+        {/* {totalCount > PAGE_SIZE && ( */}
+        <div className="mt-6">
+          <Pagination
+            currentPage={page}
+            totalPages={totalPages}
+            totalCount={totalCount}
+            pageSize={PAGE_SIZE}
+            onPageChange={handlePageChange}
+            loading={loading}
+          />
+        </div>
+        {/* )} */}
       </div>
-    </React.Fragment>
+
+      {/* Create Student Modal */}
+      <CreateStudentModal
+        data={stagesData}
+        schoolsData={schoolsData}
+        isOpen={createModal.isOpen}
+        onClose={createModal.onClose}
+        onSuccess={() => refetch()}
+      />
+
+      {/* Update Student Modal */}
+      <UpdateStudentModal
+        isOpen={updateModal.isOpen}
+        onClose={() => {
+          updateModal.onClose();
+          setSelectedStudentId(null);
+        }}
+        studentId={selectedStudentId}
+        onSuccess={() => refetch()}
+      />
+    </div>
   );
 };
 

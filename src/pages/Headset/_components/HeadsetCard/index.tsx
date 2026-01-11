@@ -4,7 +4,6 @@ import OnlineIcon from "../../../../assets/Landing/HeadsetCard/online.svg";
 import OfflineIcon from "../../../../assets/Landing/HeadsetCard/wifi-square.svg";
 import HeadsetImage from "../../../../assets/Landing/HeadsetCard/headset.png";
 import SelectCard from "../../../../assets/Landing/HeadsetCard/select.png";
-import SucessGif from "../../../../assets/Landing/HeadsetCard/sucesss.gif";
 import StartGif from "../../../../assets/Landing/HeadsetCard/Selected.gif";
 import PingIcon from "../../../../assets/Landing/HeadsetCard/ping.svg";
 import { useNavigate } from "react-router-dom";
@@ -105,114 +104,205 @@ const HeadsetCard = ({
     });
   };
 
-  const connectedIcon = device?.Connected ? OnlineIcon : OfflineIcon;
-
-  const batteryLevelClass = (level: number) => {
-    if (!device?.Connected) return "bg-[#E8E2E2] dark:bg-[#707176]";
-    return level >= 66
-      ? "bg-[#2DEC4C]"
-      : level >= 33
-      ? "bg-[#2DEC4C]"
-      : "bg-[#E8E2E2] dark:bg-[#707176]";
-  };
-
   const updateStudentPing = () => {
     const deviceQuery = ref(db, `/Devices/${device.macAddress}`);
     set(deviceQuery, { ...device, StudentPing: false });
   };
 
+  const isConnected = device?.Connected;
+  const hasStudent = device.student.length > 0;
+  const batteryLevel = device?.Battery || 0;
+
+  // Battery indicator component
+  const BatteryIndicator = () => (
+    <div className="flex items-center gap-1">
+      {[0, 33, 66].map((level, idx) => (
+        <div
+          key={level}
+          className={`
+            w-3 h-1.5 rounded-sm transition-colors duration-300
+            ${
+              isConnected && batteryLevel > level
+                ? idx === 0
+                  ? "bg-red-400"
+                  : idx === 1
+                  ? "bg-yellow-400"
+                  : "bg-primary"
+                : "bg-gray-200 dark:bg-gray-600"
+            }
+          `}
+        />
+      ))}
+    </div>
+  );
+
   return (
     <div
-      className={`w-[230.818px] h-[265.851px] bg-white dark:bg-primary-dark flex flex-col rounded-[5.583px] overflow-hidden ${
-        device.selected && "border-3 border-primary"
-      } relative
-      ${!device?.Connected && "opacity-40"}
-      ${!device?.showen && "hidden"}
+      className={`
+        group relative w-full h-full min-h-[280px]
+        bg-white dark:bg-[#1e2330]
+        rounded-2xl overflow-hidden
+        border-2 transition-all duration-300 ease-out
+        ${
+          device.selected
+            ? "border-primary shadow-lg shadow-primary/20"
+            : "border-gray-100 dark:border-gray-800 hover:border-primary/30"
+        }
+        ${!isConnected && "opacity-60"}
+        ${!device?.showen && "hidden"}
+        hover:shadow-xl hover:-translate-y-1
       `}
-      style={{ boxShadow: "0px 2.225px 31.146px 0px rgba(0, 0, 0, 0.10)" }}
     >
-      <button
-        className="bg-white dark:bg-primary-dark w-full"
-        onClick={() => navigate(`/headsets/${device.macAddress}`)}
-        disabled={device.student.length === 0 || !device?.Connected}
-      >
-        <div className="relative w-full h-[37px] pt-3">
-          <div className="flex items-center gap-x-1">
-            <img src={connectedIcon} className="mr-4" />
-            {device?.StudentPing && (
-              <Tooltip
-                content={getTranslation("student_help")}
-                placement="top"
-                className="bg-[#EDB200] text-white"
-                offset={4}
-              >
-                <div
-                  className="w-[26px] h-6 bg-[#EDB200] rounded-lg flex items-center justify-center"
-                  onClick={updateStudentPing}
-                >
-                  <img src={PingIcon} alt="" />
-                </div>
-              </Tooltip>
-            )}
-          </div>
-          <div
-            className={`absolute top-0 left-2 flex  h-[28.612px] px-3 py-[2.791px] items-center justify-center gap-x-[5.583px] rounded-b-[2.791px]
-             ${
-               device.student.length === 0
-                 ? "bg-disabled opacity-40"
-                 : "bg-primary"
-             }`}
-            style={{ boxShadow: "0px 2.791px 2.791px 0px rgba(0, 0, 0, 0.25)" }}
-          >
-            <span className="text-[9.7px] font-semibold text-white">
-              {device.student.length === 0
-                ? getTranslation("not_connected")
-                : getTranslation("connected")}
-            </span>
-            <div
-              className={`w-[6.979px] h-[6.979px] rounded-full ${
-                device.student.length === 0 ? "bg-[#DFEBE1]" : "bg-[#45FF5F]"
-              }`}
-            />
-          </div>
+      {/* Top status bar */}
+      <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-3 pt-3 z-10">
+        {/* Connection icon */}
+        <div
+          className={`
+            w-8 h-8 rounded-lg flex items-center justify-center
+            ${isConnected ? "bg-primary/10" : "bg-gray-100 dark:bg-gray-700"}
+            transition-colors duration-300
+          `}
+        >
+          <img
+            src={isConnected ? OnlineIcon : OfflineIcon}
+            className="w-5 h-5"
+            alt=""
+          />
         </div>
 
-        <div className="flex flex-col items-center gap-y-2 text-center overflow-hidden h-[182px] mt-3">
-          <Image src={HeadsetImage} className="z-0" width={143} height={77} />
-          <div className="flex items-center gap-x-[3px]">
-            {[0, 33, 66].map((level) => (
-              <div
-                key={level}
-                className={`w-5 h-2 rounded-sm ${batteryLevelClass(
-                  device?.Battery
-                )}`}
-              />
-            ))}
-          </div>
-          <div className="flex flex-col gap-y-2">
-            <span className="text-[#122333] dark:text-white text-sm font-semibold">
-              {device.student.length > 0
-                ? device.student[0].name
-                : getTranslation("noone")}
-            </span>
-            <span className="text-[#A5A5A5] text-[11px]">
-              #
-              {device.student.length > 0
-                ? device.student[0]?.facilityId
-                : "0000"}
-            </span>
-          </div>
+        {/* Ping notification */}
+        {device?.StudentPing && (
+          <Tooltip
+            content={getTranslation("student_help")}
+            placement="top"
+            className="bg-amber-500 text-white rounded-lg"
+            offset={4}
+          >
+            <button
+              className="
+                w-8 h-8 bg-amber-500 rounded-lg
+                flex items-center justify-center
+                animate-pulse hover:animate-none
+                hover:bg-amber-600 transition-colors
+              "
+              onClick={updateStudentPing}
+            >
+              <img src={PingIcon} alt="" className="w-4 h-4" />
+            </button>
+          </Tooltip>
+        )}
+      </div>
+
+      {/* Status ribbon */}
+      <div
+        className={`
+          absolute top-0 left-1/2 -translate-x-1/2
+          px-3 py-1.5 rounded-b-lg
+          flex items-center gap-2
+          transition-all duration-300
+          ${
+            hasStudent
+              ? "bg-gradient-to-r from-primary to-emerald-400"
+              : "bg-gray-400 dark:bg-gray-600"
+          }
+        `}
+      >
+        <div
+          className={`
+            w-2 h-2 rounded-full
+            ${hasStudent ? "bg-white animate-pulse" : "bg-gray-300"}
+          `}
+        />
+        <span className="text-white text-[10px] font-semibold whitespace-nowrap">
+          {hasStudent
+            ? getTranslation("connected")
+            : getTranslation("not_connected")}
+        </span>
+      </div>
+
+      {/* Main content - clickable area */}
+      <button
+        className="w-full h-full pt-12 pb-16 px-4 flex flex-col items-center"
+        onClick={() => navigate(`/headsets/${device.macAddress}`)}
+        disabled={!hasStudent || !isConnected}
+      >
+        {/* Headset image */}
+        <div
+          className={`
+            relative mb-3
+            transition-transform duration-300
+            ${isConnected ? "group-hover:scale-105" : ""}
+          `}
+        >
+          <Image
+            src={HeadsetImage}
+            className="z-0"
+            width={120}
+            height={65}
+            alt="Headset"
+          />
+          {/* Glow effect when connected */}
+          {isConnected && (
+            <div className="absolute inset-0 bg-primary/10 blur-2xl rounded-full -z-10" />
+          )}
+        </div>
+
+        {/* Battery indicator */}
+        <BatteryIndicator />
+
+        {/* Student info */}
+        <div className="mt-4 flex flex-col items-center gap-1.5">
+          <h3
+            className={`
+              text-sm font-bold text-center line-clamp-1
+              transition-colors duration-300
+              ${
+                hasStudent
+                  ? "text-gray-800 dark:text-white group-hover:text-primary"
+                  : "text-gray-400"
+              }
+            `}
+          >
+            {hasStudent ? device.student[0].name : getTranslation("noone")}
+          </h3>
+          <span
+            className={`
+              text-xs font-semibold px-2 py-0.5 rounded-full
+              ${
+                hasStudent
+                  ? "text-primary bg-primary/10"
+                  : "text-gray-400 bg-gray-100 dark:bg-gray-700"
+              }
+            `}
+          >
+            #{hasStudent ? device.student[0]?.facilityId : "0000"}
+          </span>
         </div>
       </button>
-      <div className="absolute bottom-0 h-[47px] w-full bg-[#FDFAFA] dark:bg-primary-dark flex items-center justify-center">
+
+      {/* Bottom action bar */}
+      <div
+        className="
+          absolute bottom-0 left-0 right-0
+          h-14 px-4
+          bg-gray-50/80 dark:bg-gray-900/50
+          backdrop-blur-sm
+          border-t border-gray-100 dark:border-gray-800
+          flex items-center justify-center
+        "
+      >
         <Button
-          className={`w-[61px] h-[20.24px] text-white flex text-[11px] items-center justify-center rounded-md ${
-            device.selected
-              ? "bg-[#E94848] pt-1"
-              : "bg-[#292D32] dark:bg-[#474B52]"
-          }`}
+          className={`
+            px-6 h-9 text-sm font-semibold rounded-xl
+            transition-all duration-300
+            ${
+              device.selected
+                ? "bg-red-500 hover:bg-red-600 text-white"
+                : "bg-gray-800 dark:bg-gray-700 hover:bg-primary text-white"
+            }
+          `}
           onPress={toggleSelected}
-          isDisabled={!device?.Connected}
+          isDisabled={!isConnected}
         >
           {device.selected
             ? getTranslation("deselect")
@@ -220,20 +310,28 @@ const HeadsetCard = ({
         </Button>
       </div>
 
+      {/* Selection indicator */}
       {device.selected && (
-        <div className="absolute bottom-[-1%] left-[-2%]">
-          <Image src={SelectCard} />
+        <div className="absolute bottom-0 left-0 pointer-events-none">
+          <Image src={SelectCard} alt="" />
         </div>
       )}
+
+      {/* Start animation overlay */}
       {device.started && (
-        <div className="absolute inset-0 bg-white w-full h-full z-100 dark:bg-primary-dark mt-10">
-          <img
-            src={StartGif}
-            alt=""
-            className="absolute top-[18%] left-[38%]"
-          />
+        <div className="absolute inset-0 bg-white/95 dark:bg-[#1e2330]/95 z-50 flex items-center justify-center">
+          <img src={StartGif} alt="" className="w-16 h-16" />
         </div>
       )}
+
+      {/* Hover gradient */}
+      <div
+        className="
+          absolute inset-0 opacity-0 group-hover:opacity-100
+          bg-gradient-to-t from-primary/5 to-transparent
+          pointer-events-none transition-opacity duration-300
+        "
+      />
     </div>
   );
 };

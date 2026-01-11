@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import ControlCard from "../../Components/ControlCard";
+import PageLayout from "../../Components/PageLayout";
 import ChooseHeadsetSection from "./_components/ChooseHeadsetSection";
 import ChooseCourseSection from "./_components/ChooseCourseSection";
 import HeadsetsSection from "./_components/HeadsetsSection";
@@ -17,15 +17,15 @@ const HeadsetsPage = () => {
     );
     setShowConnected(showConnected);
   }, []);
+
   return (
-    <div className="flex flex-col gap-y-[17px] pb-5">
-      <ControlCard
-        icon="Headset"
-        title={"sidebar-headset"}
-        neasted={false}
-        info="HeadsetDescription"
-      />
-      <div>
+    <PageLayout
+      icon="Headset"
+      title="sidebar-headset"
+      neasted={false}
+      info="HeadsetDescription"
+    >
+      <div className="flex flex-col gap-y-[17px]">
         <ChooseHeadsetSection
           selectedHeadsets={selectedHeadsets}
           setSelectedHeadsets={setSelectedHeadsets}
@@ -44,7 +44,7 @@ const HeadsetsPage = () => {
           showConnected={showConnected}
         />
       </div>
-    </div>
+    </PageLayout>
   );
 };
 

@@ -111,16 +111,25 @@ const HeadsetsSection = ({
 
   return (
     <div
-      className="mt-6 grid grid-cols-4 max-w-full gap-y-4 gap-x-[18px] pr-1"
-      style={{ direction: "rtl" }}
+      className="
+        mt-6 w-full pb-6
+        grid
+        grid-cols-1
+        sm:grid-cols-2
+        md:grid-cols-2
+        lg:grid-cols-3
+        xl:grid-cols-4
+        2xl:grid-cols-5
+        gap-4 lg:gap-5
+      "
     >
       {loading || error
-        ? Array(24)
+        ? Array(12)
             .fill(0)
             .map((_, index) => <HeadsetCardSkeleton key={index} />)
         : selectedHeadsets.map((device, index) => (
             <HeadsetCard
-              key={index}
+              key={device.macAddress || index}
               device={device}
               index={index}
               selectedHeadsets={selectedHeadsets[index]}

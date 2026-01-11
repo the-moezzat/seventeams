@@ -1,118 +1,175 @@
 import useTranslationStore from "@/stores/LanguageStore";
+
 type customStylesProps = {
-    dark: boolean;
-    selectedOption: any;
-}
+  dark: boolean;
+  selectedOption: any;
+};
 
+const CustomStyle = ({ dark, selectedOption }: customStylesProps) => {
+  const { language } = useTranslationStore();
+  const isRTL = language === "ar";
 
-const CustomStyle = ({dark, selectedOption} : customStylesProps) => {
-    const { language } = useTranslationStore();
-    const customStyles = {
-        control: (provided) => ({
-          ...provided,
-          direction : language === "ar" ? 'rtl' : 'ltr',
-          backgroundColor:  selectedOption? '#50D766' : dark ? '#40444D' : '#444',
-          backdropFilter: 'blur(73px)',
-          borderRadius: '4px',
-          cursor: 'pointer',
-          width: '201px',
-          border: 'none',
-          maxHeight: '81px',
-          boxShadow: 'none',
-          '&:after': {  // Add this pseudo-element for the icon
-            content: `url("data:image/svg+xml;charset=UTF-8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g id='vuesax%2Fbulk%2Farrow-square-down'><g id='arrow-square-down'><path id='Vector' d='M16.19 2L7.81 2C4.17 2 2 4.17 2 7.81L2 16.18C2 19.83 4.17 22 7.81 22H16.18C19.82 22 21.99 19.83 21.99 16.19V7.81C22 4.17 19.83 2 16.19 2Z' fill='white'/><path id='Vector_2' d='M12 14.91C11.81 14.91 11.62 14.84 11.47 14.69L7.94003 11.16C7.65003 10.87 7.65003 10.39 7.94003 10.1C8.23003 9.81001 8.71003 9.81001 9.00003 10.1L12 13.1L15 10.1C15.29 9.81001 15.77 9.81001 16.06 10.1C16.35 10.39 16.35 10.87 16.06 11.16L12.53 14.69C12.38 14.84 12.19 14.91 12 14.91Z' fill='%23292D32'/></g></g></svg>")`,
-            position: 'absolute',
-            top: '60%',
-            right: language === "ar"  ? '80%' : "-1%",
-            transform: 'translateY(-50%)',
-            marginRight: '10px',
-          '&:focus' :{
-            outline: 'none',
-          },
-          '&:hover': {
-            outline: 'none',
-            borderColor: '#292D32'
-          }
-          },
-          fontWeight: '500',
-          fontSize : '16px',
-         
-      
-        }),
-        singleValue: (provided) => ({
-          ...provided,
-          width: '100%',
-          color: 'white',
-          cursor: 'pointer',
-          display: 'flex',
-         flexDirection : language === "ar" ? 'row-reverse' : 'row',
-          alignItems: 'center',
-          gap: '10px',
-          fontSize: '16px',
-          marginLeft: '16px',
-        }),
-        option: (provided) => ({
-          ...provided,
-          width: '201px',
-          height: '81px',
-          backgroundColor:  dark ? '#40444D' : '#444',
-          color: 'white' ,
-          display: 'flex',
-          alignItems: 'center',
-          padding: '10px', 
-          cursor: 'pointer',
-          gap: '10px',
-          borderBottom : '1px solid rgba(255, 255, 255, 0.37)',
-          paddingLeft : '10px',
-          paddingRight : '10px',
-          '&:active' : {
-            backgroundColor: '#185AEA',
-          }
-        }),
-        menu: (provided) => ({
-          ...provided,
-          width: '201px',
-          direction : language === "ar" ? 'rtl' : 'ltr',
-          maxHeight: '320px',
-          backgroundColor:  dark ? '#40444D' : '#444',
-          cursor: 'pointer',
-          gap: '8px',
-          overflow: 'hidden', 
-          zIndex: '1000',
-        }),
-        menuList: (provided) => ({
-          ...provided,
-          padding: 0,
-          cursor: 'pointer',
-          width: '100%',
-          zIndex: '1000',
-          overflowX: 'hidden',
-        }),
-        indicatorSeparator: (provided) => ({
-          ...provided,
-          display: 'none', 
-        }),
-        dropdownIndicator: (provided) => ({
-          ...provided,
-          display: 'none', 
-        }),
-        placeholder: (provided) => ({
-          ...provided,
-          color: 'rgba(255, 255, 255, 0.35)', 
-          fontSize: '16px',
-          marginLeft: '10px',
-          
-          
-        }),
-        input: (provided) => ({
-          ...provided,
-          caretColor: 'transparent',
-          color: 'white',
-        }),
-      
-        
-      };
-    return customStyles;
-}
+  const customStyles = {
+    control: (provided: any, state: any) => ({
+      ...provided,
+      direction: isRTL ? "rtl" : "ltr",
+      backgroundColor: selectedOption
+        ? "linear-gradient(135deg, #50D766 0%, #3ABD4C 100%)"
+        : dark
+        ? "rgba(255, 255, 255, 0.05)"
+        : "rgba(255, 255, 255, 0.9)",
+      background: selectedOption
+        ? "linear-gradient(135deg, #50D766 0%, #3ABD4C 100%)"
+        : dark
+        ? "rgba(255, 255, 255, 0.05)"
+        : "rgba(255, 255, 255, 0.9)",
+      backdropFilter: "blur(20px)",
+      borderRadius: "12px",
+      cursor: "pointer",
+      minWidth: "180px",
+      border: state.isFocused
+        ? "2px solid rgba(80, 215, 102, 0.5)"
+        : selectedOption
+        ? "2px solid transparent"
+        : dark
+        ? "1px solid rgba(255, 255, 255, 0.1)"
+        : "1px solid rgba(0, 0, 0, 0.1)",
+      padding: "4px 8px",
+      boxShadow: state.isFocused
+        ? "0 0 0 4px rgba(80, 215, 102, 0.15)"
+        : selectedOption
+        ? "0 4px 15px rgba(80, 215, 102, 0.3)"
+        : "0 2px 10px rgba(0, 0, 0, 0.05)",
+      transition: "all 0.3s ease",
+      "&:hover": {
+        borderColor: selectedOption ? "transparent" : "rgba(80, 215, 102, 0.5)",
+        boxShadow: selectedOption
+          ? "0 6px 20px rgba(80, 215, 102, 0.4)"
+          : "0 4px 15px rgba(0, 0, 0, 0.1)",
+        transform: "translateY(-1px)",
+      },
+    }),
 
-export default CustomStyle
+    singleValue: (provided: any) => ({
+      ...provided,
+      color: selectedOption ? "white" : dark ? "#e5e7eb" : "#374151",
+      cursor: "pointer",
+      display: "flex",
+      flexDirection: isRTL ? "row-reverse" : "row",
+      alignItems: "center",
+      gap: "10px",
+      fontSize: "14px",
+      fontWeight: "600",
+      marginLeft: isRTL ? "0" : "4px",
+      marginRight: isRTL ? "4px" : "0",
+    }),
+
+    option: (provided: any, state: any) => ({
+      ...provided,
+      backgroundColor: state.isSelected
+        ? "rgba(80, 215, 102, 0.2)"
+        : state.isFocused
+        ? dark
+          ? "rgba(255, 255, 255, 0.1)"
+          : "rgba(80, 215, 102, 0.1)"
+        : "transparent",
+      color: state.isSelected ? "#50D766" : dark ? "#e5e7eb" : "#374151",
+      display: "flex",
+      alignItems: "center",
+      padding: "6px 8px",
+      cursor: "pointer",
+      gap: "12px",
+      fontSize: "14px",
+      fontWeight: "500",
+      borderRadius: "8px",
+      margin: "4px 8px",
+      width: "calc(100% - 16px)",
+      transition: "all 0.2s ease",
+      "&:active": {
+        backgroundColor: "rgba(80, 215, 102, 0.25)",
+      },
+    }),
+
+    menu: (provided: any) => ({
+      ...provided,
+      direction: isRTL ? "rtl" : "ltr",
+      minWidth: "220px",
+      backgroundColor: dark ? "#1e2330" : "white",
+      backdropFilter: "blur(20px)",
+      borderRadius: "16px",
+      border: dark
+        ? "1px solid rgba(255, 255, 255, 0.1)"
+        : "1px solid rgba(0, 0, 0, 0.08)",
+      boxShadow: dark
+        ? "0 10px 40px rgba(0, 0, 0, 0.5)"
+        : "0 10px 40px rgba(0, 0, 0, 0.15)",
+      overflow: "hidden",
+      zIndex: 9999,
+      padding: "8px 0",
+      animation: "dropdownFadeIn 0.2s ease",
+    }),
+
+    menuList: (provided: any) => ({
+      ...provided,
+      padding: "4px",
+      cursor: "pointer",
+      maxHeight: "280px",
+      overflowX: "hidden",
+      "&::-webkit-scrollbar": {
+        width: "6px",
+      },
+      "&::-webkit-scrollbar-track": {
+        background: "transparent",
+      },
+      "&::-webkit-scrollbar-thumb": {
+        background: "#50D766",
+        borderRadius: "10px",
+      },
+    }),
+
+    indicatorSeparator: () => ({
+      display: "none",
+    }),
+
+    dropdownIndicator: (provided: any, state: any) => ({
+      ...provided,
+      color: selectedOption ? "white" : dark ? "#9ca3af" : "#6b7280",
+      padding: "8px",
+      transition: "all 0.3s ease",
+      transform: state.selectProps.menuIsOpen ? "rotate(180deg)" : "rotate(0)",
+      "&:hover": {
+        color: selectedOption ? "white" : "#50D766",
+      },
+    }),
+
+    placeholder: (provided: any) => ({
+      ...provided,
+      color: dark ? "rgba(255, 255, 255, 0.4)" : "rgba(0, 0, 0, 0.4)",
+      fontSize: "14px",
+      fontWeight: "500",
+      marginLeft: isRTL ? "0" : "4px",
+      marginRight: isRTL ? "4px" : "0",
+    }),
+
+    input: (provided: any) => ({
+      ...provided,
+      caretColor: "#50D766",
+      color: selectedOption ? "white" : dark ? "#e5e7eb" : "#374151",
+      fontSize: "14px",
+    }),
+
+    clearIndicator: (provided: any) => ({
+      ...provided,
+      color: selectedOption ? "white" : dark ? "#9ca3af" : "#6b7280",
+      padding: "8px",
+      cursor: "pointer",
+      "&:hover": {
+        color: selectedOption ? "white" : "#ef4444",
+      },
+    }),
+  };
+
+  return customStyles;
+};
+
+export default CustomStyle;

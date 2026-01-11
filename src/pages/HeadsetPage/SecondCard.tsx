@@ -1,13 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import StreamIcon from '../../assets/headset page/stream.png';
-import ScreenShotIcon from '../../assets/headset page/screenshot.png';
-import RecoardIcon from '../../assets/headset page/recoard.png';
-import { Image, Button } from '@nextui-org/react';
-import ScreenRecoard from '../../assets/HeadsetProfile/recoard.png';
-import useTranslationStore from '../../stores/LanguageStore';
+import React, { useState } from 'react';
+import { useThemeStore } from '@/stores/ThemeStore';
+import useTranslationStore from '@/stores/LanguageStore';
+import StreamIcon from '@/assets/HeadsetProfile/cast.png';
+import StreamIconLight from '@/assets/HeadsetProfile/cast-light.png';
+import ScreenshotIcon from '@/assets/HeadsetProfile/screenshot.png';
+import ScreenshotIconLight from '@/assets/HeadsetProfile/screenshot-light.png';
+import RecoardIcon from '@/assets/HeadsetProfile/recoard.png';
+import RecoardIconLight from '@/assets/HeadsetProfile/recoard-light.png';
+import { Button, Tooltip } from '@nextui-org/react';
+import { toast } from 'sonner';
 
 type isImageUploadingAction = {
-  type: 'start' | 'end' | 'none';
+  type: 'start' | 'end' | 'none'
 }
 
 type Props = {
@@ -15,19 +19,33 @@ type Props = {
   device: any
   dispatchIsImageUpload: React.Dispatch<isImageUploadingAction>
   onOpen: () => void
+  isElectron?: boolean
 }
 
-const SecondCard = ({ ipcRenderer, device, dispatchIsImageUpload, onOpen }: Props) => {
+const SecondCard = ({ ipcRenderer, device, dispatchIsImageUpload, onOpen, isElectron = false }: Props) => {
   const { getTranslation } = useTranslationStore();
+  const { dark } = useThemeStore();
   const [isRecording, setIsRecording] = useState(false);
   const [showRecordingDiv, setShowRecordingDiv] = useState(false);
 
+  const showWebModeWarning = () => {
+    toast.warning(getTranslation('desktop_feature_only') || 'This feature is only available in the desktop app');
+  };
+
   const handleStream = () => {
+    if (!isElectron || !ipcRenderer) {
+      showWebModeWarning();
+      return;
+    }
     ipcRenderer.send('start-stream');
     console.log('start-streaming');
   };
 
   const handleScreenShot = () => {
+    if (!isElectron || !ipcRenderer) {
+      showWebModeWarning();
+      return;
+    }
     if (device?.student.length !== 0) {
       ipcRenderer.send('screenshot', device.student[0].name, device.student[0].facilityId);
     } else {
@@ -38,6 +56,10 @@ const SecondCard = ({ ipcRenderer, device, dispatchIsImageUpload, onOpen }: Prop
   };
 
   const handleRecord = () => {
+    if (!isElectron || !ipcRenderer) {
+      showWebModeWarning();
+      return;
+    }
     setIsRecording(!isRecording);
     if (isRecording) {
       ipcRenderer.send('stop-screenrecord', device.student[0].facilityId);
@@ -50,50 +72,58 @@ const SecondCard = ({ ipcRenderer, device, dispatchIsImageUpload, onOpen }: Prop
   };
 
   return (
-    <div className='w-[432px] h-[374px] rounded-[21px] bg-white dark:bg-primary-dark py-9 px-[30px] flex flex-col'>
-      <h3 className='text-[#635D5E] dark:text-white text-base font-bold'>{getTranslation('deviceActions')}</h3>
-      <div className='mt-[30px] w-full grid grid-cols-2 span-2 gap-2'>
-        <Button className='col-span-2 h-28 bg-primary-gradient rounded-2xl flex flex-col gap-y-2 items-center justify-center text-white font-bold'
-          onPress={handleStream}
-        >
-          <div className='w-11 h-11 bg-white rounded-full flex flex-col items-center justify-center'>
-            <Image src={StreamIcon} width={30} height={30} />
-          </div>
-          <span className='text-sm'>{getTranslation('startStreaming')}</span>
-        </Button>
-
-        <Button className='h-28 bg-screen-shot-gradient rounded-[14px] flex flex-col items-center justify-center gap-y-2 text-white font-bold'
-          onPress={handleScreenShot}
-        >
-          <div className='w-11 h-11 bg-white rounded-full flex flex-col items-center justify-center'>
-            <Image src={ScreenShotIcon} width={30} height={30} />
-          </div>
-          <span className='text-sm'>{getTranslation('screenshot')}</span>
-        </Button>
-
-        <div className='relative'>
+    <div className="h-[182px] flex-1 bg-[#F7F9FC] dark:bg-[#252A33] rounded-lg flex flex-col items-center justify-center px-4 py-4 gap-y-4">
+      <div className="text-text-black dark:text-white text-sm font-bold">
+        {getTranslation('deviceActions')}
+      </div>
+      <div className="flex items-center gap-x-4">
+        <Tooltip content={!isElectron ? (getTranslation('desktop_feature_only') || 'Desktop app only') : getTranslation('startStreaming')}>
           <Button
-            className='w-full h-28 bg-video-gradient rounded-[14px] flex flex-col items-center justify-center gap-y-2 text-white font-bold'
-            onPress={handleRecord}
+            onPress={handleStream}
+            className={`w-[100px] h-[100px] flex flex-col items-center justify-center gap-y-2 rounded-lg ${!isElectron ? 'opacity-50 cursor-not-allowed' : ''}`}
+            style={{
+              background: dark ? 'linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 100%)' : 'linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.20) 100%)',
+            }}
           >
-            <div className='w-11 h-11 bg-white rounded-full flex flex-col items-center justify-center'>
-              {isRecording ? (
-                <div className='w-3 h-3 rounded bg-video-gradient' />
-              ) : (
-                <Image src={RecoardIcon} width={30} height={30} />
-              )}
-            </div>
-            <span className='text-sm'>{getTranslation('startRecording')}</span>
+            <img src={dark ? StreamIcon : StreamIconLight} alt="stream" className="w-8 h-8" />
+            <span className="text-text-black dark:text-white text-xs font-medium">
+              {getTranslation('startStreaming')}
+            </span>
           </Button>
-          {showRecordingDiv && (
-            <div
-              className={`absolute right-[45%] w-[200px] h-[60px] bg-[#ff1f64] rounded-md flex items-center justify-center gap-x-4 transform transition-transform duration-500 ${isRecording ? 'slide-in' : 'slide-out'}`}
-            >
-              <span className='text-sm'>{getTranslation('recording')}</span>
-              <img src={ScreenRecoard} alt='Screen Recoard' />
-            </div>
-          )}
-        </div>
+        </Tooltip>
+
+        <Tooltip content={!isElectron ? (getTranslation('desktop_feature_only') || 'Desktop app only') : getTranslation('screenshot')}>
+          <Button
+            onPress={handleScreenShot}
+            className={`w-[100px] h-[100px] flex flex-col items-center justify-center gap-y-2 rounded-lg ${!isElectron ? 'opacity-50 cursor-not-allowed' : ''}`}
+            style={{
+              background: dark ? 'linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 100%)' : 'linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.20) 100%)',
+            }}
+          >
+            <img src={dark ? ScreenshotIcon : ScreenshotIconLight} alt="screenshot" className="w-8 h-8" />
+            <span className="text-text-black dark:text-white text-xs font-medium">
+              {getTranslation('screenshot')}
+            </span>
+          </Button>
+        </Tooltip>
+
+        <Tooltip content={!isElectron ? (getTranslation('desktop_feature_only') || 'Desktop app only') : (isRecording ? getTranslation('recording') : getTranslation('startRecording'))}>
+          <Button
+            onPress={handleRecord}
+            className={`w-[100px] h-[100px] flex flex-col items-center justify-center gap-y-2 rounded-lg relative ${!isElectron ? 'opacity-50 cursor-not-allowed' : ''}`}
+            style={{
+              background: dark ? 'linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 100%)' : 'linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.20) 100%)',
+            }}
+          >
+            {showRecordingDiv && (
+              <div className="absolute top-2 right-2 w-3 h-3 bg-red-500 rounded-full animate-pulse" />
+            )}
+            <img src={dark ? RecoardIcon : RecoardIconLight} alt="record" className="w-8 h-8" />
+            <span className="text-text-black dark:text-white text-xs font-medium">
+              {isRecording ? getTranslation('recording') : getTranslation('startRecording')}
+            </span>
+          </Button>
+        </Tooltip>
       </div>
     </div>
   );

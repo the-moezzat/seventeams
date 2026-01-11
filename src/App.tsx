@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  HashRouter as Router,
-  Routes,
-  Route,
-  useLocation,
-} from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import SideBar from "./Components/SideBar";
 import ProtectedRoutes from "./utils/ProtectedRoutes";
 import ErrorPage from "./pages/error";
@@ -14,10 +9,13 @@ import { Toaster } from "sonner";
 import routes from "./routes";
 import "./App.css";
 import useTranslationStore from "./stores/LanguageStore";
+import { useSidebarStore } from "./stores/SidebarStore";
+
 function App() {
   const isLoginPage = useLocation().pathname === "/login";
-  const Component = route.component;
   const { language } = useTranslationStore();
+  const { isCollapsed } = useSidebarStore();
+
   return (
     <div style={{ fontFamily: "Cairo" }}>
       <Toaster position="top-right" richColors />
@@ -27,12 +25,18 @@ function App() {
         }`}
       >
         {!isLoginPage && (
-          <div className=" w-[213px]">
+          <div
+            className="transition-all duration-300 ease-out flex-shrink-0"
+            style={{ width: isCollapsed ? 80 : 240 }}
+          >
             <SideBar />
           </div>
         )}
-        <div className="flex-1 flex items-center justify-center">
-          <div className="w-[1000px] h-full">
+        <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
+          <div
+            className="flex-1 overflow-y-auto content-scroll"
+            style={{ direction: language === "ar" ? "rtl" : "ltr" }}
+          >
             <Routes>
               <Route path="/login" element={<LoginPage />} />
               <Route path="/404" element={<ErrorPage />} />

@@ -89,6 +89,11 @@ const LoginPage = () => {
       toast.success(getTranslation("loginSuccess"));
       const token = adminData?.loginAdmin?.token || userData?.loginUser?.token;
       localStorage.setItem("sevenTeamAuth", token);
+      localStorage.setItem(
+        "name",
+        adminData?.loginAdmin?.name || userData?.loginUser?.name
+      );
+      localStorage.setItem("email", emailRef.current.value);
       if (adminData) {
         localStorage.setItem("isAdmin", "true");
       } else {

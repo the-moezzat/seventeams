@@ -3,10 +3,11 @@ import { useParams } from 'react-router-dom';
 import { useQuery } from '@apollo/client';
 import { GetStudentReports } from '@/graphql/reports';
 import Loading from '@/Components/Loading';
-import ControlCard from '@/Components/ControlCard'
+import ControlCard from '@/Components/ControlCard';
 import StudentReportsFirstRow from './_components/StudentReportsFirstRow';
 import StudentReportsSecondRow from './_components/StudentReportsSecondRow';
 import StudentReportsThirdRow from './_components/StudentReportsThirdRow';
+import ExperimentsHistoryTable from './_components/ExperimentsHistoryTable';
 import useTranslationStore from '@/stores/LanguageStore';
 
 const StudentReportsPage = () => {
@@ -81,18 +82,35 @@ const StudentReportsPage = () => {
   if (loading) return <Loading />;
   if (error) return <div>Error: {error.message}</div>;
 
+  // Transform experiments data for the history table
+  const experimentsHistoryData = data?.student?.studnetExpriment?.map((exp: any) => ({
+    expriment: exp.expriment,
+    progress: exp.progress || 0,
+    practicalTestGrade: exp.practicalTestGrade || 0,
+    theoreticalTestGrade: exp.theoreticalTestGrade || 0,
+    totalTrainingTime: exp.totalTrainingTime || 0,
+    startedAt: exp.startedAt,
+    endedAt: exp.endedAt,
+  })) || [];
+
   return (
     <div ref={pageRef} className='student-reports-container'>
       <ControlCard icon="Reports" title='sidebar-reports' neasted={true} info='studentReportPageDescription' />
 
-      <div className=' mt-[17px] flex flex-col gap-y-4 pb-5 certificateDiv'
-            style={{
-                direction: language === 'ar' ? 'rtl' : 'ltr',
-            }}
-        >
-        <StudentReportsFirstRow data={data} experiments={experiments} maxGrades={maxGrades}  ref={pageRef}/>
+      <div 
+        className='mt-[17px] flex flex-col gap-y-4 pb-5 certificateDiv'
+        style={{
+          direction: language === 'ar' ? 'rtl' : 'ltr',
+        }}
+      >
+        <StudentReportsFirstRow data={data} experiments={experiments} maxGrades={maxGrades} ref={pageRef}/>
         <StudentReportsSecondRow data={data} experiments={experiments} />
         <StudentReportsThirdRow data={data} experiments={experiments} />
+        
+        {/* Experiments History Table */}
+        <div className="mt-6 bg-[#F7F9FC] dark:bg-[#252A33] rounded-lg p-6">
+          <ExperimentsHistoryTable experiments={experimentsHistoryData} />
+        </div>
       </div>
     </div>
   );
