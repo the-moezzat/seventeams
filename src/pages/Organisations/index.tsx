@@ -148,8 +148,8 @@ const OrganisationsPage = () => {
               totalPages={totalPages}
               onPageChange={handlePageChange}
               totalCount={totalCount}
-              itemsPerPage={ITEMS_PER_PAGE}
-              isLoading={isLoading}
+              pageSize={ITEMS_PER_PAGE}
+              loading={isLoading}
             />
           </div>
         )}

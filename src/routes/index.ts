@@ -33,6 +33,7 @@ import SchoolReports from "../pages/SchoolReports";
 import SchoolReport from "../pages/SchoolReport";
 import UpdateStudent from "../pages/UpdateStudent";
 import SchoolDetailsPage from "../pages/SchoolDetails";
+import StudentDetailsPage from "../pages/StudentDetails";
 import PicturePage from "../pages/StudentPicturesPage";
 import VideosCard from "../pages/VideosCard";
 import OrganisationsPage from "../pages/Organisations";
@@ -57,6 +58,7 @@ const routes: AppRoute[] = [
   { path: "/students", component: StudentsPage },
   { path: "/students/create", component: CreateStudent },
   { path: "/students/update/:id", component: UpdateStudent },
+  { path: "/students/:id", component: StudentDetailsPage },
 
   // Schools
   { path: "/schools", component: SchoolsPage },

@@ -7,11 +7,21 @@ import {
   TableCell,
   Avatar,
 } from "@nextui-org/react";
+import { useNavigate } from "react-router-dom";
 import noPic from "@/assets/students/noPic.svg";
 import EditIcon from "@/assets/settings/vuesax/linear/vuesax/linear/user-edit.svg";
 import DarkEditIcon from "@/assets/settings/dark/vuesax/linear/user-edit.svg";
 import { useThemeStore } from "@/stores/ThemeStore";
 import useTranslationStore from "@/stores/LanguageStore";
+import { CiEdit } from "react-icons/ci";
+
+// View Icon
+const ViewIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+    <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+  </svg>
+);
 
 type Student = {
   studentId: string;
@@ -43,6 +53,7 @@ type StudentStackProps = {
 const StudentsStackViews = ({ students, onEditStudent }: StudentStackProps) => {
   const { dark } = useThemeStore();
   const { getTranslation, language } = useTranslationStore();
+  const navigate = useNavigate();
 
   const columns = [
     // { key: "image", label: getTranslation("image") },
@@ -239,20 +250,18 @@ const StudentsStackViews = ({ students, onEditStudent }: StudentStackProps) => {
                       px-4 py-2 rounded-xl
                       text-xs font-bold
                       transition-all duration-300
-                      ${
-                        student.device?.name
-                          ? "bg-gradient-to-r from-primary to-emerald-400 text-white shadow-lg shadow-primary/25"
-                          : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
+                      ${student.device?.name
+                        ? "bg-gradient-to-r from-primary to-emerald-400 text-white shadow-lg shadow-primary/25"
+                        : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
                       }
                     `}
                   >
                     <div
                       className={`
                         w-2 h-2 rounded-full
-                        ${
-                          student.device?.name
-                            ? "bg-white animate-pulse"
-                            : "bg-gray-400"
+                        ${student.device?.name
+                          ? "bg-white animate-pulse"
+                          : "bg-gray-400"
                         }
                       `}
                     />
@@ -265,36 +274,57 @@ const StudentsStackViews = ({ students, onEditStudent }: StudentStackProps) => {
                 </div>
               </TableCell>
 
-              
 
-              
 
-              
 
-              {/* Edit */}
+
+
+
+              {/* Actions */}
               <TableCell>
-                <div className="flex items-center justify-start">
+                <div className="flex items-center justify-start gap-2">
+                  {/* View Button */}
+                  <button
+                    onClick={() => navigate(`/students/${student.studentId}`)}
+                    className="
+                      w-10 h-10 rounded-xl
+                      flex items-center justify-center
+                      bg-gradient-to-br from-primary/10 to-emerald-400/10
+                      dark:from-primary/20 dark:to-emerald-400/10
+                      hover:from-primary/20 hover:to-emerald-400/20
+                      dark:hover:from-primary/30 dark:hover:to-emerald-400/20
+                      border border-primary/20 dark:border-primary/30
+                      hover:border-primary/40
+                      transition-all duration-300
+                      hover:scale-110 hover:shadow-lg hover:shadow-primary/10
+                      group
+                      text-primary
+                    "
+                    title={getTranslation("view")}
+                  >
+                    <ViewIcon />
+                  </button>
+
+                  {/* Edit Button */}
                   <button
                     onClick={() => handleEdit(student.studentId)}
                     className="
                       w-10 h-10 rounded-xl
                       flex items-center justify-center
-                      bg-gradient-to-br from-gray-100 to-gray-50
-                      dark:from-gray-700 dark:to-gray-800
-                      hover:from-primary/20 hover:to-primary/10
-                      dark:hover:from-primary/30 dark:hover:to-primary/20
-                      border border-gray-200/50 dark:border-gray-700/50
-                      hover:border-primary/30
+                      bg-gradient-to-br from-primary/10 to-emerald-400/10
+                      dark:from-primary/20 dark:to-emerald-400/10
+                      hover:from-primary/20 hover:to-emerald-400/20
+                      dark:hover:from-primary/30 dark:hover:to-emerald-400/20
+                      border border-primary/20 dark:border-primary/30
+                      hover:border-primary/40
                       transition-all duration-300
                       hover:scale-110 hover:shadow-lg hover:shadow-primary/10
                       group
+                      text-primary
                     "
+                    title={getTranslation("edit")}
                   >
-                    <img
-                      src={dark ? DarkEditIcon : EditIcon}
-                      alt="Edit"
-                      className="w-5 h-5 transition-transform duration-300 group-hover:scale-110"
-                    />
+                    <CiEdit className="text-xl" />
                   </button>
                 </div>
               </TableCell>

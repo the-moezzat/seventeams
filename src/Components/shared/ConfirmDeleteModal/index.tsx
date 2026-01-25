@@ -98,10 +98,9 @@ export function ConfirmDeleteModal({
             className={`
               w-16 h-16 mx-auto mb-4 rounded-full
               flex items-center justify-center
-              ${
-                variant === "danger"
-                  ? "bg-red-100 dark:bg-red-900/30 text-red-500"
-                  : "bg-amber-100 dark:bg-amber-900/30 text-amber-500"
+              ${variant === "danger"
+                ? "bg-red-100 dark:bg-red-900/30 text-red-500"
+                : "bg-amber-100 dark:bg-amber-900/30 text-amber-500"
               }
             `}
           >
@@ -109,9 +108,9 @@ export function ConfirmDeleteModal({
           </div>
 
           {/* Title */}
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+          {/* <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
             {title || defaultTitle}
-          </h3>
+          </h3> */}
 
           {/* Message */}
           <p className="text-gray-500 dark:text-gray-400 mb-6">
@@ -147,10 +146,9 @@ export function ConfirmDeleteModal({
                 transition-all duration-200
                 disabled:opacity-60 disabled:cursor-not-allowed
                 flex items-center justify-center gap-2
-                ${
-                  variant === "danger"
-                    ? "bg-gradient-to-r from-red-500 to-red-600 shadow-red-500/30 hover:shadow-red-500/40"
-                    : "bg-gradient-to-r from-amber-500 to-amber-600 shadow-amber-500/30 hover:shadow-amber-500/40"
+                ${variant === "danger"
+                  ? "bg-gradient-to-r from-red-500 to-red-600 shadow-red-500/30 hover:shadow-red-500/40"
+                  : "bg-gradient-to-r from-amber-500 to-amber-600 shadow-amber-500/30 hover:shadow-amber-500/40"
                 }
               `}
             >

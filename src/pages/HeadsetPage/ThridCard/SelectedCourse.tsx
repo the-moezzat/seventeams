@@ -70,66 +70,104 @@ const SelectedCourse = ({
   };
 
   return (
-    <div className={`selected-course absolute inset-0 z-20`}>
-      {!dark && <img src={CourseBg} alt="" className=" w-full h-full" />}
-      <div className=" absolute dark:bg-primary-dark rounded-2xl  top-0 left-0 w-full h-full flex flex-col items-center justify-center gap-y-[26px]">
-        <div className=" flex flex-col gap-y-[18px]">
-          <div className=" w-full flex items-center justify-center mr-1">
+    <div className="selected-course absolute inset-0 z-20 rounded-2xl overflow-hidden">
+      {/* Background with blur overlay */}
+      <div className="absolute inset-0 bg-white/90 dark:bg-[#1e2330]/95 backdrop-blur-xl" />
+      
+      {/* Content */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 p-6">
+        {/* Experiment Icon & Title */}
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/20 to-emerald-400/20 flex items-center justify-center p-3">
             <Image
               src={selectedItem.icon}
-              width={54}
-              height={59}
+              width={48}
+              height={52}
               radius="none"
             />
           </div>
-
-          <span className=" text-text-black dark:text-white text-[21px] font-bold">
-            {" "}
-            {selectedItem.name}{" "}
+          <span className="text-gray-800 dark:text-white text-xl font-bold text-center">
+            {selectedItem.name}
           </span>
         </div>
 
-        <div className=" grid grid-cols-2 max-w-[335px] gap-x-[10px] gap-y-[14px] ">
+        {/* Action Buttons Grid */}
+        <div className="grid grid-cols-2 max-w-[340px] gap-3">
           <Button
-            className=" w-40 h-[52px] p-[18px] rounded-lg font-bold text-sm"
-            color="primary"
+            className="
+              h-14 px-4 rounded-xl font-semibold text-sm
+              bg-gradient-to-r from-primary to-emerald-400
+              hover:from-primary hover:to-primary
+              text-white
+              shadow-lg shadow-primary/25
+              hover:shadow-xl hover:shadow-primary/30
+              hover:scale-[1.02] active:scale-[0.98]
+              transition-all duration-300
+            "
             onPress={handelStartFullCourse}
           >
-            {" "}
-            أبدأ التجربه كامله{" "}
+            أبدأ التجربه كامله
           </Button>
           <Button
-            className=" w-40 h-[52px] p-[18px] rounded-lg font-bold text-sm"
-            color="primary"
+            className="
+              h-14 px-4 rounded-xl font-semibold text-sm
+              bg-gradient-to-r from-primary to-emerald-400
+              hover:from-primary hover:to-primary
+              text-white
+              shadow-lg shadow-primary/25
+              hover:shadow-xl hover:shadow-primary/30
+              hover:scale-[1.02] active:scale-[0.98]
+              transition-all duration-300
+            "
             onPress={handelStartTraning}
           >
-            {" "}
-            أبدأ الشرح النظري{" "}
+            أبدأ الشرح النظري
           </Button>
           <Button
-            className=" w-40 h-[52px] p-[18px] rounded-lg font-bold text-sm"
-            color="primary"
+            className="
+              h-14 px-4 rounded-xl font-semibold text-sm
+              bg-gradient-to-r from-primary to-emerald-400
+              hover:from-primary hover:to-primary
+              text-white
+              shadow-lg shadow-primary/25
+              hover:shadow-xl hover:shadow-primary/30
+              hover:scale-[1.02] active:scale-[0.98]
+              transition-all duration-300
+            "
             onPress={handelStartPracticalTest}
           >
-            {" "}
-            أبدأ الأختبار العملي{" "}
+            أبدأ الأختبار العملي
           </Button>
           <Button
-            className=" w-40 h-[52px] p-[18px] rounded-lg font-bold text-sm"
-            color="primary"
+            className="
+              h-14 px-4 rounded-xl font-semibold text-sm
+              bg-gradient-to-r from-primary to-emerald-400
+              hover:from-primary hover:to-primary
+              text-white
+              shadow-lg shadow-primary/25
+              hover:shadow-xl hover:shadow-primary/30
+              hover:scale-[1.02] active:scale-[0.98]
+              transition-all duration-300
+            "
             onPress={handelStartTheoreticalTest}
           >
-            {" "}
-            أبدأ الأختيار النظري{" "}
+            أبدأ الأختيار النظري
           </Button>
         </div>
 
+        {/* Cancel Button */}
         <Button
-          className="w-40 h-[52px] p-[18px] rounded-lg font-medium text-sm bg-[#FF1F64] text-white"
+          className="
+            h-12 px-8 rounded-xl font-semibold text-sm
+            bg-red-500/10 hover:bg-red-500/20
+            text-red-500
+            border border-red-500/30
+            hover:scale-[1.02] active:scale-[0.98]
+            transition-all duration-300
+          "
           onPress={() => setSelectedItem(null)}
         >
-          {" "}
-          الغاء{" "}
+          الغاء
         </Button>
       </div>
     </div>

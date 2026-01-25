@@ -132,18 +132,23 @@ export const updateStudent = gql`
       classalpha
       schoolId
       gradeId
-      semesterId
       sectionId
-      team {
+      stageId
+      school {
+        schoolId
         name
-        school {
-          name
-          schoolId
-        }
       }
-      class {
-        classId
-        number
+      stage {
+        id
+        name
+      }
+      grade {
+        id
+        name
+      }
+      section {
+        id
+        name
       }
     }
   }
@@ -162,6 +167,145 @@ export const deleteManyStudents = gql`
   mutation DeleteManyStudents($ids: [String!]!) {
     deleteManyStudents(ids: $ids) {
       studentId
+    }
+  }
+`;
+
+// ============ STUDENT DASHBOARD ============
+
+export const GET_STUDENT_DASHBOARD = gql`
+  query StudentDashboard($studentId: String!) {
+    studentDashboard(studentId: $studentId) {
+      student {
+        studentId
+        name
+        facilityId
+      }
+      cards {
+        totalSessions
+        avgPracticalGrade
+        avgTheoreticalGrade
+        totalVRTime
+        completionRate
+        totalExperiments
+        completedExperiments
+        currentStreak
+        bestStreak
+      }
+      charts {
+        progressRing {
+          completionPercentage
+          completed
+          total
+        }
+        gradeTrend {
+          date
+          practicalGrade
+          theoreticalGrade
+          avgGrade
+          experimentName
+        }
+        timeVsGradeScatter {
+          experimentName
+          timeSpent
+          avgGrade
+        }
+        weeklyActivity {
+          label
+          value
+        }
+      }
+      experimentPerformance {
+        experimentName
+        chapterName
+        courseName
+        practicalGrade
+        theoreticalGrade
+        avgGrade
+        timeSpent
+        progress
+      }
+      strengthsWeaknesses {
+        strongSubjects {
+          subjectName
+          avgGrade
+          experimentCount
+        }
+        weakSubjects {
+          subjectName
+          avgGrade
+        }
+        masteryExperiments {
+          experimentName
+          timeSpent
+          avgGrade
+          insight
+        }
+        confusionExperiments {
+          experimentName
+          timeSpent
+          avgGrade
+          insight
+        }
+        radarChart {
+          subject
+          score
+        }
+        insights {
+          type
+          title
+          description
+          metric
+        }
+      }
+      learningPatterns {
+        preferredTimeOfDay
+        avgSessionDuration
+        practicalVsTheoretical {
+          practicalAvg
+          theoreticalAvg
+          difference
+          stronger
+        }
+        improvementRate
+        consistencyScore
+      }
+    }
+  }
+`;
+
+// ============ STUDENT SESSIONS ============
+
+export const GET_STUDENT_SESSIONS = gql`
+  query StudentSessions(
+    $studentId: String!
+    $startedAtFrom: DateTime
+    $startedAtTo: DateTime
+    $endedAtFrom: DateTime
+    $endedAtTo: DateTime
+    $skip: Int
+    $take: Int
+  ) {
+    studentSessions(
+      studentId: $studentId
+      startedAtFrom: $startedAtFrom
+      startedAtTo: $startedAtTo
+      endedAtFrom: $endedAtFrom
+      endedAtTo: $endedAtTo
+      skip: $skip
+      take: $take
+    ) {
+      sessions {
+        id
+        experimentName
+        startedAt
+        endedAt
+        duration
+        practicalGrade
+        theoreticalGrade
+      }
+      total
+      hasMore
     }
   }
 `;

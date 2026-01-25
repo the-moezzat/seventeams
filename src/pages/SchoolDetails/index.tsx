@@ -23,6 +23,7 @@ import {
   DELETE_SECTION,
 } from "@/graphql/School";
 import AcademicItemModal from "./AcademicItemModal";
+import SchoolDashboard from "./SchoolDashboard";
 import type { Column } from "@/Components/shared";
 
 // Icons
@@ -57,7 +58,7 @@ type AcademicItem = {
   createdAt: string;
 };
 
-type TabType = "grades" | "semesters" | "sections";
+type TabType = "dashboard" | "grades" | "semesters" | "sections";
 
 const PAGE_SIZE = 10;
 
@@ -68,7 +69,7 @@ const SchoolDetailsPage = () => {
   const isRTL = language === "ar";
 
   // State
-  const [activeTab, setActiveTab] = useState<TabType>("grades");
+  const [activeTab, setActiveTab] = useState<TabType>("dashboard");
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [selectedItem, setSelectedItem] = useState<AcademicItem | null>(null);
@@ -331,13 +332,15 @@ const SchoolDetailsPage = () => {
   const totalPages = Math.ceil(currentData.totalCount / PAGE_SIZE);
 
   const tabs = [
-    { key: "grades", label: getTranslation("grades") },
-    { key: "semesters", label: getTranslation("semesters") },
+    { key: "dashboard", label: getTranslation("school_dashboard") },
     { key: "sections", label: getTranslation("sections") },
+    // { key: "grades", label: getTranslation("grades") },
+    // { key: "semesters", label: getTranslation("semesters") },
   ];
 
   const getTabTitle = () => {
     switch (activeTab) {
+      case "dashboard": return getTranslation("school_dashboard");
       case "grades": return getTranslation("grades");
       case "semesters": return getTranslation("semesters");
       case "sections": return getTranslation("sections");
@@ -429,10 +432,9 @@ const SchoolDetailsPage = () => {
                 font-medium text-sm
                 whitespace-nowrap
                 transition-all duration-200
-                ${
-                  activeTab === tab.key
-                    ? "bg-gradient-to-r from-primary to-emerald-400 text-white shadow-md shadow-primary/30"
-                    : "bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-white/10"
+                ${activeTab === tab.key
+                  ? "bg-gradient-to-r from-primary to-emerald-400 text-white shadow-md shadow-primary/30"
+                  : "bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-white/10"
                 }
               `}
             >
@@ -441,103 +443,117 @@ const SchoolDetailsPage = () => {
           ))}
         </div>
 
-        {/* Actions bar */}
-        <div
-          className="
-            w-full
-            bg-white/70 dark:bg-[#1e2330]/80
-            backdrop-blur-xl
-            rounded-2xl
-            border border-gray-200/50 dark:border-gray-700/30
-            p-4
-            flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between
-            mb-6
-          "
-        >
-          <Button
-            className="
-              h-12 px-5 gap-3
-              bg-gradient-to-r from-primary to-emerald-400
-              hover:from-primary hover:to-primary
-              text-white font-semibold
-              rounded-xl
-              shadow-lg shadow-primary/25
-              hover:shadow-xl hover:shadow-primary/30
-              transition-all duration-300
-              hover:scale-[1.02] active:scale-[0.98]
-            "
-            onPress={createModal.onOpen}
-          >
-            <AddIcon />
-            <span>{getAddButtonText()}</span>
-          </Button>
+        {/* Dashboard Tab Content */}
+        {activeTab === "dashboard" && schoolId && (
+          <SchoolDashboard schoolId={schoolId} />
+        )}
 
-          <SearchInput
-            value={search}
-            onChange={handleSearchChange}
-            placeholder={getTranslation("search")}
-            loading={isLoading()}
-          />
-        </div>
+        {/* Sections/Grades/Semesters Tab Content */}
+        {activeTab !== "dashboard" && (
+          <>
+            {/* Actions bar */}
+            <div
+              className="
+                w-full
+                bg-white/70 dark:bg-[#1e2330]/80
+                backdrop-blur-xl
+                rounded-2xl
+                border border-gray-200/50 dark:border-gray-700/30
+                p-4
+                flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between
+                mb-6
+              "
+            >
+              <Button
+                className="
+                  h-12 px-5 gap-3
+                  bg-gradient-to-r from-primary to-emerald-400
+                  hover:from-primary hover:to-primary
+                  text-white font-semibold
+                  rounded-xl
+                  shadow-lg shadow-primary/25
+                  hover:shadow-xl hover:shadow-primary/30
+                  transition-all duration-300
+                  hover:scale-[1.02] active:scale-[0.98]
+                "
+                onPress={createModal.onOpen}
+              >
+                <AddIcon />
+                <span>{getAddButtonText()}</span>
+              </Button>
 
-        {/* Header with count */}
-        <div className="flex items-center gap-3 mb-6">
-          <h2 className="text-xl font-bold text-gray-800 dark:text-white">
-            {getTabTitle()}
-          </h2>
-          <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-            {currentData.totalCount}
-          </span>
-        </div>
+              <SearchInput
+                value={search}
+                onChange={handleSearchChange}
+                placeholder={getTranslation("search")}
+                loading={isLoading()}
+              />
+            </div>
 
-        {/* Table */}
-        <DataTable
-          columns={columns}
-          data={currentData.items}
-          loading={isLoading()}
-          emptyMessage={getEmptyMessage()}
-          getRowKey={(item) => item.id}
-        />
+            {/* Header with count */}
+            <div className="flex items-center gap-3 mb-6">
+              <h2 className="text-xl font-bold text-gray-800 dark:text-white">
+                {getTabTitle()}
+              </h2>
+              <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
+                {currentData.totalCount}
+              </span>
+            </div>
 
-        {/* Pagination */}
-        {currentData.totalCount > PAGE_SIZE && (
-          <div className="mt-6">
-            <Pagination
-              currentPage={page}
-              totalPages={totalPages}
-              totalCount={currentData.totalCount}
-              pageSize={PAGE_SIZE}
-              onPageChange={setPage}
+            {/* Table */}
+            <DataTable
+              columns={columns}
+              data={currentData.items}
               loading={isLoading()}
+              emptyMessage={getEmptyMessage()}
+              getRowKey={(item) => item.id}
             />
-          </div>
+
+            {/* Pagination */}
+            {currentData.totalCount > PAGE_SIZE && (
+              <div className="mt-6">
+                <Pagination
+                  currentPage={page}
+                  totalPages={totalPages}
+                  totalCount={currentData.totalCount}
+                  pageSize={PAGE_SIZE}
+                  onPageChange={setPage}
+                  loading={isLoading()}
+                />
+              </div>
+            )}
+          </>
         )}
       </div>
 
       {/* Create Modal */}
-      <AcademicItemModal
-        isOpen={createModal.isOpen}
-        onClose={createModal.onClose}
-        onSubmit={handleCreate}
-        title={getAddButtonText()}
-        loading={creatingGrade || creatingSemester || creatingSection}
-        type={activeTab}
-      />
+      {activeTab !== "dashboard" && (
+        <AcademicItemModal
+          isOpen={createModal.isOpen}
+          onClose={createModal.onClose}
+          onSubmit={handleCreate}
+          title={getAddButtonText()}
+          loading={creatingGrade || creatingSemester || creatingSection}
+          type={activeTab as "grades" | "semesters" | "sections"}
+        />
+      )}
 
       {/* Edit Modal */}
-      <AcademicItemModal
-        isOpen={editModal.isOpen}
-        onClose={() => {
-          editModal.onClose();
-          setSelectedItem(null);
-        }}
-        onSubmit={handleUpdate}
-        title={getTranslation(`edit_${activeTab.slice(0, -1)}`)}
-        initialValue={selectedItem?.name}
-        loading={updatingGrade || updatingSemester || updatingSection}
-        type={activeTab}
-        isEdit
-      />
+      {activeTab !== "dashboard" && (
+        <AcademicItemModal
+          isOpen={editModal.isOpen}
+          onClose={() => {
+            editModal.onClose();
+            setSelectedItem(null);
+          }}
+          onSubmit={handleUpdate}
+          title={getTranslation(`edit_${activeTab.slice(0, -1)}`)}
+          initialValue={selectedItem?.name}
+          loading={updatingGrade || updatingSemester || updatingSection}
+          type={activeTab as "grades" | "semesters" | "sections"}
+          isEdit
+        />
+      )}
 
       {/* Delete Modal */}
       <ConfirmDeleteModal

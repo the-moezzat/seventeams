@@ -51,33 +51,56 @@ const SelectExpriment = ({
     <Dropdown
       classNames={{
         content:
-          "bg-[#444444] dark:bg-[#444850] text-white font-bold text-xs rounded",
+          "bg-white/90 dark:bg-[#1e2330]/95 backdrop-blur-xl border border-gray-200/50 dark:border-gray-700/30 rounded-xl shadow-xl",
       }}
       className="z-10"
     >
       <DropdownTrigger>
         <Button
-          className="w-[154px] p-2 gap-x-3 bg-[#444444] dark:bg-[#444850] text-white font-bold text-xs rounded-md"
+          className="
+            px-4 py-2 gap-2
+            bg-gradient-to-r from-primary to-emerald-400
+            hover:from-primary hover:to-primary
+            text-white font-semibold text-xs
+            rounded-xl
+            shadow-md shadow-primary/20
+            hover:shadow-lg hover:shadow-primary/30
+            hover:scale-[1.02] active:scale-[0.98]
+            transition-all duration-300
+          "
           onClick={() => setSelectedSubject(subject)}
         >
-          <Image src={ArrowIcon} width={18} height={18} radius="none" />
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
           <span>{getTranslation("selectExperiment")}</span>
         </Button>
       </DropdownTrigger>
 
-      <DropdownMenu aria-label="select-experiment">
+      <DropdownMenu
+        aria-label="select-experiment"
+        className="max-h-64 overflow-y-auto"
+      >
         {options.length !== 0 &&
           options.map((option, index) => (
             <DropdownItem
               key={index}
-              className="p-3 flex flex-row-reverse items-center gap-x-3 text-right border-b border-[#FFFEFE29] rounded-none"
+              className="
+                p-3 flex items-center gap-3
+                text-gray-700 dark:text-gray-200
+                hover:bg-primary/10 dark:hover:bg-primary/20
+                rounded-lg
+                transition-all duration-200
+              "
               startContent={
-                <Image
-                  src={option?.icon}
-                  width={18}
-                  height={18}
-                  radius="none"
-                />
+                <div className="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700/50 flex items-center justify-center">
+                  <Image
+                    src={option?.icon}
+                    width={20}
+                    height={20}
+                    radius="none"
+                  />
+                </div>
               }
               onClick={() => {
                 setSelectItem({
@@ -88,7 +111,7 @@ const SelectExpriment = ({
                 });
               }}
             >
-              {getTranslation(option?.name)}
+              <span className="font-medium text-sm">{getTranslation(option?.name)}</span>
             </DropdownItem>
           ))}
       </DropdownMenu>

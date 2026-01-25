@@ -31,6 +31,7 @@ import {
   SelectedSchoolIcon,
   SchoolIcon,
 } from "../../assets/SideBar/Open";
+import Logo from "../../assets/logo_small.png";
 
 // Organisation icon - using settings icon as fallback
 const OrganisationIcon = Settings;
@@ -44,9 +45,8 @@ const CollapseIcon = ({ isCollapsed }: { isCollapsed: boolean }) => (
     viewBox="0 0 24 24"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className={`transition-transform duration-300 ${
-      isCollapsed ? "rotate-180" : ""
-    }`}
+    className={`transition-transform duration-300 ${isCollapsed ? "rotate-180" : ""
+      }`}
   >
     <path
       d="M15 19L8 12L15 5"
@@ -60,8 +60,9 @@ const CollapseIcon = ({ isCollapsed }: { isCollapsed: boolean }) => (
 
 // Mini logo for collapsed state
 const MiniLogo = () => (
-  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-emerald-400 flex items-center justify-center shadow-lg shadow-primary/30">
-    <span className="text-white font-bold text-lg">7</span>
+  <div className="w-10 h-10 rounded-sm  flex items-center justify-center ">
+    {/* <span className="text-white font-bold text-lg">7</span> */}
+    <img src={Logo} width={25} height={25} className="rounded-sm transition-all duration-300" />
   </div>
 );
 
@@ -106,9 +107,8 @@ const Tooltip = ({
             style={{
               top: position.top,
               left: position.left,
-              transform: `translateY(-50%)${
-                language === "ar" ? " translateX(-100%)" : ""
-              }`,
+              transform: `translateY(-50%)${language === "ar" ? " translateX(-100%)" : ""
+                }`,
             }}
           >
             <div className="relative">
@@ -176,10 +176,9 @@ const SideBar = () => {
             group relative w-full flex items-center py-3 rounded-xl
             transition-all duration-300 ease-out
             ${language === "ar" ? "flex-row" : "flex-row"}
-            ${
-              active
-                ? "bg-gradient-to-r from-primary/20 to-primary/5 dark:text-gray-400 text-gray-600 shadow-sm"
-                : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white"
+            ${active
+              ? "bg-gradient-to-r from-primary/20 to-primary/5 dark:text-gray-400 text-gray-600 shadow-sm"
+              : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white"
             }
             ${isCollapsed ? "justify-center px-0" : "px-4 gap-x-4"}
           `}
@@ -233,10 +232,9 @@ const SideBar = () => {
             group relative w-full flex items-center py-3 rounded-xl
             transition-all duration-300 ease-out
             ${language === "ar" ? "flex-row" : "flex-row"}
-            ${
-              active
-                ? "bg-gradient-to-r from-primary/20 to-primary/5 dark:text-gray-400 text-gray-600 shadow-sm"
-                : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white"
+            ${active
+              ? "bg-gradient-to-r from-primary/20 to-primary/5 dark:text-gray-400 text-gray-600 shadow-sm"
+              : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white"
             }
             ${isCollapsed ? "justify-center px-0" : "px-4 gap-x-4"}
           `}
@@ -321,7 +319,7 @@ const SideBar = () => {
                 src={dark ? DarkLogo : LogoImage}
                 width={140}
                 height={45}
-                className="transition-all duration-300"
+                className="rounded-sm transition-all duration-300"
               />
             )}
           </div>
@@ -330,8 +328,7 @@ const SideBar = () => {
           <button
             onClick={toggleCollapsed}
             className={`
-              absolute ${
-                language === "ar" ? "-left-3" : "-right-3"
+              absolute ${language === "ar" ? "-left-3" : "-right-3"
               } top-1/2 -translate-y-1/2
               w-6 h-6 rounded-full
               bg-white dark:bg-gray-800
@@ -371,19 +368,22 @@ const SideBar = () => {
               "sidebar-course",
               "courses"
             )} */}
-            {renderNavItem(
-              "isStudentsAccess",
-              { selected: SelectedStudents, default: Students },
-              "sidebar-students",
-              "students"
-            )}
+            {renderOrganisationsItem()}
             {renderNavItem(
               "isSchoolAccess",
               { selected: SelectedSchoolIcon, default: SchoolIcon },
               "sidebar-schools",
               "schools"
             )}
+
             {renderNavItem(
+              "isStudentsAccess",
+              { selected: SelectedStudents, default: Students },
+              "sidebar-students",
+              "students"
+            )}
+
+            {/* {renderNavItem(
               "isStagesAccess",
               {
                 selected: SelectedSchoolIcon,
@@ -409,20 +409,19 @@ const SideBar = () => {
               },
               "sidebar-semesters",
               "semesters"
-            )}
-            {renderOrganisationsItem()}
+            )} */}
             {/* {renderNavItem(
               "isLibraryAccess",
               { selected: SelectedLibrary, default: Library },
               "sidebar-library",
               "library"
             )} */}
-            {renderNavItem(
+            {/* {renderNavItem(
               "isReportsAccess",
               { selected: SelectedReports, default: Reports },
               "sidebar-reports",
               "reports"
-            )}
+            )} */}
             {renderNavItem(
               "isCertificatesAccess",
               { selected: SelectedCertificates, default: Certificates },

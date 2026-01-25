@@ -365,6 +365,7 @@ const ControlCard = ({ icon, title, neasted, info }: Props) => {
           <div className="flex items-center gap-3">
             {/* Theme Toggle */}
             <div
+              dir="ltr"
               className={`
                 flex items-center gap-2 px-3 py-2
                 bg-gray-100 dark:bg-white/5

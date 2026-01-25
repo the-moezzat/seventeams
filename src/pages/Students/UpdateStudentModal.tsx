@@ -1,18 +1,21 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { useMutation, useQuery } from "@apollo/client";
+import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import { toast } from "sonner";
-import { getStudent, updateStudent, getStudents } from "@/graphql/students";
+import { createStudent, getStudent, getStudents, updateStudent } from "@/graphql/students";
 import { GetStudents } from "@/graphql/reports";
-import { getSchools } from "@/graphql/School";
+import { GET_SCHOOLS_PAGINATED, getSchools } from "@/graphql/School";
 import useTranslationStore from "@/stores/LanguageStore";
 import { useThemeStore } from "@/stores/ThemeStore";
+import { GET_SECTIONS, GET_STAGES } from "@/graphql/EducationalStructure";
 
 type UpdateStudentModalProps = {
+  studentId: string;
   isOpen: boolean;
   onClose: () => void;
-  studentId: string | null;
   onSuccess?: () => void;
+  data?: any;
+  schoolsData?: any;
 };
 
 // ============ CUSTOM INPUT COMPONENT ============
@@ -39,6 +42,7 @@ const CustomInput = ({
 }: CustomInputProps) => {
   const [isFocused, setIsFocused] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+
   const inputType = type === "password" && showPassword ? "text" : type;
 
   return (
@@ -75,12 +79,12 @@ const CustomInput = ({
         {icon && (
           <span
             className={`
-            flex-shrink-0 w-5 h-5
-            text-gray-400 dark:text-gray-500
-            group-focus-within:text-primary
-            transition-colors duration-200
-            ${isRTL ? "ml-3 order-last" : "mr-3"}
-          `}
+              flex-shrink-0 w-5 h-5
+              text-gray-400 dark:text-gray-500
+              group-focus-within:text-primary
+              transition-colors duration-200
+              ${isRTL ? "ml-3 order-last" : "mr-3"}
+            `}
           >
             {icon}
           </span>
@@ -161,7 +165,7 @@ const CustomInput = ({
 
 // ============ CUSTOM SELECT COMPONENT ============
 type SelectOption = {
-  key: string;
+  value: string;
   label: string;
 };
 
@@ -187,7 +191,12 @@ const CustomSelect = ({
   const [isOpen, setIsOpen] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const selectRef = useRef<HTMLDivElement>(null);
-  const selectedOption = options.find((opt) => opt.key === value);
+  const selectedOption = options.find((opt) => opt.value === value);
+  const {getTranslation} = useTranslationStore();
+
+  // useEffect(() => {
+  //   console.log(label,options);
+  // }, [options]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -253,7 +262,7 @@ const CustomSelect = ({
             }
           `}
         >
-          {selectedOption?.label || placeholder}
+          {getTranslation(selectedOption?.label || placeholder)}
         </span>
 
         {/* Arrow */}
@@ -292,10 +301,10 @@ const CustomSelect = ({
           <div className="max-h-48 overflow-y-auto custom-scrollbar">
             {options.map((option, index) => (
               <button
-                key={option.key}
+                key={option.value}
                 type="button"
                 onClick={() => {
-                  onChange(option.key);
+                  onChange(option.value);
                   setIsOpen(false);
                 }}
                 className={`
@@ -304,7 +313,7 @@ const CustomSelect = ({
                   hover:bg-primary/10 hover:text-primary
                   transition-colors duration-150
                   ${isRTL ? "text-right" : "text-left"}
-                  ${value === option.key ? "bg-primary/5 text-primary" : ""}
+                  ${value === option.value ? "bg-primary/5 text-primary" : ""}
                   ${
                     index !== options.length - 1
                       ? "border-b border-gray-50 dark:border-gray-700/50"
@@ -313,8 +322,9 @@ const CustomSelect = ({
                 `}
                 dir={isRTL ? "rtl" : "ltr"}
               >
-                <span className="flex items-center gap-2">
-                  {value === option.key && (
+                <span className="flex items-center gap-2 justify-between">
+                  {getTranslation(option.label)}
+                  {value === option.value && (
                     <svg
                       className="w-4 h-4 text-primary"
                       fill="currentColor"
@@ -327,7 +337,6 @@ const CustomSelect = ({
                       />
                     </svg>
                   )}
-                  {option.label}
                 </span>
               </button>
             ))}
@@ -381,40 +390,15 @@ const LockIcon = () => (
 );
 
 // ============ MAIN MODAL ============
-const gradeOptions = [
-  { key: "High", label: "High School" },
-  { key: "Middle", label: "Middle School" },
-  { key: "Primary", label: "Primary School" },
-];
 
-const primaryClassOptions = [
-  { key: "first", label: "First Grade" },
-  { key: "second", label: "Second Grade" },
-  { key: "third", label: "Third Grade" },
-  { key: "fourth", label: "Fourth Grade" },
-  { key: "fifth", label: "Fifth Grade" },
-  { key: "sixth", label: "Sixth Grade" },
-];
-
-const secondaryClassOptions = [
-  { key: "first", label: "First Grade" },
-  { key: "second", label: "Second Grade" },
-  { key: "third", label: "Third Grade" },
-];
-
-const classAlphaOptions = [
-  { key: "A", label: "Section A" },
-  { key: "B", label: "Section B" },
-  { key: "C", label: "Section C" },
-  { key: "D", label: "Section D" },
-  { key: "E", label: "Section E" },
-];
 
 const UpdateStudentModal = ({
+  studentId,
   isOpen,
   onClose,
-  studentId,
   onSuccess,
+  data,
+  schoolsData,
 }: UpdateStudentModalProps) => {
   const { language, getTranslation } = useTranslationStore();
   const { dark } = useThemeStore();
@@ -425,11 +409,10 @@ const UpdateStudentModal = ({
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [selectedSchool, setSelectedSchool] = useState("");
-  const [selectedTeam, setSelectedTeam] = useState("");
-  const [selectedClass, setSelectedClass] = useState("");
-  const [selectedClassAlpha, setSelectedClassAlpha] = useState("");
+  const [selectedStage, setSelectedStage] = useState("");
+  const [selectedGrade, setSelectedGrade] = useState("");
+  const [selectedSection, setSelectedSection] = useState("");
 
-  const { data: schoolsData } = useQuery(getSchools);
   const { data: studentData, loading: studentLoading } = useQuery(getStudent, {
     variables: { studentId },
     skip: !studentId,
@@ -446,8 +429,11 @@ const UpdateStudentModal = ({
         getTranslation("student_updated_success") ||
           "Student updated successfully"
       );
+      resetForm();
+
       onClose();
       onSuccess?.();
+     
     },
     onError: (error) => {
       toast.error(error.message);
@@ -455,42 +441,100 @@ const UpdateStudentModal = ({
   });
 
   // Load student data when modal opens
+
+
+
+  
+
+  const stages =
+    data?.stages?.items?.map((s: any) => ({
+      value: s.id,
+      label: s.name,
+    })) || [];
+
+  const grades =
+    data?.stages?.items?.find((s: any) => s.id === selectedStage)?.grades.map((g: any) => ({
+      value: g.id,
+      label: g.name,
+    })) || [];
+
+  const [getSections, { data: sectionsData }] = useLazyQuery(GET_SECTIONS,
+    {
+      variables: {
+        schoolId: selectedSchool,
+        skip: 0,
+        take: 100,
+        search: "",
+        includeDeleted: false,
+      },
+    }
+  );
+
+  const sections = sectionsData?.sections?.items?.map((s: any) => ({
+    value: s.id,
+    label: s.name,
+  })) || [];
+
   useEffect(() => {
-    if (studentData?.student) {
-      const student = studentData.student;
-      setName(student.name || "");
-      setFacilityId(student.facilityId || "");
-      setSelectedSchool(student.team?.school?.schoolId || "");
-      setSelectedTeam(student.team?.name || "");
-      setSelectedClass(student.class?.number || "");
-      setSelectedClassAlpha(student.classalpha || "");
-      setPassword("");
-      setConfirmPassword("");
+    // console.log("selectedSchool", selectedSchool);
+    if (selectedSchool) {
+      getSections();
+    }
+  }, [selectedSchool]);
+  
+
+  // const [createStudentMutation, { loading }] = useMutation(createStudent, {
+  //   refetchQueries: [{ query: getStudents }, { query: GetStudents }],
+  //   onCompleted: () => {
+  //     toast.success(
+  //       getTranslation("student_created_success") ||
+  //         "Student created successfully"
+  //     );
+  //     resetForm();
+  //     onClose();
+  //     onSuccess?.();
+  //   },
+  //   onError: (error) => {
+  //     toast.error(error.message);
+  //   },
+  // });
+
+  useEffect(() => {
+    if (studentData) {
+      setName(studentData.student.name);
+      setFacilityId(studentData.student.facilityId);
+      setSelectedSchool(studentData.student.schoolId);
+      setSelectedStage(studentData.student.stageId);
+      setSelectedGrade(studentData.student.gradeId);
+      setSelectedSection(studentData.student.sectionId);
     }
   }, [studentData]);
 
-  // Reset when modal closes
-  useEffect(() => {
-    if (!isOpen) {
-      setPassword("");
-      setConfirmPassword("");
-    }
-  }, [isOpen]);
+  const resetForm = () => {
+    setName("");
+    setFacilityId("");
+    setPassword("");
+    setConfirmPassword("");
+    setSelectedSchool("");
+    setSelectedStage("");
+    setSelectedGrade("");
+    setSelectedSection("");
+  };
 
   const handleSubmit = async () => {
     if (
       !name ||
       !facilityId ||
       !selectedSchool ||
-      !selectedTeam ||
-      !selectedClass ||
-      !selectedClassAlpha
+      !selectedStage ||
+      !selectedGrade ||
+      !selectedSection
     ) {
       return toast.error(
         getTranslation("please_fill_all_fields") || "Please fill all fields"
       );
     }
-    if (password && password !== confirmPassword) {
+    if (password !== confirmPassword) {
       return toast.error(
         getTranslation("passwords_do_not_match") || "Passwords do not match"
       );
@@ -503,43 +547,27 @@ const UpdateStudentModal = ({
           name,
           facilityId,
           schoolId: selectedSchool,
-          teamName: selectedTeam,
-          classNumber: selectedClass,
-          classalpha: selectedClassAlpha,
-          ...(password && { password }),
+          sectionId: selectedSection,
+          gradeId: selectedGrade,
+          stageId: selectedStage,
+          password,
         },
-        // image: null,
-        // removeImage: false,
+        image: null,
       },
     });
   };
 
   const schools =
-    schoolsData?.admin?.schools?.map((s: any) => ({
-      key: s.schoolId,
+    schoolsData?.schools?.items?.map((s: any) => ({
+      value: s.schoolId,
       label: s.name,
     })) || [];
 
-  const classOptions =
-    selectedTeam === "Primary" ? primaryClassOptions : secondaryClassOptions;
+    // useEffect(() => {
+    //   console.log("schoolsData", schoolsData);
+    // }, [schoolsData]);
 
-  // Localized options
-  const localizedGradeOptions = gradeOptions.map((opt) => ({
-    ...opt,
-    label: getTranslation(opt.key.toLowerCase() + "_school") || opt.label,
-  }));
 
-  const localizedClassOptions = classOptions.map((opt) => ({
-    ...opt,
-    label: getTranslation(opt.key + "_grade") || opt.label,
-  }));
-
-  const localizedAlphaOptions = classAlphaOptions.map((opt) => ({
-    ...opt,
-    label: getTranslation("section")
-      ? `${getTranslation("section")} ${opt.key}`
-      : opt.label,
-  }));
 
   if (!isOpen) return null;
 
@@ -562,7 +590,7 @@ const UpdateStudentModal = ({
         `}
         style={{ direction: isRTL ? "rtl" : "ltr" }}
       >
-        {/* Header Gradient - Blue theme for edit */}
+        {/* Header Gradient */}
         <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-br from-primary/10 via-emerald-400/5 to-transparent pointer-events-none" />
 
         {/* Close Button */}
@@ -599,11 +627,11 @@ const UpdateStudentModal = ({
           <div className="flex items-center gap-4">
             <div
               className="
-              w-14 h-14 rounded-2xl
-              bg-gradient-to-br from-primary to-emerald-400
-              flex items-center justify-center
-              shadow-lg shadow-primary/30
-            "
+                w-14 h-14 rounded-2xl
+                bg-gradient-to-br from-primary to-emerald-400
+                flex items-center justify-center
+                shadow-lg shadow-primary/30
+              "
             >
               <svg
                 className="w-7 h-7 text-white"
@@ -615,17 +643,17 @@ const UpdateStudentModal = ({
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"
+                  d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z"
                 />
               </svg>
             </div>
             <div>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-                {getTranslation("edit_student") || "Edit Student"}
+                {getTranslation("update_student") || "Update Student"}
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
                 {getTranslation("update_student_details") ||
-                  "Update student information"}
+                  "Update the student information below"}
               </p>
             </div>
           </div>
@@ -633,86 +661,89 @@ const UpdateStudentModal = ({
 
         {/* Body */}
         <div className="px-8 pb-6 overflow-y-auto max-h-[calc(90vh-220px)] custom-scrollbar">
-          {studentLoading ? (
-            <div className="flex flex-col items-center justify-center py-16">
-              <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
-              <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
-                {getTranslation("loading") || "Loading..."}
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {/* Name */}
-              <CustomInput
-                label={getTranslation("student_name") || "Student Name"}
-                placeholder={
-                  getTranslation("enter_student_name") || "Enter full name"
-                }
-                value={name}
-                onChange={setName}
-                icon={<UserIcon />}
-                isRTL={isRTL}
-              />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {/* Name */}
+            <CustomInput
+              label={getTranslation("student_name") || "Student Name"}
+              placeholder={
+                getTranslation("enter_student_name") || "Enter full name"
+              }
+              value={name}
+              onChange={setName}
+              icon={<UserIcon />}
+              isRTL={isRTL}
+            />
 
-              {/* ID */}
-              <CustomInput
-                label={getTranslation("student_id") || "Student ID"}
-                placeholder={
-                  getTranslation("enter_student_id") || "Enter student ID"
-                }
-                value={facilityId}
-                onChange={setFacilityId}
-                icon={<IdIcon />}
-                isRTL={isRTL}
-              />
+            {/* ID */}
+            <CustomInput
+              label={getTranslation("student_id") || "Student ID"}
+              placeholder={
+                getTranslation("enter_student_id") || "Enter student ID"
+              }
+              value={facilityId}
+              onChange={setFacilityId}
+              icon={<IdIcon />}
+              isRTL={isRTL}
+            />
 
-              {/* School */}
-              <CustomSelect
-                label={getTranslation("school") || "School"}
-                placeholder={getTranslation("choose_school") || "Select school"}
-                options={schools}
-                value={selectedSchool}
-                onChange={setSelectedSchool}
-                isRTL={isRTL}
-              />
+            {/* School */}
+            <CustomSelect
+              label={getTranslation("school") || "School"}
+              placeholder={getTranslation("choose_school") || "Select school"}
+              options={schools}
+              value={selectedSchool}
+              onChange={setSelectedSchool}
+              isRTL={isRTL}
+            />
 
-              {/* Grade */}
-              <CustomSelect
-                label={getTranslation("grade") || "Grade Level"}
-                placeholder={getTranslation("choose_grade") || "Select grade"}
-                options={localizedGradeOptions}
-                value={selectedTeam}
-                onChange={(v) => {
-                  setSelectedTeam(v);
-                  setSelectedClass("");
-                }}
-                isRTL={isRTL}
-              />
+            {/* Stage */}
+            <CustomSelect
+              label={getTranslation("stage") || "Stage"}
+              placeholder={getTranslation("choose_stage") || "Select stage"}
+              options={stages}
+              value={selectedStage}
+              onChange={(v) => {
+                console.log(v);
+                setSelectedStage(v);
+                setSelectedGrade("");
+              }}
+              isRTL={isRTL}
+            />
 
-              {/* Class */}
-              <CustomSelect
-                label={getTranslation("class") || "Class"}
-                placeholder={getTranslation("choose_class") || "Select class"}
-                options={localizedClassOptions}
-                value={selectedClass}
-                onChange={setSelectedClass}
-                disabled={!selectedTeam}
-                isRTL={isRTL}
-              />
+            {/* Grade */}
+            <CustomSelect
+              label={getTranslation("grade") || "Grade Level"}
+              placeholder={getTranslation("choose_grade") || "Select grade"}
+              options={grades}
+              value={selectedGrade}
+              onChange={(v) => {
+                setSelectedGrade(v);
+              }}
+              isRTL={isRTL}
+            />
 
-              {/* Section */}
-              <CustomSelect
-                label={getTranslation("section") || "Section"}
-                placeholder={
-                  getTranslation("choose_section") || "Select section"
-                }
-                options={localizedAlphaOptions}
-                value={selectedClassAlpha}
-                onChange={setSelectedClassAlpha}
-                isRTL={isRTL}
-              />
+            {/* Class */}
+            {/* <CustomSelect
+              label={getTranslation("class") || "Class"}
+              placeholder={getTranslation("choose_class") || "Select class"}
+              options={localizedClassOptions}
+              value={selectedClass}
+              onChange={setSelectedClass}
+              disabled={!selectedTeam}
+              isRTL={isRTL}
+            /> */}
 
-              {/* Password Note */}
+            {/* Section */}
+            <CustomSelect
+              label={getTranslation("section") || "Section"}
+              placeholder={getTranslation("choose_section") || "Select section"}
+              options={sections}
+              value={selectedSection}
+              onChange={setSelectedSection}
+              isRTL={isRTL}
+            />
+
+            {/* Password Note */}
               <div className="md:col-span-2 flex items-center gap-2 px-4 py-3 rounded-xl bg-primary/5 border border-primary/10">
                 <svg
                   className="w-5 h-5 text-primary flex-shrink-0"
@@ -733,39 +764,35 @@ const UpdateStudentModal = ({
                 </span>
               </div>
 
-              {/* Password */}
-              <CustomInput
-                label={getTranslation("new_password") || "New Password"}
-                placeholder={
-                  getTranslation("enter_new_password") ||
-                  "Enter new password (optional)"
-                }
-                value={password}
-                onChange={setPassword}
-                type="password"
-                // icon={<LockIcon />}
-                showPasswordToggle
-                isRTL={isRTL}
-              />
+            {/* Password */}
+            <CustomInput
+              label={getTranslation("password") || "Password"}
+              placeholder={
+                getTranslation("enter_password") || "Create password"
+              }
+              value={password}
+              onChange={setPassword}
+              type="password"
+              //   icon={<LockIcon />}
+              showPasswordToggle
+              isRTL={isRTL}
+            />
 
-              {/* Confirm Password */}
-              <CustomInput
-                label={
-                  getTranslation("confirm_new_password") || "Confirm Password"
-                }
-                placeholder={
-                  getTranslation("confirm_new_password_placeholder") ||
-                  "Confirm new password"
-                }
-                value={confirmPassword}
-                onChange={setConfirmPassword}
-                type="password"
-                // icon={<LockIcon />}
-                showPasswordToggle
-                isRTL={isRTL}
-              />
-            </div>
-          )}
+            {/* Confirm Password */}
+            <CustomInput
+              label={getTranslation("confirm_password") || "Confirm Password"}
+              placeholder={
+                getTranslation("confirm_password_placeholder") ||
+                "Confirm password"
+              }
+              value={confirmPassword}
+              onChange={setConfirmPassword}
+              type="password"
+              //   icon={<LockIcon />}
+              showPasswordToggle
+              isRTL={isRTL}
+            />
+          </div>
         </div>
 
         {/* Footer */}
@@ -794,7 +821,7 @@ const UpdateStudentModal = ({
 
           <button
             onClick={handleSubmit}
-            disabled={loading || studentLoading}
+            disabled={loading}
             className="
               flex-1 h-12 rounded-xl
               bg-gradient-to-r from-primary to-emerald-400
@@ -839,10 +866,10 @@ const UpdateStudentModal = ({
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    d="M4.5 12.75l6 6 9-13.5"
+                    d="M12 4.5v15m7.5-7.5h-15"
                   />
                 </svg>
-                {getTranslation("save_changes") || "Save Changes"}
+                {getTranslation("update_student") || "Update Student"}
               </>
             )}
           </button>

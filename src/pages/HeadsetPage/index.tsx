@@ -107,7 +107,7 @@ const HeadsetPage = () => {
     const connectReplyHandler = (event, arg) => {
       if (arg === "Connected") setIsLoading(false);
     };
-    
+
     if (ipcRenderer) {
       ipcRenderer.on("connect-reply", connectReplyHandler);
     }
@@ -127,7 +127,7 @@ const HeadsetPage = () => {
 
   useEffect(() => {
     if (!ipcRenderer) return;
-    
+
     ipcRenderer.on("screenshot-reply", (event, arg) => {
       console.log(arg + " " + Date.now());
       setUploadPath(arg);
@@ -177,49 +177,56 @@ const HeadsetPage = () => {
 
   console.log(device);
 
+  const isArabic = language === "ar";
+
   return (
-    <div className=" ">
+    <div className="flex flex-col min-h-full">
       <ControlCard
         icon="Headset"
         title="sidebar-headset"
         neasted={true}
         info="HeadsetPageDescription"
       />
-      {loading || isLoading ? (
-        <div className=" mt-[35%]">
-          <Loading />
-        </div>
-      ) : (
-        <div
-          className="flex flex-col mt-6 items-center gap-y-6 pb-5"
-          style={{
-            direction: language === "ar" ? "rtl" : "ltr",
-          }}
-        >
-          <div className="w-full flex  items-center gap-x-4">
-            {device && (
-              <FirstCard
+
+      {/* Content area */}
+      <div
+        className="flex-1 px-6 py-5"
+        style={{ direction: isArabic ? "rtl" : "ltr" }}
+      >
+        {loading || isLoading ? (
+          <div className="flex items-center justify-center py-24">
+            <Loading />
+          </div>
+        ) : (
+          <div className="flex flex-col gap-6">
+            {/* Top row - Device info + Actions */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {device && (
+                <FirstCard
+                  device={device.deviceByMac}
+                  deviceState={deviceState}
+                />
+              )}
+              <SecondCard
+                ipcRenderer={ipcRenderer}
                 device={device.deviceByMac}
-                deviceState={deviceState}
+                dispatchIsImageUpload={dispatchIsImageUpload}
+                onOpen={onOpenImage}
+                isElectron={isElectron}
               />
-            )}
-            <SecondCard
-              ipcRenderer={ipcRenderer}
-              device={device.deviceByMac}
-              dispatchIsImageUpload={dispatchIsImageUpload}
-              onOpen={onOpenImage}
-              isElectron={isElectron}
-            />
+            </div>
+
+            {/* Bottom row - Courses + Progress */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <ThridCard />
+              <FourthCard
+                chemistryProgres={chemistryProgres}
+                physicsProgres={physicsProgres}
+              />
+            </div>
           </div>
-          <div className="w-full flex items-center gap-x-4">
-            <ThridCard />
-            <FourthCard
-              chemistryProgres={chemistryProgres}
-              physicsProgres={physicsProgres}
-            />
-          </div>
-        </div>
-      )}
+        )}
+      </div>
       <UploadMoadl
         isOpen={isOpenImage}
         onOpenChange={onOpenChangeImage}

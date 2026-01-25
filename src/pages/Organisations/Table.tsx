@@ -16,7 +16,7 @@ import {
   GET_ORGANISATIONS_PAGINATED,
   DELETE_ORGANISATION,
 } from "@/graphql/organisations";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import useTranslationStore from "@/stores/LanguageStore";
 import { useThemeStore } from "@/stores/ThemeStore";
 import {
@@ -29,10 +29,13 @@ import DeleteConfirmationModal from "./DeleteConfirmationModal";
 import AddSchoolToOrgModal from "./AddSchoolToOrgModal";
 import AddAdminToOrgModal from "./AddAdminToOrgModal";
 import { toast } from "sonner";
+import { ViewIcon } from "@/Components/shared";
 
 // Icons
 import EditIcon from "@/assets/schools/Edit/Edit_Pencil_Line_01.svg";
 import LightEditIcon from "@/assets/schools/dark/Edit_Pencil_Line_01.svg";
+import { CiEdit } from "react-icons/ci";
+import { MdDeleteOutline } from "react-icons/md";
 
 type OrganisationsTableProps = {
   searchQuery: string;
@@ -62,6 +65,7 @@ const OrganisationsTable = ({
 }: OrganisationsTableProps) => {
   const { dark } = useThemeStore();
   const { language, getTranslation } = useTranslationStore();
+  const navigate = useNavigate();
 
   // Calculate skip based on current page
   const skip = (currentPage - 1) * itemsPerPage;
@@ -308,35 +312,52 @@ const OrganisationsTable = ({
                 {/* Actions */}
                 <TableCell>
                   <div className="flex items-center justify-center gap-2 flex-wrap">
+                    {/* View Button */}
+                    <Tooltip className="rounded-md" content={getTranslation("view_details")}>
+                      <button
+                        onClick={() => navigate(`/organisations/${org.id}`)}
+                        className="
+                          w-9 h-9 rounded-xl
+                          flex items-center justify-center
+                          bg-gradient-to-br from-primary/10 to-emerald-400/10
+                          dark:from-primary/20 dark:to-emerald-400/20
+                          hover:from-primary/30 hover:to-emerald-400/30
+                          border border-primary/20 dark:border-primary/30
+                          hover:border-primary/50
+                          text-primary
+                          transition-all duration-300
+                          hover:scale-110
+                        "
+                      >
+                        <ViewIcon className="w-4 h-4" />
+                      </button>
+                    </Tooltip>
+
                     {canUpdateOrganisation() && (
-                      <Tooltip content={getTranslation("edit")}>
+                      <Tooltip className="rounded-md" content={getTranslation("edit")}>
                         <button
                           onClick={() => handleEdit(org)}
                           className="
                             w-9 h-9 rounded-xl
                             flex items-center justify-center
-                            bg-gradient-to-br from-gray-100 to-gray-50
-                            dark:from-gray-700 dark:to-gray-800
-                            hover:from-primary/20 hover:to-primary/10
-                            dark:hover:from-primary/30 dark:hover:to-primary/20
-                            border border-gray-200/50 dark:border-gray-700/50
-                            hover:border-primary/30
+                            bg-gradient-to-br from-primary/10 to-emerald-400/10
+                            dark:from-primary/20 dark:to-emerald-400/20
+                            hover:from-primary/30 hover:to-emerald-400/30
+                            border border-primary/20 dark:border-primary/30
+                            hover:border-primary/50
+                            text-primary
                             transition-all duration-300
                             hover:scale-110
                           "
                         >
-                          <img
-                            src={dark ? EditIcon : LightEditIcon}
-                            alt="Edit"
-                            className="w-4 h-4"
-                          />
+                          <CiEdit className="text-xl" />
                         </button>
                       </Tooltip>
                     )}
 
                     {canAssignAdminToSchool() && (
                       <>
-                        <Tooltip content={getTranslation("add_school")}>
+                        <Tooltip className="rounded-md" content={getTranslation("add_school")}>
                           <Button
                             size="sm"
                             className="
@@ -352,14 +373,13 @@ const OrganisationsTable = ({
                           </Button>
                         </Tooltip>
 
-                        <Tooltip content={getTranslation("add_admin")}>
+                        <Tooltip className="rounded-md" content={getTranslation("add_admin")}>
                           <Button
                             size="sm"
                             className="
                               h-8 px-3 text-xs font-semibold
-                              bg-gray-100 dark:bg-gray-700
-                              hover:bg-gray-200 dark:hover:bg-gray-600
-                              text-gray-600 dark:text-gray-300
+                              bg-primary/10 hover:bg-primary/20
+                              text-primary
                               rounded-lg
                               transition-all duration-300
                             "
@@ -372,19 +392,23 @@ const OrganisationsTable = ({
                     )}
 
                     {canDeleteOrganisation() && (
-                      <Tooltip content={getTranslation("delete")}>
+                      <Tooltip className="rounded-md" content={getTranslation("delete")}>
                         <Button
                           size="sm"
                           className="
-                            h-8 px-3 text-xs font-semibold
+                            w-9 h-9 rounded-xl
+                            flex items-center justify-center
                             bg-red-500/10 hover:bg-red-500/20
                             text-red-500
-                            rounded-lg
+              
                             transition-all duration-300
+                            hover:scale-110
+                            p-0
+                            min-w-9 min-h-9
                           "
                           onPress={() => handleDelete(org)}
                         >
-                          {getTranslation("delete")}
+                          <MdDeleteOutline className="text-lg" />
                         </Button>
                       </Tooltip>
                     )}

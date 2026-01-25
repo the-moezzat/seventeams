@@ -304,3 +304,134 @@ export const DELETE_SECTION = gql`
     }
   }
 `;
+
+// ============ SCHOOL DASHBOARD ============
+
+export const GET_SCHOOL_DASHBOARD = gql`
+  query SchoolDashboard($schoolId: String!) {
+    schoolDashboard(schoolId: $schoolId) {
+      school {
+        schoolId
+        name
+        uniqueId
+      }
+      cards {
+        totalStudents
+        activeStudents
+        totalExperiments
+        avgProgress
+        totalTrainingTime
+        certificatesIssued
+        avgPracticalGrade
+        avgTheoreticalGrade
+        avgVRTimePerStudent
+      }
+      lineCharts {
+        studentsOverTime {
+          label
+          value
+        }
+        experimentsOverTime {
+          label
+          value
+        }
+        trainingTimeOverTime {
+          label
+          value
+        }
+        weeklyUsage {
+          label
+          value
+        }
+      }
+      pieCharts {
+        studentsByGrade {
+          stageName
+          gradeName
+          label
+          value
+          percentage
+        }
+        studentsBySection {
+          label
+          value
+          percentage
+        }
+        experimentCompletion {
+          label
+          value
+          percentage
+        }
+        studentPerformance {
+          label
+          value
+          percentage
+        }
+      }
+      barCharts {
+        experimentsByChapter {
+          label
+          value
+        }
+        avgGradesByExperiment {
+          label
+          value
+        }
+        topStudentsByProgress {
+          label
+          value
+        }
+        usageVsPerformance {
+          label
+          vrTime
+          avgGrade
+        }
+      }
+      segmentation {
+        highPerformers {
+          count
+          percentage
+          avgVRUsage
+          improvementRate
+          students {
+            studentId
+            name
+            avgProgress
+            avgGrade
+            totalVRTime
+          }
+        }
+        average {
+          count
+          percentage
+          avgVRUsage
+          improvementRate
+        }
+        atRisk {
+          count
+          percentage
+          avgVRUsage
+          improvementRate
+        }
+      }
+      engagement {
+        vrSessionsPerStudent
+        weeklyActiveStudents
+        totalSessions
+        peakUsageHours {
+          hour
+          label
+          sessions
+        }
+      }
+      difficultyIndex {
+        experimentId
+        experimentName
+        avgGrade
+        avgTimeSpent
+        difficultyScore
+        attemptCount
+      }
+    }
+  }
+`;

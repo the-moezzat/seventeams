@@ -419,6 +419,8 @@ const StudentsPage = () => {
 
       {/* Update Student Modal */}
       <UpdateStudentModal
+        data={stagesData}
+        schoolsData={schoolsData}
         isOpen={updateModal.isOpen}
         onClose={() => {
           updateModal.onClose();
