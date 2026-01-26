@@ -181,6 +181,7 @@ const HeadsetPage = () => {
 
   return (
     <div className="flex flex-col min-h-full">
+      {/* Full-width navbar */}
       <ControlCard
         icon="Headset"
         title="sidebar-headset"
@@ -193,39 +194,74 @@ const HeadsetPage = () => {
         className="flex-1 px-6 py-5"
         style={{ direction: isArabic ? "rtl" : "ltr" }}
       >
-        {loading || isLoading ? (
-          <div className="flex items-center justify-center py-24">
-            <Loading />
-          </div>
-        ) : (
-          <div className="flex flex-col gap-6">
-            {/* Top row - Device info + Actions */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {device && (
-                <FirstCard
-                  device={device.deviceByMac}
-                  deviceState={deviceState}
-                />
-              )}
-              <SecondCard
-                ipcRenderer={ipcRenderer}
-                device={device.deviceByMac}
-                dispatchIsImageUpload={dispatchIsImageUpload}
-                onOpen={onOpenImage}
-                isElectron={isElectron}
-              />
-            </div>
+        {/* Top action bar */}
+        <div
+          className="
+            w-full
+            bg-white/70 dark:bg-[#1e2330]/80
+            backdrop-blur-xl
+            rounded-2xl
+            border border-gray-200/50 dark:border-gray-700/30
+            p-4
+            flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between
+          "
+        >
+          {/* Header with device info */}
+          {/* <div className="flex items-center gap-3">
+            <h2 className="text-xl font-bold text-gray-800 dark:text-white">
+              {getTranslation("device_details")}
+            </h2>
+            {device?.deviceByMac?.student?.[0]?.name && (
+              <span
+                className="
+                  text-xs font-semibold
+                  text-primary
+                  bg-primary/10
+                  px-3 py-1 rounded-full
+                "
+              >
+                {device.deviceByMac.student[0].name}
+              </span>
+            )}
+          </div> */}
+        </div>
 
-            {/* Bottom row - Courses + Progress */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <ThridCard />
-              <FourthCard
-                chemistryProgres={chemistryProgres}
-                physicsProgres={physicsProgres}
-              />
+        {/* Main content */}
+        <div className="mt-6">
+          {loading || isLoading ? (
+            <div className="flex items-center justify-center py-24">
+              <Loading />
             </div>
-          </div>
-        )}
+          ) : (
+            <div className="flex flex-col gap-6">
+              {/* Top row - Device info + Actions */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {device && (
+                  <FirstCard
+                    device={device.deviceByMac}
+                    deviceState={deviceState}
+                  />
+                )}
+                <SecondCard
+                  ipcRenderer={ipcRenderer}
+                  device={device.deviceByMac}
+                  dispatchIsImageUpload={dispatchIsImageUpload}
+                  onOpen={onOpenImage}
+                  isElectron={isElectron}
+                />
+              </div>
+
+              {/* Bottom row - Courses + Progress */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <ThridCard />
+                <FourthCard
+                  chemistryProgres={chemistryProgres}
+                  physicsProgres={physicsProgres}
+                />
+              </div>
+            </div>
+          )}
+        </div>
       </div>
       <UploadMoadl
         isOpen={isOpenImage}

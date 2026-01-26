@@ -1,213 +1,282 @@
+/* Calendar Container */
+.react-calendar {
+  width: 100%;
+  max-width: 100%;
+  background-color: transparent;
+  color: #374151;
+  border-radius: 16px;
+  font-family: inherit;
+  line-height: 1.5em;
+  border: none;
+}
 
-  
-  .dark .react-calendar {
-    background-color: #252A33;
-    color: white;
-  }
-  
-  .react-calendar {
-    width: 350px;
-    max-width: 100%;
-    background-color: #fff;
-    color: #222;
-    border-radius: 8px;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.125em;
-  }
-  
-  .react-calendar--doubleView {
-    width: 700px;
-  }
-  .react-calendar--doubleView .react-calendar__viewContainer {
-    display: flex;
-    margin: -0.5em;
-  }
-  .react-calendar--doubleView .react-calendar__viewContainer > * {
-    width: 50%;
-    margin: 0.5em;
-  }
-  .react-calendar,
-  .react-calendar *,
-  .react-calendar *:before,
-  .react-calendar *:after {
-    -moz-box-sizing: border-box;
-    -webkit-box-sizing: border-box;
-    box-sizing: border-box;
-  }
-  .react-calendar button {
-    margin: 0;
-    border: 0;
-    outline: none;
-  }
-  .react-calendar button:enabled:hover {
-    cursor: pointer;
-  }
-  .react-calendar__navigation {
-    display: flex;
-    height: 44px;
-    margin-bottom: 1em;
-  }
-  .react-calendar__navigation button {
-    color: #2DEC4C;
-    min-width: 44px;
-    background: none;
-    font-size: 16px;
-    margin-top: 8px;
-  }
-    .dark .react-calendar__navigation button:disabled {
-        color: rgba(255, 255, 255, 0.20);
-    }
-  .react-calendar__navigation button:disabled {
-    background-color: #f0f0f0;
-  }
-  .dark .react-calendar__navigation button:enabled:hover,
-    .dark .react-calendar__navigation button:enabled:focus {
-        background-color: rgba(255, 255, 255, 0.23);
-    }
-  .react-calendar__navigation button:enabled:hover,
-  .react-calendar__navigation button:enabled:focus {
-    background-color: #f8f8fa;
-  }
-  .react-calendar__month-view__weekdays {
-    text-align: center;
-    text-transform: uppercase;
-    font-weight: bold;
-    font-size: 0.75em;
-  }
-  .react-calendar__month-view__weekdays__weekday {
-    padding: 0.5em;
-  }
-  .react-calendar__month-view__weekNumbers .react-calendar__tile {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.75em;
-    font-weight: bold;
-  }
-  .react-calendar__month-view__days__day--weekend {
-    color: #2DEC4C;
-  }
-  .react-calendar__month-view__days__day--neighboringMonth {
-    color: #757575;
-  }
-  .react-calendar__year-view .react-calendar__tile,
-  .react-calendar__decade-view .react-calendar__tile,
-  .react-calendar__century-view .react-calendar__tile {
-    padding: 2em 0.5em;
-  }
-  .react-calendar__tile {
-    max-width: 100%;
-    padding: 10px 6.6667px;
-    background: none;
-    text-align: center;
-    line-height: 16px;
-  }
-  .dark .react-calendar__tile:disabled {
-    color: rgba(255, 255, 255, 0.20);
-  }
-  .react-calendar__tile:disabled {
-    background-color: rgba(255, 255, 255, 0.20);
-  }
- 
-  .dark .react-calendar__tile:enabled:hover,
-    .dark .react-calendar__tile:enabled:focus {
-        background-color: rgba(255, 255, 255, 0.40);
-    }
-  .react-calendar__tile:enabled:hover,
-  .react-calendar__tile:enabled:focus {
-    background: #f8f8fa;
-    color: #2DEC4C;
-    border-radius: 6px;
-  }
+.dark .react-calendar {
+  background-color: transparent;
+  color: #e5e7eb;
+}
 
-  .react-calendar__tile--now {
-    background: #646269;
-    border-radius: 6px;
-    font-weight: bold;
-    color: #fff;
-  }
-  .react-calendar__tile--now:enabled:hover,
-  .react-calendar__tile--now:enabled:focus {
-    background: #2DEC4C33;
-    border-radius: 6px;
-    font-weight: bold;
-    color: #2DEC4C;
-  }
-  .react-calendar__tile--hasActive {
-    background: #2DEC4C;
-  }
- 
-  .react-calendar__tile--hasActive:enabled:hover,
-  .react-calendar__tile--hasActive:enabled:focus {
-    background: #f8f8fa;
-  }
-  .react-calendar__tile--active {
-    background: #2DEC4C;
-    border-radius: 6px;
-    font-weight: bold;
-    color: white;
-  }
-  .react-calendar__tile--active:enabled:hover,
-  .react-calendar__tile--active:enabled:focus {
-    background: #2DEC4C;
-    color: white;
-  }
-  .dark .react-calendar--selectRange .react-calendar__tile--hover {
-    background-color: rgba(255, 255, 255, 0.23);
-  }
-  .react-calendar--selectRange .react-calendar__tile--hover {
-    background-color: #f8f8fa;
-  }
-  .dark .react-calendar__tile--range {
-    background: rgba(199, 199, 199, 0.15);
-    color: #8CFF9F;
-    border-radius: 0;
-  }
-  .react-calendar__tile--range {
-    background: rgba(199, 199, 199, 0.70);
-    color: #009017;
-    border-radius: 0;
-  }
- 
-  .react-calendar__tile--rangeStart {
-    border-top-right-radius:  6px;
-    border-bottom-right-radius:  6px;
-    border-top-left-radius: 6px;
-    border-bottom-left-radius: 6px;
-    background: #2DEC4C;
-    color: #009017;
-  }
-  .dark .react-calendar__tile--rangeStart {
-    border-top-right-radius:  6px;
-    border-bottom-right-radius:  6px;
-    border-top-right-radius: 6px;
-    border-bottom-right-radius: 6px;
-    background: #2DEC4C;
-    color: #009017;
-  }
-  .dark .react-calendar__tile--rangeEnd {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    border-top-right-radius: 6px;
-    border-bottom-right-radius: 6px;
-    background: #2DEC4C;
-    color: #009017;
-  }
+.react-calendar--doubleView {
+  width: 700px;
+}
 
-  .react-calendar__tile--rangeEnd {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    border-top-right-radius: 6px;
-    border-bottom-right-radius: 6px;
-    background: #2DEC4C;
-    color: #009017;
-  }
-  
-  .react-calendar__tile--rangeStart:enabled{
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    border-top-right-radius: 6px;
-    border-bottom-right-radius: 6px;
-    background: #2DEC4C;
-    color: white;
-  }
+.react-calendar--doubleView .react-calendar__viewContainer {
+  display: flex;
+  margin: -0.5em;
+}
+
+.react-calendar--doubleView .react-calendar__viewContainer > * {
+  width: 50%;
+  margin: 0.5em;
+}
+
+.react-calendar,
+.react-calendar *,
+.react-calendar *:before,
+.react-calendar *:after {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+.react-calendar button {
+  margin: 0;
+  border: 0;
+  outline: none;
+}
+
+.react-calendar button:enabled:hover {
+  cursor: pointer;
+}
+
+/* Navigation */
+.react-calendar__navigation {
+  display: flex;
+  height: 48px;
+  margin-bottom: 1em;
+  background: rgba(80, 215, 102, 0.1);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.react-calendar__navigation button {
+  color: #50D766;
+  min-width: 44px;
+  background: none;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.react-calendar__navigation button:disabled {
+  background-color: transparent;
+  color: #9ca3af;
+}
+
+.dark .react-calendar__navigation button:disabled {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.react-calendar__navigation button:enabled:hover,
+.react-calendar__navigation button:enabled:focus {
+  background-color: rgba(80, 215, 102, 0.2);
+}
+
+.dark .react-calendar__navigation button:enabled:hover,
+.dark .react-calendar__navigation button:enabled:focus {
+  background-color: rgba(80, 215, 102, 0.3);
+}
+
+/* Weekdays */
+.react-calendar__month-view__weekdays {
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 0.75em;
+  color: #6b7280;
+}
+
+.dark .react-calendar__month-view__weekdays {
+  color: #9ca3af;
+}
+
+.react-calendar__month-view__weekdays__weekday {
+  padding: 0.75em;
+}
+
+.react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none;
+}
+
+/* Week Numbers */
+.react-calendar__month-view__weekNumbers .react-calendar__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75em;
+  font-weight: bold;
+}
+
+/* Weekend */
+.react-calendar__month-view__days__day--weekend {
+  color: #50D766;
+}
+
+/* Neighboring Month */
+.react-calendar__month-view__days__day--neighboringMonth {
+  color: #9ca3af;
+}
+
+.dark .react-calendar__month-view__days__day--neighboringMonth {
+  color: #4b5563;
+}
+
+/* Year/Decade/Century View */
+.react-calendar__year-view .react-calendar__tile,
+.react-calendar__decade-view .react-calendar__tile,
+.react-calendar__century-view .react-calendar__tile {
+  padding: 2em 0.5em;
+}
+
+/* Tiles */
+.react-calendar__tile {
+  max-width: 100%;
+  padding: 12px 8px;
+  background: none;
+  text-align: center;
+  line-height: 16px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.react-calendar__tile:disabled {
+  background-color: transparent;
+  color: #d1d5db;
+}
+
+.dark .react-calendar__tile:disabled {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+  background: rgba(80, 215, 102, 0.15);
+  color: #50D766;
+}
+
+.dark .react-calendar__tile:enabled:hover,
+.dark .react-calendar__tile:enabled:focus {
+  background-color: rgba(80, 215, 102, 0.2);
+  color: #50D766;
+}
+
+/* Today */
+.react-calendar__tile--now {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  border-radius: 8px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.react-calendar__tile--now:enabled:hover,
+.react-calendar__tile--now:enabled:focus {
+  background: rgba(80, 215, 102, 0.3);
+  color: #50D766;
+}
+
+/* Has Active */
+.react-calendar__tile--hasActive {
+  background: linear-gradient(135deg, #50D766 0%, #3ABD4C 100%);
+}
+
+.react-calendar__tile--hasActive:enabled:hover,
+.react-calendar__tile--hasActive:enabled:focus {
+  background: rgba(80, 215, 102, 0.3);
+}
+
+/* Active */
+.react-calendar__tile--active {
+  background: linear-gradient(135deg, #50D766 0%, #3ABD4C 100%);
+  /* border-radius: 8px; */
+  font-weight: bold;
+  color: white;
+  box-shadow: 0 4px 12px rgba(80, 215, 102, 0.4);
+}
+
+.react-calendar__tile--active:enabled:hover,
+.react-calendar__tile--active:enabled:focus {
+  background: linear-gradient(135deg, #50D766 0%, #3ABD4C 100%);
+  color: white;
+}
+
+/* Range Selection Hover */
+.react-calendar--selectRange .react-calendar__tile--hover {
+  background-color: rgba(80, 215, 102, 0.15);
+}
+
+.dark .react-calendar--selectRange .react-calendar__tile--hover {
+  background-color: rgba(80, 215, 102, 0.2);
+}
+
+/* Range */
+.react-calendar__tile--range {
+  /* background: rgba(80, 215, 102, 0.15);
+  color: #50D766;
+  border-radius: 0; */
+  border-radius: 0;
+  background: linear-gradient(135deg, #50D766 0%, #3ABD4C 100%) !important;
+  font-weight: bold;
+  color: white;
+  box-shadow: 0 4px 12px rgba(80, 215, 102, 0.4);
+}
+
+.dark .react-calendar__tile--range {
+  background: rgba(80, 215, 102, 0.2);
+  color: #8CFF9F;
+}
+
+/* Range Start */
+.react-calendar__tile--rangeStart {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  background: linear-gradient(135deg, #50D766 0%, #3ABD4C 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(80, 215, 102, 0.4);
+}
+
+.dark .react-calendar__tile--rangeStart {
+  border-top-left-radius: 8px !important;
+  border-bottom-left-radius: 8px !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  background: linear-gradient(135deg, #50D766 0%, #3ABD4C 100%);
+  color: white;
+}
+
+/* Range End */
+.react-calendar__tile--rangeEnd {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  background: linear-gradient(135deg, #50D766 0%, #3ABD4C 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(80, 215, 102, 0.4);
+}
+
+.dark .react-calendar__tile--rangeEnd {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  background: linear-gradient(135deg, #50D766 0%, #3ABD4C 100%);
+  color: white;
+}
+
+/* Single day selection (both start and end) */
+.react-calendar__tile--rangeStart.react-calendar__tile--rangeEnd {
+  border-radius: 8px;
+}

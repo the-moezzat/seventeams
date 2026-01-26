@@ -24,13 +24,26 @@ export const GET_ALL_ADMINS = gql`
   }
 `;
 
-// Legacy query for backwards compatibility
-export const GET_ORGANISATIONS = gql`
-  query Organisations {
-    organisations {
+export const GET_ALL_USERS = gql`
+  query AllUsers {
+    users {
       id
       name
-      createdAt
+      email
+    }
+  }
+`;
+
+// Legacy query for backwards compatibility
+export const GET_ORGANISATIONS = gql`
+  query OrganisationsList {
+    organisationsList {
+      items {
+        id
+        name
+        createdAt
+        deletedAt
+      }
     }
   }
 `;
@@ -46,6 +59,11 @@ export const GET_ORGANISATION = gql`
         schoolId
         name
         uniqueId
+      }
+      users {
+        id
+        name
+        email
       }
       admins {
         id
@@ -79,6 +97,11 @@ export const GET_ORGANISATIONS_PAGINATED = gql`
           schoolId
           name
         }
+        users {
+          id
+          name
+          email
+        }
         admins {
           id
           name
@@ -101,6 +124,11 @@ export const GET_ORGANISATION_DETAILS = gql`
         schoolId
         name
         uniqueId
+      }
+      users {
+        id
+        name
+        email
       }
       admins {
         id
@@ -159,6 +187,52 @@ export const REMOVE_SCHOOL_FROM_ORGANISATION = gql`
         schoolId
         name
       }
+    }
+  }
+`;
+
+export const ADD_USER_TO_ORGANISATION = gql`
+  mutation AddUserToOrganisation($organisationId: String!, $userId: String!) {
+    addUserToOrganisation(organisationId: $organisationId, userId: $userId) {
+      id
+      name
+      users {
+        id
+        name
+        email
+      }
+    }
+  }
+`;
+
+export const REMOVE_USER_FROM_ORGANISATION = gql`
+  mutation RemoveUserFromOrganisation($organisationId: String!, $userId: String!) {
+    removeUserFromOrganisation(organisationId: $organisationId, userId: $userId) {
+      id
+      name
+      users {
+        id
+        name
+        email
+      }
+    }
+  }
+`;
+
+export const ADD_USER_TO_SCHOOL = gql`
+  mutation AddUserToSchool($userId: String!, $schoolId: String!) {
+    addUserToSchool(userId: $userId, schoolId: $schoolId) {
+      schoolId
+      name
+    }
+  }
+`;
+
+export const REMOVE_USER_FROM_SCHOOL = gql`
+  mutation RemoveUserFromSchool($userId: String!, $schoolId: String!) {
+    removeUserFromSchool(userId: $userId, schoolId: $schoolId) {
+      schoolId
+      name
     }
   }
 `;

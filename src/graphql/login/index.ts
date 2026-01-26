@@ -26,6 +26,13 @@ mutation LoginUser($email: String!, $hashedPassword: String!) {
       isDashboardAccess
       isCoursesAccsess
       isCertificatesAccess
+      canAccessOrganisation
+      canCreateOrganisation
+      canUpdateOrganisation
+      canCreateSchool
+      canUpdateSchool
+      canCreateStudent
+      canUpdateStudent
     }
   }
 }

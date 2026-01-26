@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation } from "@apollo/client";
-import { CREATE_ORGANISATION, GET_ORGANISATIONS } from "@/graphql/organisations";
+import { CREATE_ORGANISATION, GET_ORGANISATIONS, GET_ORGANISATIONS_PAGINATED } from "@/graphql/organisations";
 import useTranslationStore from "@/stores/LanguageStore";
 import { toast } from "sonner";
 import StyledModal, { StyledInput, OrgIcon } from "@/Components/shared/StyledModal";
@@ -19,7 +19,10 @@ const CreateOrganisationModal = ({
   const isRTL = language === "ar";
 
   const [createOrganisation, { loading }] = useMutation(CREATE_ORGANISATION, {
-    refetchQueries: [{ query: GET_ORGANISATIONS }],
+    refetchQueries: [
+      { query: GET_ORGANISATIONS },
+      "OrganisationsPaginated", // Refetch paginated query by operation name
+    ],
     onCompleted: () => {
       toast.success(getTranslation("organisation_created_success"));
       setName("");

@@ -1,49 +1,121 @@
-import { useState } from 'react';
-import ControlCard from '../../Components/ControlCard';
-import SearchIcon from '../../assets/Landing/ChooseHeadset/search.png';
-import AddIcon from '../../assets/students/add.svg';
-import UserIcon from '../../assets/students/user.svg';
-import { useNavigate } from 'react-router-dom';
-import { Image, Button } from '@nextui-org/react';
-import AdminsTable from './Table';
-import useTranslationStore from '@/stores/LanguageStore';
+import { useState, useCallback } from "react";
+import AddIcon from "../../assets/students/add.svg";
+import { useNavigate } from "react-router-dom";
+import { Image, Button } from "@nextui-org/react";
+import RolesTable from "./Table";
+import useTranslationStore from "@/stores/LanguageStore";
+import { SearchInput } from "@/Components/shared";
+import { useQuery } from "@apollo/client";
+import { GetRolesWithPermessions } from "@/graphql/role";
+import ControlCard from "@/Components/ControlCard";
 
-const RolesPage = () => {
+type RolesPageProps = {
+  embedded?: boolean;
+};
+
+const RolesPage = ({ embedded = false }: RolesPageProps) => {
   const { language, getTranslation } = useTranslationStore();
-  const [searchQuery, setSearchQuery] = useState<String>("");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const navigate = useNavigate();
 
-  const handleSearch = (event) => {
-    setSearchQuery(event.target.value.toString().toLowerCase());
-  };
+  const { data: rolesData } = useQuery(GetRolesWithPermessions);
+  const totalCount = rolesData?.admin?.roles?.length || 0;
 
-  return (
-    <div>
-      <ControlCard icon="Settings" title={getTranslation('roles')} neasted={true} info='rolesPageDescription' />
-      <div className="flex mt-4 flex-col items-center gap-y-4"
-        style={{
-          direction: language === 'ar' ? 'rtl' : 'ltr',
-        }}
+  const handleSearchChange = useCallback((value: string) => {
+    setSearchQuery(value);
+  }, []);
+
+  const handleEditRole = useCallback(
+    (roleId: string) => {
+      navigate(`/settings/roles/update/${roleId}`);
+    },
+    [navigate]
+  );
+
+  const isArabic = language === "ar";
+
+  const content = (
+    <div style={{ direction: isArabic ? "rtl" : "ltr" }}>
+      {/* Top action bar */}
+      <div
+        className="
+          w-full
+          bg-white/70 dark:bg-[#1e2330]/80
+          backdrop-blur-xl
+          rounded-2xl
+          border border-gray-200/50 dark:border-gray-700/30
+          p-4
+          flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between
+        "
       >
-        <div className='h-36 w-full bg-[#F7F9FC] dark:bg-primary-dark flex justify-between items-center px-7'>
-          <Button className='px-4 h-12 gap-x-4 flex items-center justify-center bg-primary rounded-lg'
-            onPress={() => navigate('/settings/roles/create')}
-          >
-            <Image src={AddIcon} />
-            <span className='text-white text-sm font-bold'>{getTranslation('addNewRole')}</span>
-            <Image src={UserIcon} />
-          </Button>
+        {/* Add button */}
+        <Button
+          className="
+            h-12 px-5 gap-3
+            bg-gradient-to-r from-primary to-emerald-400
+            hover:from-primary hover:to-primary
+            text-white font-semibold
+            rounded-xl
+            shadow-lg shadow-primary/25
+            hover:shadow-xl hover:shadow-primary/30
+            transition-all duration-300
+            hover:scale-[1.02] active:scale-[0.98]
+          "
+          onPress={() => navigate("/settings/roles/create")}
+        >
+          <Image src={AddIcon} width={20} height={20} />
+          <span>{getTranslation("addNewRole")}</span>
+        </Button>
 
-          <div className='w-[346px] h-12 bg-[#F0F2F4] dark:bg-[#40454D] rounded-lg px-[18px] gap-x-[10px] flex items-center justify-center'>
-            <input type="text" className='flex-1 bg-transparent text-xs placeholder:text-[#929496] font-medium'
-              placeholder={getTranslation('search')} onChange={handleSearch} />
-            <img src={SearchIcon} alt="" />
-          </div>
-        </div>
-        <AdminsTable searchQuery={searchQuery} />
+        {/* Search box */}
+        <SearchInput
+          value={searchQuery}
+          onChange={handleSearchChange}
+          placeholder={getTranslation("search")}
+        />
+      </div>
+
+      {/* Header with count */}
+      <div className="mt-6 flex items-center gap-3">
+        <h2 className="text-xl font-bold text-gray-800 dark:text-white">
+          {getTranslation("roles")}
+        </h2>
+        <span
+          className="
+            text-xs font-semibold
+            text-primary
+            bg-primary/10
+            px-3 py-1 rounded-full
+          "
+        >
+          {totalCount}
+        </span>
+      </div>
+
+      {/* Table */}
+      <div className="mt-6">
+        <RolesTable searchQuery={searchQuery} onEditRole={handleEditRole} />
       </div>
     </div>
   );
-}
+
+  // When embedded in Settings page, don't show ControlCard
+  if (embedded) {
+    return content;
+  }
+
+  // When accessed directly via /settings/roles, show with ControlCard
+  return (
+    <div className="flex flex-col min-h-full">
+      <ControlCard
+        icon="Settings"
+        title={getTranslation("roles")}
+        neasted={true}
+        info="rolesPageDescription"
+      />
+      <div className="flex-1 px-6 py-5">{content}</div>
+    </div>
+  );
+};
 
 export default RolesPage;

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useMutation, useQuery } from "@apollo/client";
-import { ADD_ADMIN_TO_ORGANISATION, GET_ALL_ADMINS } from "@/graphql/organisations";
+import { ADD_ADMIN_TO_ORGANISATION, ADD_USER_TO_ORGANISATION, GET_ALL_USERS } from "@/graphql/organisations";
 import useTranslationStore from "@/stores/LanguageStore";
 import { toast } from "sonner";
 import StyledModal, { StyledSelect, AdminIcon } from "@/Components/shared/StyledModal";
@@ -8,7 +8,7 @@ import StyledModal, { StyledSelect, AdminIcon } from "@/Components/shared/Styled
 type Organisation = {
   id: string;
   name: string;
-  admins: { id: string; name: string; email: string }[];
+  users: { id: string; name: string; email: string }[];
 };
 
 type AddAdminToOrgModalProps = {
@@ -24,18 +24,18 @@ const AddAdminToOrgModal = ({
   organisation,
   onSuccess,
 }: AddAdminToOrgModalProps) => {
-  const [selectedAdminId, setSelectedAdminId] = useState<string>("");
+  const [selectedUserId, setSelectedUserId] = useState<string>("");
   const { language, getTranslation } = useTranslationStore();
   const isRTL = language === "ar";
 
-  const { data: adminsData, loading: adminsLoading } = useQuery(GET_ALL_ADMINS, {
+  const { data: usersData, loading: usersLoading } = useQuery(GET_ALL_USERS, {
     skip: !isOpen,
   });
 
-  const [addAdmin, { loading }] = useMutation(ADD_ADMIN_TO_ORGANISATION, {
+  const [addUser, { loading }] = useMutation(ADD_USER_TO_ORGANISATION, {
     onCompleted: () => {
       toast.success(getTranslation("admin_added_to_organisation"));
-      setSelectedAdminId("");
+      setSelectedUserId("");
       onSuccess();
       onClose();
     },
@@ -47,40 +47,40 @@ const AddAdminToOrgModal = ({
   // Reset selection when modal opens
   useEffect(() => {
     if (isOpen) {
-      setSelectedAdminId("");
+      setSelectedUserId("");
     }
   }, [isOpen]);
 
   const handleSubmit = () => {
-    if (!selectedAdminId) {
-      toast.error(getTranslation("select_admin"));
+    if (!selectedUserId) {
+      toast.error(getTranslation("select_user"));
       return;
     }
 
-    addAdmin({
+    addUser({
       variables: {
         organisationId: organisation.id,
-        adminId: selectedAdminId,
+        userId: selectedUserId,
       },
     });
   };
 
   const handleClose = () => {
-    setSelectedAdminId("");
+    setSelectedUserId("");
     onClose();
   };
 
   // Filter out admins already in the organisation
-  const existingAdminIds = organisation.admins?.map((a) => a.id) || [];
-  const availableAdmins =
-    adminsData?.admins?.filter(
-      (admin: { id: string }) => !existingAdminIds.includes(admin.id)
+  const existingUserIds = organisation.users?.map((u) => u.id) || [];
+  const availableUsers =
+    usersData?.users?.filter(
+      (user: { id: string }) => !existingUserIds.includes(user.id)
     ) || [];
 
-  const adminOptions = availableAdmins.map((admin: { id: string; name: string; email: string }) => ({
-    value: admin.id,
-    label: admin.name,
-    subLabel: admin.email,
+  const userOptions = availableUsers.map((user: { id: string; name: string; email: string }) => ({
+    value: user.id,
+    label: user.name,
+    subLabel: user.email,
   }));
 
   const footer = (
@@ -101,7 +101,7 @@ const AddAdminToOrgModal = ({
 
       <button
         onClick={handleSubmit}
-        disabled={loading || availableAdmins.length === 0}
+        disabled={loading || availableUsers.length === 0}
         className="
           flex-1 h-12 rounded-xl
           bg-gradient-to-r from-primary to-emerald-400
@@ -162,11 +162,11 @@ const AddAdminToOrgModal = ({
         <StyledSelect
           label={getTranslation("select_admin") || "Select Admin"}
           placeholder={getTranslation("choose_admin") || "Choose an admin"}
-          options={adminOptions}
-          value={selectedAdminId}
-          onChange={setSelectedAdminId}
+          options={userOptions}
+          value={selectedUserId}
+          onChange={setSelectedUserId}
           isRTL={isRTL}
-          loading={adminsLoading}
+          loading={usersLoading}
           emptyMessage={getTranslation("no_available_admins") || "No available admins to add"}
         />
       </div>

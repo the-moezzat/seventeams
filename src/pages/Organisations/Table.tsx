@@ -52,7 +52,7 @@ type Organisation = {
   createdAt: string;
   deletedAt?: string | null;
   schools: { schoolId: string; name: string }[];
-  admins: { id: string; name: string; email: string }[];
+  users: { id: string; name: string; email: string }[];
 };
 
 const OrganisationsTable = ({
@@ -297,7 +297,7 @@ const OrganisationsTable = ({
                         px-3 py-1.5 rounded-lg
                       "
                     >
-                      {org.admins?.length || 0}
+                      {org.users?.length || 0}
                     </span>
                   </div>
                 </TableCell>

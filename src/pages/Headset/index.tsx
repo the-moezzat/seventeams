@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import PageLayout from "../../Components/PageLayout";
+import ControlCard from "../../Components/ControlCard";
 import ChooseHeadsetSection from "./_components/ChooseHeadsetSection";
 import ChooseCourseSection from "./_components/ChooseCourseSection";
 import HeadsetsSection from "./_components/HeadsetsSection";
@@ -9,7 +9,9 @@ const HeadsetsPage = () => {
   const [selectedHeadsets, setSelectedHeadsets] = useState<any>([]);
   const [searchQuery, setSearchQuery] = useState("" as string);
   const [showConnected, setShowConnected] = useState(false);
-  const { getTranslation } = useTranslationStore();
+  const { language, getTranslation } = useTranslationStore();
+
+  const isArabic = language === "ar";
 
   useEffect(() => {
     const showConnected = JSON.parse(
@@ -19,13 +21,21 @@ const HeadsetsPage = () => {
   }, []);
 
   return (
-    <PageLayout
-      icon="Headset"
-      title="sidebar-headset"
-      neasted={false}
-      info="HeadsetDescription"
-    >
-      <div className="flex flex-col gap-y-[17px]">
+    <div className="flex flex-col min-h-full">
+      {/* Full-width navbar */}
+      <ControlCard
+        icon="Headset"
+        title="sidebar-headset"
+        neasted={false}
+        info="HeadsetDescription"
+      />
+
+      {/* Content area */}
+      <div
+        className="flex-1 px-6 py-5"
+        style={{ direction: isArabic ? "rtl" : "ltr" }}
+      >
+        {/* Top action bar with search and filters */}
         <ChooseHeadsetSection
           selectedHeadsets={selectedHeadsets}
           setSelectedHeadsets={setSelectedHeadsets}
@@ -33,10 +43,16 @@ const HeadsetsPage = () => {
           showConnected={showConnected}
           setShowConnected={setShowConnected}
         />
-        <ChooseCourseSection
-          selectedHeadsets={selectedHeadsets}
-          setSelectedHeadsets={setSelectedHeadsets}
-        />
+
+        {/* Course selection */}
+        <div className="mt-6">
+          <ChooseCourseSection
+            selectedHeadsets={selectedHeadsets}
+            setSelectedHeadsets={setSelectedHeadsets}
+          />
+        </div>
+
+        {/* Headsets grid */}
         <HeadsetsSection
           selectedHeadsets={selectedHeadsets}
           setSelectedHeadsets={setSelectedHeadsets}
@@ -44,7 +60,7 @@ const HeadsetsPage = () => {
           showConnected={showConnected}
         />
       </div>
-    </PageLayout>
+    </div>
   );
 };
 

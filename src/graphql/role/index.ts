@@ -35,6 +35,14 @@ export const getRole = gql`
     isDashboardAccess
     isCoursesAccsess
     isCertificatesAccess
+    canAccessOrganisation
+    canCreateOrganisation
+    canUpdateOrganisation
+    canCreateSchool
+    canUpdateSchool
+    canCreateStudent
+    canUpdateStudent
+
   }
 }
 `
@@ -56,6 +64,13 @@ query GetRolesWithPermessions {
       isDashboardAccess
       isCoursesAccsess
       isCertificatesAccess
+      canAccessOrganisation
+      canCreateOrganisation
+      canUpdateOrganisation
+      canCreateSchool
+      canUpdateSchool
+      canCreateStudent
+      canUpdateStudent
     }
   }
 }

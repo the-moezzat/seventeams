@@ -85,35 +85,37 @@ export const hasAllPermissions = (permissions: Permission[]): boolean => {
  * Shows if user has superadmin OR list_org permission
  */
 export const canViewOrganisations = (): boolean => {
-  return hasAnyPermission(['superadmin', 'list_org', 'isOrganisationsAccess']);
+  // return hasAnyPermission(['superadmin', 'list_org', 'isOrganisationsAccess']);
+  return localStorage.getItem(`canAccessOrganisation`) === 'true';
+
 };
 
 /**
  * Check if user can create organisations
  */
 export const canCreateOrganisation = (): boolean => {
-  return hasAnyPermission(['superadmin', 'create_org']);
+  return localStorage.getItem(`canCreateOrganisation`) === 'true';
 };
 
 /**
  * Check if user can update organisations
  */
 export const canUpdateOrganisation = (): boolean => {
-  return hasAnyPermission(['superadmin', 'update_org']);
+  return localStorage.getItem(`canUpdateOrganisation`) === 'true';
 };
 
 /**
  * Check if user can delete organisations
  */
 export const canDeleteOrganisation = (): boolean => {
-  return hasAnyPermission(['superadmin', 'delete_org']);
+  return localStorage.getItem(`canUpdateOrganisation`) === 'true';
 };
 
 /**
  * Check if user can manage admin/school assignments
  */
 export const canAssignAdminToSchool = (): boolean => {
-  return hasAnyPermission(['superadmin', 'admin_assign_school']);
+  return localStorage.getItem(`canUpdateSchool`) === 'true';
 };
 
 /**

@@ -1,141 +1,234 @@
-import React from 'react';
-import { Table, TableHeader, TableBody, TableColumn, TableRow, TableCell } from '@nextui-org/react';
-import { GetRolesWithPermessions } from '../../graphql/role';
-import { useQuery } from '@apollo/client';
-import EditIcon from '../../assets/settings/vuesax/linear/vuesax/linear/user-edit.svg';
-import DarkEditIcon from '../../assets/settings/dark/vuesax/linear/user-edit.svg';
-import { Link } from 'react-router-dom';
-import Loading from '../../Components/Loading';
-import { useThemeStore } from '../../stores/ThemeStore';
-import useTranslationStore from '@/stores/LanguageStore';
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableColumn,
+  TableRow,
+  TableCell,
+  Button,
+} from "@nextui-org/react";
+import { GetRolesWithPermessions } from "../../graphql/role";
+import { useQuery } from "@apollo/client";
+import Loading from "../../Components/Loading";
+import useTranslationStore from "@/stores/LanguageStore";
 
-const RolesTables = ({ searchQuery }) => {
-  const { dark } = useThemeStore();
+// Permission badge component
+const PermissionBadge = ({ label }: { label: string }) => (
+  <span
+    className="
+      inline-flex items-center
+      px-2.5 py-1
+      text-xs font-medium
+      bg-primary/10 text-primary
+      rounded-lg
+      whitespace-nowrap
+    "
+  >
+    {label}
+  </span>
+);
+
+// Edit icon component
+const EditIcon = () => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+    <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+  </svg>
+);
+
+type RolesTablesProps = {
+  searchQuery: string;
+  onEditRole: (roleId: string) => void;
+};
+
+const RolesTable = ({ searchQuery, onEditRole }: RolesTablesProps) => {
   const { language, getTranslation } = useTranslationStore();
   const { loading, error, data: rolesData } = useQuery(GetRolesWithPermessions);
 
-  if (loading) return <Loading />;
-  if (error) console.log(error);
-  if (rolesData) console.log(rolesData.admin.roles);
+  if (loading) {
+    return (
+      <div
+        className="
+          w-full p-12
+          bg-white/70 dark:bg-[#1e2330]/80
+          backdrop-blur-xl
+          rounded-2xl
+          border border-gray-200/50 dark:border-gray-700/30
+          flex items-center justify-center
+        "
+      >
+        <Loading />
+      </div>
+    );
+  }
+
+  if (error) {
+    console.log(error);
+    return null;
+  }
+
+  // Filter roles based on search query
+  const roles = rolesData?.admin?.roles?.filter((role: any) =>
+    role.name.toLowerCase().includes(searchQuery.toLowerCase())
+  ) || [];
+
+  // Helper function to get active permissions for a role
+  const getActivePermissions = (role: any) => {
+    const permissions: { key: string; label: string }[] = [];
+    
+    // Organisation permissions
+    if (role.canAccessOrganisation) permissions.push({ key: "canAccessOrganisation", label: getTranslation("canAccessOrganisation") });
+    if (role.canCreateOrganisation) permissions.push({ key: "canCreateOrganisation", label: getTranslation("canCreateOrganisation") });
+    if (role.canUpdateOrganisation) permissions.push({ key: "canUpdateOrganisation", label: getTranslation("canUpdateOrganisation") });
+    
+    // School permissions
+    if (role.isSchoolAccess) permissions.push({ key: "isSchoolAccess", label: getTranslation("schoolControl") });
+    if (role.canCreateSchool) permissions.push({ key: "canCreateSchool", label: getTranslation("canCreateSchool") });
+    if (role.canUpdateSchool) permissions.push({ key: "canUpdateSchool", label: getTranslation("canUpdateSchool") });
+    
+    // Student permissions
+    if (role.isStudentsAccess) permissions.push({ key: "isStudentsAccess", label: getTranslation("studentControl") });
+    if (role.canCreateStudent) permissions.push({ key: "canCreateStudent", label: getTranslation("canCreateStudent") });
+    if (role.canUpdateStudent) permissions.push({ key: "canUpdateStudent", label: getTranslation("canUpdateStudent") });
+    
+    // System permissions
+    if (role.isDashboardAccess) permissions.push({ key: "isDashboardAccess", label: getTranslation("dashboardControl") });
+    if (role.isLogsAccess) permissions.push({ key: "isLogsAccess", label: getTranslation("logsControl") });
+    if (role.isRolesAccess) permissions.push({ key: "isRolesAccess", label: getTranslation("roleControl") });
+    if (role.isUsersAccess) permissions.push({ key: "isUsersAccess", label: getTranslation("adminControl") });
+    
+    // Content permissions
+    if (role.isDevicesAccess) permissions.push({ key: "isDevicesAccess", label: getTranslation("deviceControl") });
+    if (role.isCoursesAccsess) permissions.push({ key: "isCoursesAccsess", label: getTranslation("showCoursesSection") });
+    if (role.isLibraryAccess) permissions.push({ key: "isLibraryAccess", label: getTranslation("mediaControl") });
+    if (role.isReportsAccess) permissions.push({ key: "isReportsAccess", label: getTranslation("reportControl") });
+    if (role.isCertificatesAccess) permissions.push({ key: "isCertificatesAccess", label: getTranslation("certificateControl") });
+    
+    return permissions;
+  };
 
   return (
-    <Table
-      isHeaderSticky
-      classNames={{
-        base: 'rounded-none',
-        wrapper: 'rounded-none bg-transparent shadow-none',
-        table: 'rounded-none',
-        tr: 'rounded-none bg-white dark:bg-[#454A51] text-center border-b border-[#292d32]/50',
-        thead: 'rounded-none w-full border-b border-white dark:border-[#77777782]',
-        th: 'text-[#292D32] bg-[#52d969]/[0.12] dark:bg-[#1F2329] dark:text-white border-b border-black/25 rounded-none py-5 h-[41px] text-center',
-        sortIcon: 'rounded-none',
-      }}
-      style={{
-        direction: language === 'ar' ? 'rtl' : 'ltr',
-      }}
+    <div
+      className="
+        w-full
+        bg-white/70 dark:bg-[#1e2330]/80
+        backdrop-blur-xl
+        rounded-2xl
+        border border-gray-200/50 dark:border-gray-700/30
+        overflow-hidden
+      "
     >
-      <TableHeader
-        style={{
-          direction: language === 'ar' ? 'rtl' : 'ltr',
+      <Table
+        isHeaderSticky
+        classNames={{
+          base: "w-full",
+          wrapper: "bg-transparent shadow-none p-0",
+          table: "min-w-full",
+          thead: "[&>tr]:first:rounded-none",
+          th: `
+            bg-gradient-to-r from-primary/10 to-emerald-400/10
+            text-gray-700 dark:text-gray-200
+            font-semibold text-sm
+            py-4 px-6
+            first:rounded-none last:rounded-none
+          `,
+          tr: `
+            border-b border-gray-100 dark:border-gray-800
+            hover:bg-gray-50/50 dark:hover:bg-white/5
+            transition-colors duration-200
+          `,
+          td: "py-4 px-6",
         }}
-        className='bg-primary text-white rounded-none'
+        style={{
+          direction: language === "ar" ? "rtl" : "ltr",
+        }}
       >
-        <TableColumn className='rounded-none w-[129px]'>{getTranslation('roleName')}</TableColumn>
-        <TableColumn className='w-[776px]'>{getTranslation('roleDescription')}</TableColumn>
-        <TableColumn className='w-[96px]'>{getTranslation('edit')}</TableColumn>
-      </TableHeader>
-      <TableBody>
-        {rolesData && rolesData.admin.roles.map((role) => {
-          return (
-            <TableRow key={role.id}>
-              <TableCell>
-                <div className='w-full flex items-center justify-center'>
-                  <div className='py-1 px-3 bg-text-black text-[#FBFCFD] dark:bg-[#FBFCFD] dark:text-text-black text-xs font-medium rounded-md'>
-                    {role.name}
+        <TableHeader>
+          <TableColumn className="w-[180px]">
+            {getTranslation("roleName")}
+          </TableColumn>
+          <TableColumn>{getTranslation("roleDescription")}</TableColumn>
+          <TableColumn className="w-[100px] text-center">
+            {getTranslation("actions")}
+          </TableColumn>
+        </TableHeader>
+        <TableBody
+          emptyContent={
+            <div className="py-8 text-center text-gray-500 dark:text-gray-400">
+              {getTranslation("no_data_found")}
+            </div>
+          }
+        >
+          {roles.map((role: any) => {
+            const activePermissions = getActivePermissions(role);
+            
+            return (
+              <TableRow key={role.id}>
+                <TableCell>
+                  <div className="flex items-center">
+                    <span
+                      className="
+                        px-3 py-1.5
+                        bg-gradient-to-r from-primary to-emerald-400
+                        text-white
+                        text-sm font-semibold
+                        rounded-lg
+                        shadow-sm shadow-primary/20
+                      "
+                    >
+                      {role.name}
+                    </span>
                   </div>
-                </div>
-              </TableCell>
-              <TableCell className='mt-1 border-x-[0.7px] border-[#292D3282]'>
-                <div className='w-full grid grid-cols-6 gap-y-5'>
-                  {role.isCertificatesAccess && 
-                    <div className='flex items-center gap-x-2'>
-                      <div className='w-1 h-1 bg-text-black dark:bg-white mt-1' />
-                      <span>{getTranslation('certificateControl')}</span>
-                    </div>
-                  }
-                  {role.isCoursesAccess && 
-                    <div className='flex items-center gap-x-2'>
-                      <div className='w-1 h-1 bg-text-black dark:bg-white mt-1' />
-                      <span>{getTranslation('showCoursesSection')}</span>
-                    </div>
-                  }
-                  {role.isDashboardAccess && 
-                    <div className='flex items-center gap-x-2'>
-                      <div className='w-1 h-1 bg-text-black dark:bg-white mt-1' />
-                      <span>{getTranslation('showDashboard')}</span>
-                    </div>
-                  }
-                  {role.isLibraryAccess &&
-                    <div className='flex items-center gap-x-2'>
-                      <div className='w-1 h-1 bg-text-black dark:bg-white mt-1' />
-                      <span>{getTranslation('mediaControl')}</span>
-                    </div>
-                  }
-                  {role.isLogsAccess && 
-                    <div className='flex items-center gap-x-2'>
-                      <div className='w-1 h-1 bg-text-black dark:bg-white mt-1' />
-                      <span>{getTranslation('showSystemLog')}</span>
-                    </div>
-                  }
-                  {role.isReportsAccess && 
-                    <div className='flex items-center gap-x-2'>
-                      <div className='w-1 h-1 bg-text-black dark:bg-white mt-1' />
-                      <span>{getTranslation('reportControl')}</span>
-                    </div>
-                  }
-                  {role.isRolesAccess &&
-                    <div className='flex items-center gap-x-2'>
-                      <div className='w-1 h-1 bg-text-black dark:bg-white mt-1' />
-                      <span>{getTranslation('roleControl')}</span>
-                    </div>
-                  }
-                  {role.isStudentsAccess && 
-                    <div className='flex items-center gap-x-2'>
-                      <div className='w-1 h-1 bg-text-black dark:bg-white mt-1' />
-                      <span>{getTranslation('studentControl')}</span>
-                    </div>
-                  }
-                  {role.isUsersAccess && 
-                    <div className='flex items-center gap-x-2'>
-                      <div className='w-1 h-1 bg-text-black dark:bg-white mt-1' />
-                      <span>{getTranslation('adminControl')}</span>
-                    </div>
-                  }
-                  {role.isDevicesAccess && 
-                    <div className='flex items-center gap-x-2 col-span-2'>
-                      <div className='w-1 h-1 bg-text-black dark:bg-white mt-1' />
-                      <span>{getTranslation('deviceControl')}</span>
-                    </div>
-                  }
-                  {role.isSchoolAccess && 
-                    <div className='flex items-center gap-x-2 col-span-2'>
-                      <div className='w-1 h-1 bg-text-black dark:bg-white mt-1' />
-                      <span>{getTranslation('schoolControl')}</span>
-                    </div>
-                  }
-                </div>
-              </TableCell>
-              <TableCell>
-                <Link to={`/settings/roles/update/${role.id}`} className='w-full flex items-center justify-center'>
-                  <img src={dark ? DarkEditIcon : EditIcon} alt="" />
-                </Link>
-              </TableCell>
-            </TableRow>
-          )
-        })}
-      </TableBody>
-    </Table>
+                </TableCell>
+                <TableCell>
+                  <div className="flex flex-wrap gap-2">
+                    {activePermissions.length > 0 ? (
+                      activePermissions.map((perm) => (
+                        <PermissionBadge key={perm.key} label={perm.label} />
+                      ))
+                    ) : (
+                      <span className="text-sm text-gray-400 dark:text-gray-500">
+                        {getTranslation("no_data_found")}
+                      </span>
+                    )}
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <div className="flex items-center justify-center">
+                    <Button
+                      isIconOnly
+                      size="sm"
+                      className="
+                        w-9 h-9 min-w-0
+                        bg-gray-100 dark:bg-white/10
+                        hover:bg-primary/10 dark:hover:bg-primary/20
+                        text-gray-600 dark:text-gray-300
+                        hover:text-primary
+                        rounded-xl
+                        transition-all duration-300
+                      "
+                      onPress={() => onEditRole(role.id)}
+                    >
+                      <EditIcon />
+                    </Button>
+                  </div>
+                </TableCell>
+              </TableRow>
+            );
+          })}
+        </TableBody>
+      </Table>
+    </div>
   );
-}
+};
 
-export default RolesTables;
+export default RolesTable;

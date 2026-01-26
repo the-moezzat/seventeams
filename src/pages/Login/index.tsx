@@ -99,7 +99,9 @@ const LoginPage = () => {
       } else {
         const roles = userData?.loginUser?.roles;
         Object.keys(roles).forEach((role) => {
-          localStorage.setItem(`is${role}Access`, roles[role]);
+          // localStorage.setItem(`is${role}Access`, roles[role]);
+          localStorage.setItem(`${role}`, roles[role]);
+
         });
       }
       navigate("/headsets");
@@ -164,18 +166,16 @@ const LoginPage = () => {
                     src={showPassword ? EyeDarkIcon : EyeSlashDarkIcno}
                     alt=""
                     onClick={() => setShowPassword(!showPassword)}
-                    className={`cursor-pointer w-6 h-6 ${
-                      isIconshowed ? "block" : "hidden"
-                    }`}
+                    className={`cursor-pointer w-6 h-6 ${isIconshowed ? "block" : "hidden"
+                      }`}
                   />
                 ) : (
                   <img
                     src={showPassword ? EyeIcon : EyeSlashIcon}
                     alt=""
                     onClick={() => setShowPassword(!showPassword)}
-                    className={`cursor-pointer ${
-                      isIconshowed ? "block" : "hidden"
-                    }`}
+                    className={`cursor-pointer ${isIconshowed ? "block" : "hidden"
+                      }`}
                   />
                 )}
                 <input

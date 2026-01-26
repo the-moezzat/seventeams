@@ -7,7 +7,7 @@ import ControlCard from "@/Components/ControlCard";
 import Loading from "@/Components/Loading";
 import useTranslationStore from "@/stores/LanguageStore";
 import { canAssignAdminToSchool } from "@/utils/permissions";
-import { GET_ORGANISATION, REMOVE_ADMIN_FROM_ORGANISATION, REMOVE_SCHOOL_FROM_ORGANISATION } from "@/graphql/organisations";
+import { GET_ORGANISATION, REMOVE_ADMIN_FROM_ORGANISATION, REMOVE_SCHOOL_FROM_ORGANISATION, REMOVE_USER_FROM_ORGANISATION } from "@/graphql/organisations";
 import AddSchoolToOrgModal from "@/pages/Organisations/AddSchoolToOrgModal";
 import AddAdminToOrgModal from "@/pages/Organisations/AddAdminToOrgModal";
 import { ConfirmDeleteModal } from "@/Components/shared";
@@ -26,6 +26,12 @@ type Admin = {
   email: string;
 };
 
+type User = {
+  id: string;
+  name: string;
+  email: string;
+};
+
 type Organisation = {
   id: string;
   name: string;
@@ -33,6 +39,7 @@ type Organisation = {
   updatedAt?: string;
   schools: School[];
   admins: Admin[];
+  users: User[];
 };
 
 type TabType = "admins" | "schools";
@@ -154,7 +161,7 @@ const OrganisationDetailsPage = () => {
 
   // State
   const [activeTab, setActiveTab] = useState<TabType>("admins");
-  const [selectedAdmin, setSelectedAdmin] = useState<Admin | null>(null);
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [selectedSchool, setSelectedSchool] = useState<School | null>(null);
 
   // Modal controls
@@ -170,11 +177,11 @@ const OrganisationDetailsPage = () => {
   });
 
   // Mutations
-  const [removeAdmin, { loading: removingAdmin }] = useMutation(REMOVE_ADMIN_FROM_ORGANISATION, {
+  const [removeUser, { loading: removingUser }] = useMutation(REMOVE_USER_FROM_ORGANISATION, {
     onCompleted: () => {
       toast.success(getTranslation("admin_removed_from_organisation"));
       removeAdminModal.onClose();
-      setSelectedAdmin(null);
+      setSelectedUser(null);
       refetch();
     },
     onError: (err) => toast.error(err.message),
@@ -196,15 +203,15 @@ const OrganisationDetailsPage = () => {
   }, []);
 
   const handleRemoveAdmin = useCallback(() => {
-    if (selectedAdmin && id) {
-      removeAdmin({
+    if (selectedUser && id) {
+      removeUser({
         variables: {
           organisationId: id,
-          adminId: selectedAdmin.id,
+          userId: selectedUser.id,
         },
       });
     }
-  }, [selectedAdmin, id, removeAdmin]);
+  }, [selectedUser, id, removeUser]);
 
   const handleRemoveSchool = useCallback(() => {
     if (selectedSchool && id) {
@@ -348,10 +355,9 @@ const OrganisationDetailsPage = () => {
                 whitespace-nowrap
                 flex items-center gap-2
                 transition-all duration-200
-                ${
-                  activeTab === tab.key
-                    ? "bg-gradient-to-r from-primary to-emerald-400 text-white shadow-md shadow-primary/30"
-                    : "bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-white/10"
+                ${activeTab === tab.key
+                  ? "bg-gradient-to-r from-primary to-emerald-400 text-white shadow-md shadow-primary/30"
+                  : "bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-white/10"
                 }
               `}
             >
@@ -421,21 +427,21 @@ const OrganisationDetailsPage = () => {
         >
           {activeTab === "admins" && (
             <>
-              {organisation.admins?.length === 0 ? (
+              {organisation.users?.length === 0 ? (
                 <EmptyState
                   icon={<AdminsIcon />}
                   message={getTranslation("no_admins_in_organisation") || "No admins in this organisation"}
                 />
               ) : (
                 <div className="space-y-3">
-                  {organisation.admins?.map((admin) => (
+                  {organisation.users?.map((user) => (
                     <ListItem
-                      key={admin.id}
-                      title={admin.name}
-                      subtitle={admin.email}
+                      key={user.id}
+                      title={user.name}
+                      subtitle={user.email}
                       canRemove={canAssignAdminToSchool()}
                       onRemove={() => {
-                        setSelectedAdmin(admin);
+                        setSelectedUser(user);
                         removeAdminModal.onOpen();
                       }}
                       isRTL={isRTL}
@@ -494,11 +500,11 @@ const OrganisationDetailsPage = () => {
         isOpen={removeAdminModal.isOpen}
         onClose={() => {
           removeAdminModal.onClose();
-          setSelectedAdmin(null);
+          setSelectedUser(null);
         }}
         onConfirm={handleRemoveAdmin}
-        itemName={selectedAdmin?.name}
-        loading={removingAdmin}
+        itemName={selectedUser?.name}
+        loading={removingUser}
       />
 
       <ConfirmDeleteModal

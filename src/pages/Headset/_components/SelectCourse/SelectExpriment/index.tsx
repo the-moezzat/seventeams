@@ -1,74 +1,100 @@
-import React, { useEffect, useState } from 'react';
-import Select from 'react-select';
-import { useThemeStore } from '@/stores/ThemeStore';
+import React, { useEffect, useState } from "react";
+import Select from "react-select";
+import { useThemeStore } from "@/stores/ThemeStore";
+import CustomStyle from "../CustomStyle";
+import useTranslationStore from "@/stores/LanguageStore";
 
-import  CustomStyle from '../CustomStyle';
-import useTranslationStore from '@/stores/LanguageStore';
-const SelectExpirment = ( props) => {
+// Dropdown Indicator Component
+const DropdownIndicator = ({ selectedOption }: { selectedOption: any }) => (
+  <div className="px-2">
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`transition-colors duration-300 ${
+        selectedOption ? "text-white" : "text-gray-400"
+      }`}
+    >
+      <path
+        d="M19.92 8.95L13.4 15.47C12.63 16.24 11.37 16.24 10.6 15.47L4.08 8.95"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </div>
+);
+
+const SelectExpirment = (props) => {
   const [selectedOption, setSelectedOption] = useState(props.SelectedExpirment);
-  const {dark} = useThemeStore();
-  const {language, getTranslation} = useTranslationStore();
+  const { dark } = useThemeStore();
+  const { language, getTranslation } = useTranslationStore();
 
   const handleChange = (selectedOption) => {
     setSelectedOption(selectedOption);
-    props.setSelectedExpriemnt( {
-      name : selectedOption.name,
-      value : selectedOption.value,
+    props.setSelectedExpriemnt({
+      name: selectedOption.name,
+      value: selectedOption.value,
       icon: selectedOption.icon,
-      title : selectedOption.title,
+      title: selectedOption.title,
     });
   };
 
   useEffect(() => {
-    if (props.SelectedExpirment== null)
-    setSelectedOption(props.SelectedExpirment);
+    if (props.SelectedExpirment == null)
+      setSelectedOption(props.SelectedExpirment);
   }, [props.SelectedExpirment]);
-   const selectedSubjectChapters = props.SelectedChapter
-    ? props.options[props.SelectdSubject]?.chapters[props.SelectedChapter]?.expermients
+
+  const selectedSubjectChapters = props.SelectedChapter
+    ? props.options[props.SelectdSubject]?.chapters[props.SelectedChapter]
+        ?.expermients
     : [];
-    
-  
-    const allExperiments = Object.values(selectedSubjectChapters).flatMap((expermient : any) => 
-      {
-        return {
-          value: expermient.value,
-          name: expermient.name,
-          icon: expermient.icon,
-          title: expermient.title,
-        }
-      }
-    );
 
- 
+  const allExperiments = Object.values(selectedSubjectChapters).flatMap(
+    (expermient: any) => {
+      return {
+        value: expermient.value,
+        name: expermient.name,
+        icon: expermient.icon,
+        title: expermient.title,
+      };
+    }
+  );
 
-  const customStyles = CustomStyle({dark, selectedOption});
+  const customStyles = CustomStyle({ dark, selectedOption });
 
-    return (
-        <div className="App">
-            <Select
-                options={allExperiments}
-                styles={customStyles}
-                placeholder={getTranslation('select_expirment_placeholder')}
-                value={selectedOption}
-                onChange={handleChange}
-                isSearchable={true}
-                //@ts-ignore
-                getOptionLabel={(option) => (
-                    <div className='selected flex items-center gap-x-2 text-xs font-medium'
-                        style={{
-                            direction: language === 'ar' ? 'rtl' : 'ltr',
-                        }}
-                    >
-                        <img src={option.icon} alt={option.name} className=' w-10 h-10'/>
-                        <span className= ' truncate'> {getTranslation(option.name)} </span>
-                    </div>
-                )}
-            />
+  return (
+    <Select
+      options={allExperiments}
+      styles={customStyles}
+      placeholder={getTranslation("select_expirment_placeholder")}
+      value={selectedOption}
+      onChange={handleChange}
+      isSearchable={false}
+      menuPortalTarget={document.body}
+      components={{
+        DropdownIndicator: () => (
+          <DropdownIndicator selectedOption={selectedOption} />
+        ),
+      }}
+      formatOptionLabel={(option: any) => (
+        <div className="flex items-center gap-3">
+          <img
+            src={option.icon}
+            alt={option.name}
+            className="w-8 h-8 rounded-lg object-cover"
+          />
+          <span className="font-medium truncate">
+            {getTranslation(option.name)}
+          </span>
         </div>
-);
-
+      )}
+    />
+  );
 };
-
-
 
 export default SelectExpirment;

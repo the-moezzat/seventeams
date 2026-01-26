@@ -125,18 +125,18 @@ const HeadsetsSection = ({
     >
       {loading || error
         ? Array(12)
-            .fill(0)
-            .map((_, index) => <HeadsetCardSkeleton key={index} />)
+          .fill(0)
+          .map((_, index) => <HeadsetCardSkeleton key={index} />)
         : selectedHeadsets.map((device, index) => (
-            <HeadsetCard
-              key={device.macAddress || index}
-              device={device}
-              index={index}
-              selectedHeadsets={selectedHeadsets[index]}
-              setSelectedHeadsets={setSelectedHeadsets}
-              showConnected={showConnected}
-            />
-          ))}
+          <HeadsetCard
+            key={device.macAddress || index}
+            device={device}
+            index={index}
+            selectedHeadsets={selectedHeadsets[index]}
+            setSelectedHeadsets={setSelectedHeadsets}
+            showConnected={showConnected}
+          />
+        ))}
     </div>
   );
 };

@@ -1,82 +1,80 @@
+import { useState, useCallback } from "react";
 import ControlCard from "../../Components/ControlCard";
-import { useThemeStore } from "../../stores/ThemeStore";
-import { Image } from "@nextui-org/react";
-import { Link } from "react-router-dom";
 import useTranslationStore from "@/stores/LanguageStore";
-import roleIcon from "@/assets/settings/roles-icon.svg";
-import adminstratorIcon from "@/assets/settings/adminstrator.svg";
-import hoverCircle from "@/assets/settings/hover-circle.svg";
-import { Divider } from "@nextui-org/react";
+import AdminsPage from "../Admins";
+import RolesPage from "../Roles";
+
+type TabType = "users" | "roles";
 
 const GeneralSettingsPage = () => {
-  const { dark } = useThemeStore();
   const { language, getTranslation } = useTranslationStore();
+  const [activeTab, setActiveTab] = useState<TabType>("users");
 
   const isAdmin = localStorage.getItem("isAdmin") === "true";
   const isUsersAccess = localStorage.getItem("isUsersAccess") === "true";
   const isRolesAccess = localStorage.getItem("isRolesAccess") === "true";
 
+  const isRTL = language === "ar";
+
+  const handleTabChange = useCallback((tab: TabType) => {
+    setActiveTab(tab);
+  }, []);
+
+  // Build tabs based on permissions
+  const tabs: { key: TabType; label: string }[] = [];
+  if (isAdmin || isUsersAccess) {
+    tabs.push({ key: "users", label: getTranslation("admins") });
+  }
+  if (isAdmin || isRolesAccess) {
+    tabs.push({ key: "roles", label: getTranslation("roles") });
+  }
+
+  // If user only has access to one tab, default to that
+  if (tabs.length === 1 && activeTab !== tabs[0].key) {
+    setActiveTab(tabs[0].key);
+  }
+
   return (
-    <div className=" w-full h-full">
+    <div className="flex flex-col min-h-full">
       <ControlCard
         icon="Settings"
         title={getTranslation("generalSettings")}
         neasted={false}
-        info={getTranslation("settingsPageDescription")}
+        info="settingsPageDescription"
       />
+
       <div
-        className=" w-full h-full mt-6 flex flex-wrap gap-x-16  items-center justify-around  text-text-black dark:text-white font-medium"
-        style={{
-          direction: language === "ar" ? "rtl" : "ltr",
-        }}
+        className="flex-1 px-6 py-5"
+        style={{ direction: isRTL ? "rtl" : "ltr" }}
       >
-        {(isAdmin || isUsersAccess) && (
-          <div className=" relative max-w-1/2 group/admin   max-h-[429px] h-full ">
-            <Link
-              to="/settings/admins"
-              className="relative z-20 flex flex-col h-full group/admin   group-hover/admin:border-2 border-[#52D867] w-full  py-9   bg-light-bg dark:bg-primary-dark rounded-lg items-center justify-center"
+        {/* Tabs */}
+        <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-2">
+          {tabs.map((tab) => (
+            <button
+              key={tab.key}
+              onClick={() => handleTabChange(tab.key)}
+              className={`
+                px-5 py-2.5 rounded-xl
+                font-medium text-sm
+                whitespace-nowrap
+                transition-all duration-200
+                ${activeTab === tab.key
+                  ? "bg-gradient-to-r from-primary to-emerald-400 text-white shadow-md shadow-primary/30"
+                  : "bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-white/10"
+                }
+              `}
             >
-              <div className="  absolute top-[-55%] left-0">
-                <img src={adminstratorIcon} alt="" />
-              </div>
-              <div className=" w-full flex flex-col gap-y-4 px-11 items-center mt-10">
-                <h6 className=" text-white font-bold">
-                  {getTranslation("admins")}
-                </h6>
-                <Divider className=" w-full mt-2.5" />
-                <p className=" text-[13px] font-bold max-w-[322px] text-center leading-loose tracking-widest">
-                  {getTranslation("adminsDescription")}
-                </p>
-              </div>
-            </Link>
-            <div className=" z-10 opacity-0 group-hover/admin:opacity-100 transition-all duration-300 absolute top-[-50%] left-0">
-              <img src={hoverCircle} alt="" />
-            </div>
-          </div>
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Tab Content */}
+        {activeTab === "users" && (isAdmin || isUsersAccess) && (
+          <AdminsPage embedded />
         )}
-        {(isAdmin || isRolesAccess) && (
-          <div className=" relative max-w-1/2 group/roles   max-h-[429px] h-full ">
-            <Link
-              to="/settings/roles"
-              className="relative z-20 flex flex-col h-full   group-hover/roles:border-2 border-[#52D867] w-full  py-9   bg-light-bg dark:bg-primary-dark rounded-lg items-center justify-center"
-            >
-              <div className="  absolute top-[-55%] left-0">
-                <img src={roleIcon} alt="" />
-              </div>
-              <div className=" w-full flex flex-col gap-y-4 px-11 items-center mt-10">
-                <h6 className=" text-white font-bold leading-loose tracking-wide">
-                  {getTranslation("roles")}
-                </h6>
-                <Divider className=" w-full mt-2.5" />
-                <p className=" text-[13px] font-bold max-w-[322px] text-center leading-loose tracking-widest">
-                  {getTranslation("rolesDescription")}
-                </p>
-              </div>
-            </Link>
-            <div className=" z-10 opacity-0 group-hover/roles:opacity-100 transition-all duration-300 absolute top-[-50%] left-0">
-              <img src={hoverCircle} alt="" />
-            </div>
-          </div>
+        {activeTab === "roles" && (isAdmin || isRolesAccess) && (
+          <RolesPage embedded />
         )}
       </div>
     </div>

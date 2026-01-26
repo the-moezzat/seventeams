@@ -73,7 +73,7 @@ const SelectedCourse = ({
     <div className="selected-course absolute inset-0 z-20 rounded-2xl overflow-hidden">
       {/* Background with blur overlay */}
       <div className="absolute inset-0 bg-white/90 dark:bg-[#1e2330]/95 backdrop-blur-xl" />
-      
+
       {/* Content */}
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 p-6">
         {/* Experiment Icon & Title */}
@@ -106,7 +106,7 @@ const SelectedCourse = ({
             "
             onPress={handelStartFullCourse}
           >
-            أبدأ التجربه كامله
+            ابدأ التجربه كاملة
           </Button>
           <Button
             className="
@@ -121,7 +121,7 @@ const SelectedCourse = ({
             "
             onPress={handelStartTraning}
           >
-            أبدأ الشرح النظري
+            ابدأ الشرح النظري
           </Button>
           <Button
             className="
@@ -136,7 +136,7 @@ const SelectedCourse = ({
             "
             onPress={handelStartPracticalTest}
           >
-            أبدأ الأختبار العملي
+            ابدأ الاختبار العملي
           </Button>
           <Button
             className="
@@ -151,7 +151,7 @@ const SelectedCourse = ({
             "
             onPress={handelStartTheoreticalTest}
           >
-            أبدأ الأختيار النظري
+            ابدأ الأختيار النظري
           </Button>
         </div>
 

@@ -284,6 +284,10 @@ const SideBar = () => {
     localStorage.getItem("isRolesAccess") === "true" ||
     canViewOrganisations();
 
+  // useEffect(() => {
+  //   console.log(hasAnyAccess);
+  // }, [hasAnyAccess]);
+
   return (
     <div
       className={`
@@ -428,12 +432,12 @@ const SideBar = () => {
               "sidebar-certificates",
               "certificates"
             )}
-            {renderNavItem(
+            {/* {renderNavItem(
               "isDashboardAccess",
               { selected: SelectedDashboard, default: Dashboard },
               "sidebar-dashboard",
               "dashboard"
-            )}
+            )} */}
             {renderNavItem(
               "isLogsAccess",
               { selected: SelectedLogs, default: Logs },

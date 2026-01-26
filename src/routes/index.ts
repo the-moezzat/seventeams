@@ -34,6 +34,7 @@ import SchoolReport from "../pages/SchoolReport";
 import UpdateStudent from "../pages/UpdateStudent";
 import SchoolDetailsPage from "../pages/SchoolDetails";
 import StudentDetailsPage from "../pages/StudentDetails";
+import AdminDetailsPage from "../pages/AdminDetails";
 import PicturePage from "../pages/StudentPicturesPage";
 import VideosCard from "../pages/VideosCard";
 import OrganisationsPage from "../pages/Organisations";
@@ -99,6 +100,7 @@ const routes: AppRoute[] = [
   { path: "/settings/admins", component: AdminsPage },
   { path: "/settings/admins/create", component: CreateAdmin },
   { path: "/settings/admins/update/:id", component: UpdateAdmin },
+  { path: "/settings/admins/:id", component: AdminDetailsPage },
   { path: "/settings/roles", component: RolesPage },
   { path: "/settings/roles/create", component: CreateRolePage },
   { path: "/settings/roles/update/:id", component: UpdateRolePage },

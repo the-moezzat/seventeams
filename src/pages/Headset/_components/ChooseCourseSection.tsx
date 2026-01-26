@@ -72,8 +72,16 @@ const ChooseCourseSection = ({ selectedHeadsets, setSelectedHeadsets }: ChooseCo
 
   return (
     <div
-      className='w-full bg-white/50 dark:bg-[#262B34]/50 h-[85px] inline-flex items-center px-[30px] gap-x-4'
-      style={{ direction: language === "ar" ? "rtl" : "ltr"}}
+      className="
+        w-full
+        bg-white/70 dark:bg-[#1e2330]/80
+        backdrop-blur-xl
+        rounded-2xl
+        border border-gray-200/50 dark:border-gray-700/30
+        p-4
+        flex flex-wrap items-center gap-4
+      "
+      style={{ direction: language === "ar" ? "rtl" : "ltr" }}
       key={key}
     >
       <SelectSubject
@@ -103,10 +111,26 @@ const ChooseCourseSection = ({ selectedHeadsets, setSelectedHeadsets }: ChooseCo
       />
 
       <Button
-        className='flex items-center justify-center px-[14px] py-[7px] rounded-[7px]'
-        color='primary'
+        className="
+          h-12 px-5 gap-3
+          bg-gradient-to-r from-primary to-emerald-400
+          hover:from-primary hover:to-primary
+          text-white font-semibold
+          rounded-xl
+          shadow-lg shadow-primary/25
+          hover:shadow-xl hover:shadow-primary/30
+          transition-all duration-300
+          hover:scale-[1.02] active:scale-[0.98]
+        "
         onPress={handelOpenCourse}
-        isDisabled={!(SelectdSubject && SelectedChapter && SelectedExpirment && SelectedHowToStart)}
+        isDisabled={
+          !(
+            SelectdSubject &&
+            SelectedChapter &&
+            SelectedExpirment &&
+            SelectedHowToStart
+          )
+        }
       >
         {getTranslation("start_experiment")}
       </Button>
