@@ -523,7 +523,7 @@ const AdminDetailsPage = () => {
             : getTranslation("remove_organisation_from_admin") ||
               "Remove Organisation from Admin"
         }
-        description={
+        message={
           deleteItem?.type === "school"
             ? getTranslation("confirm_remove_school_from_admin") ||
               "Are you sure you want to remove this school from the admin?"

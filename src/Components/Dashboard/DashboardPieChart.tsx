@@ -86,10 +86,12 @@ const DashboardPieChart = ({
         padding: 12,
         cornerRadius: 8,
         callbacks: {
-          label: (context: { label: string; raw: number; dataset: { data: number[] } }) => {
-            const total = context.dataset.data.reduce((a: number, b: number) => a + b, 0);
-            const percentage = Math.round((context.raw / total) * 100);
-            return `${context.label}: ${context.raw} (${percentage}%)`;
+          label: (context) => {
+            const raw = context.raw as number;
+            const datasetData = context.dataset.data as number[];
+            const total = datasetData.reduce((a, b) => a + b, 0);
+            const percentage = Math.round((raw / total) * 100);
+            return `${context.label}: ${raw} (${percentage}%)`;
           },
         },
       },

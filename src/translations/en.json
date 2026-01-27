@@ -812,5 +812,18 @@
   "remove_school_from_admin": "Remove School from Admin",
   "remove_organisation_from_admin": "Remove Organisation from Admin",
   "confirm_remove_school_from_admin": "Are you sure you want to remove this school from the admin?",
-  "confirm_remove_org_from_admin": "Are you sure you want to remove this organisation from the admin?"
+  "confirm_remove_org_from_admin": "Are you sure you want to remove this organisation from the admin?",
+  
+  "fill_certificate_details": "Fill in the details to generate a certificate",
+  "fill_certificate_info": "Fill in the certificate information above to preview",
+  "fill_all_fields_for_certificate": "Please fill all fields to generate the certificate",
+  "auto_filled": "Auto-filled",
+  "student_details": "Student Details",
+  "download_certificate": "Download Certificate",
+  "download_success": "Certificate downloaded successfully",
+  "download_error": "Error downloading certificate",
+  "print_started": "Print started",
+  "print_error": "Error printing certificate",
+  "biology": "Biology",
+  "geology": "Geology"
 }

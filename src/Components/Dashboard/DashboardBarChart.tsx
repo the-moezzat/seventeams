@@ -112,12 +112,13 @@ const DashboardBarChart = ({
         cornerRadius: 8,
         displayColors: false,
         callbacks: {
-          title: (items: { dataIndex: number }[]) => {
+          title: (items) => {
             const idx = items[0]?.dataIndex;
             return data[idx]?.label || "";
           },
-          label: (context: { raw: number }) => {
-            return `${showValues ? "" : "Value: "}${context.raw}${showValues && title.includes("Grade") ? "%" : ""}`;
+          label: (context) => {
+            const raw = context.raw as number;
+            return `${showValues ? "" : "Value: "}${raw}${showValues && title.includes("Grade") ? "%" : ""}`;
           },
         },
       },

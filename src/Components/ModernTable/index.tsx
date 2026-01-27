@@ -100,7 +100,7 @@ const ModernTable = ({ columns, children, emptyContent }: ModernTableProps) => {
           ))}
         </TableHeader>
         <TableBody emptyContent={emptyContent || defaultEmptyContent}>
-          {children}
+          {children as React.ReactElement[]}
         </TableBody>
       </Table>
     </div>

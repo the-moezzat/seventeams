@@ -823,5 +823,18 @@
   "remove_school_from_admin": "إزالة المدرسة من المسؤول",
   "remove_organisation_from_admin": "إزالة المؤسسة من المسؤول",
   "confirm_remove_school_from_admin": "هل أنت متأكد من رغبتك في إزالة هذه المدرسة من المسؤول؟",
-  "confirm_remove_org_from_admin": "هل أنت متأكد من رغبتك في إزالة هذه المؤسسة من المسؤول؟"
+  "confirm_remove_org_from_admin": "هل أنت متأكد من رغبتك في إزالة هذه المؤسسة من المسؤول؟",
+  
+  "fill_certificate_details": "أدخل البيانات لإنشاء الشهادة",
+  "fill_certificate_info": "أدخل معلومات الشهادة أعلاه للمعاينة",
+  "fill_all_fields_for_certificate": "يرجى ملء جميع الحقول لإنشاء الشهادة",
+  "auto_filled": "يتم تعبئته تلقائياً",
+  "student_details": "تفاصيل الطالب",
+  "download_certificate": "تحميل الشهادة",
+  "download_success": "تم تحميل الشهادة بنجاح",
+  "download_error": "خطأ في تحميل الشهادة",
+  "print_started": "بدأت الطباعة",
+  "print_error": "خطأ في طباعة الشهادة",
+  "biology": "الأحياء",
+  "geology": "الجيولوجيا"
 }

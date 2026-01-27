@@ -1,212 +1,257 @@
-import FirstSection  from './firstSection';
-import React, {useState} from 'react'
-import ControlCard from '../../Components/ControlCard'
-import Tempelete from '../../assets/certificates/tempelate.png'
-import PrintIcon from '../../assets/certificates/print.png'
-import MailIcon from '../../assets/certificates/mail.png'
-import { Image, Button , useDisclosure} from '@nextui-org/react';
-import html2canvas from 'html2canvas';
-import { SendEmail } from '../../graphql/email'
-import { useMutation } from '@apollo/client';
-import EnterEmailModal from './Modal';
-import { toast } from 'sonner';
-import Loading from '@/Components/Loading';
-import useTranslationStore from '@/stores/LanguageStore';
-import { cn } from '@/lib/utils';
+import { useState, useRef } from "react";
+import ControlCard from "@/Components/ControlCard";
+import useTranslationStore from "@/stores/LanguageStore";
+import { cn } from "@/lib/utils";
+import {
+  FormInput,
+  ReadOnlyField,
+  InfiniteStudentSelect,
+  SubjectSelect,
+  CertificatePreview,
+  CertificateActions,
+  type StudentOption,
+  type SubjectOption,
+} from "./components";
+
 const CertificatesPage = () => {
-  const [grade, setGrade] = useState({value: '', label: ''})
-  const [course, setCourse] = useState({value: '', label: ''})
-  const [student, setStudent] = useState({value: '', label: '', facilityId : '', class: '', team: '', schoolName: ''})
-  const [head, setHead] = useState('')
-  const [teacher, setTeacher] = useState('')
-  const [school, setSchool] = useState('')
+  const { language, getTranslation } = useTranslationStore();
+  const isRTL = language === "ar";
 
-  const [isLoading, setIsLoading] = useState(false)
+  // Form state
+  const [selectedStudent, setSelectedStudent] = useState<StudentOption | null>(null);
+  const [selectedSubject, setSelectedSubject] = useState<SubjectOption | null>(null);
+  const [managerName, setManagerName] = useState("");
+  const [teacherName, setTeacherName] = useState("");
 
-  const { language, getTranslation } = useTranslationStore()
+  // Ref for certificate preview (used for print/download)
+  const certificateRef = useRef<HTMLDivElement>(null);
 
-  if(isLoading) return <Loading />
-  
-  const [email, setEmail] = useState('')
+  // Auto-fill school name from selected student
+  const schoolName = selectedStudent?.schoolName || "";
 
-  const [sendEmail, {data, error, loading}] = useMutation(SendEmail)
-
-  const {isOpen, onOpen, onClose} = useDisclosure();
-
-  const convertAndPrint = () => {
-    const divToPrint = document.querySelector('.certificateDiv') as HTMLElement;
-    if (divToPrint) {
-      // 
-        html2canvas(divToPrint).then((canvas) => {
-            const imgData = canvas.toDataURL('image/png');
-
-            // Create a new window to display the image and print
-            const printWindow = window.open('', '_blank');
-            if (printWindow) {
-                printWindow.document.write('<img src="' + imgData + '" width="100%" />');
-                printWindow.document.close();
-
-                printWindow.onload = () => {
-                    printWindow.print();
-                };
-            } else {
-                console.error('Could not open print window');
-            }
-        }).catch((error) => {
-            console.error('Error converting to canvas:', error);
-        });
-    } else {
-        console.error('Certificate div not found');
-    }
-  };
-
-  const sendCertificateAsFile = async () => {
-    const divToPrint = document.querySelector('.certificateDiv') as HTMLElement;
-    
-    if (divToPrint) {
-      try {
-        const canvas = await html2canvas(divToPrint);
-        const imageData = canvas.toDataURL('image/png');
-      
-        const blobData = await fetch(imageData).then(res => res.blob());
-        
-        const certificateFile = new File([blobData], 'certificate.png', { type: 'image/png' });
-        if (!email) {
-          toast.error('الرجاء ادخال البريد الالكتروني')
-        }
-        await sendEmail({
-          variables: {
-            email: email,
-            certificate: certificateFile
-          }
-        });
-      } catch (error) {
-        console.error('Error converting to image and sending via mutation:', error);
-      }
-    } else {
-      console.error('Certificate div not found');
-    }
-  };
-
-  const handelOpen = () => {
-    onOpen()
-    console.log('open')
-  }
-
-  const getTeam = (team) => {
-    switch (team) {
-      case 'High':
-        return 'الثانوي'
-      case 'Middle':
-        return 'المتوسط'
-      case 'Primary':
-        return 'الابتدائي'
-        default:
-          return ''
-    }
-  }
-  const getGrade = (grade) => {
-    switch (grade){
-      case 'first':
-        return 'الاول'
-      case 'second':
-        return 'الثاني'
-      case 'third':
-        return 'الثالث'
-      case 'fourth':
-        return 'الرابع'
-      case 'fifth':
-        return 'الخامس'
-      case 'sixth':
-        return 'السادس'
-      default:
-        return ''
-    }
-  }
+  // Check if certificate is ready for print/download
+  const isCertificateReady =
+    selectedStudent && selectedSubject && managerName && teacherName;
 
   return (
-    <React.Fragment>
-       <ControlCard icon="Certificates" title='sidebar-certificates' neasted={false} info='certificatePageDescription'/>
-        <div className=' mt-7 flex flex-col gap-y-6 pb-5'>
-        <FirstSection 
-            course={course}
-            setCourse={setCourse}
-            student={student}
-            setStudent={setStudent}
-            head={head}
-            setHead={setHead}
-            teacher={teacher}
-            setTeacher={setTeacher}
-            school={school}
-            setSchool={setSchool} 
-          />
-          <div className='w-full h-[667.78px] rounded-lg bg-light-bg dark:bg-primary-dark py-6 px-20 text-text-black dark:text-white
-            flex flex-col gap-y-[38px]
-          '
-            style={{
-                boxShadow: "0px 3.547px 85.135px 0px rgba(18, 35, 51, 0.10)",
-                backdropFilter : "blur(22.614059448242188px)",
-                direction: language === 'ar' ? 'rtl' : 'ltr'
-            }}
-          >
-            <span className=' text-[21px] font-bold'> {getTranslation("certificate_display")}</span>
-            
-            <div className=' flex w-full items-center justify-center'>
-                <div className=' flex flex-col items-center gap-y-14'>
-                  <div className=' relative w-[612px] h-[411px] certificateDiv text-text-black text-xs'>
-                    <Image src={Tempelete}  className='z-0'  />
-                    <div className=' absolute top-[39%] left-[30%]'>{student.schoolName}</div>
-                      <div className=' absolute top-[45%] left-[50%]'>{student.label.substring(0,10)}</div>
-                      <div className=' absolute top-[46%] left-[31%]'>{student.facilityId}</div>
-                      <div className=' absolute top-[53%] left-[49%]'>{course.label}</div>
-                      <div className=' absolute top-[53%] left-[31%]'>{getGrade(student.class)}</div>
-                      <div className=' absolute top-[53%] left-[23%]'>{getTeam(student.team)}</div>
-                      <div className=' absolute top-[60.5%] left-[30.5%] text-[10px]'>{new Date().toLocaleDateString()}</div>
-                      <div className=' absolute top-[61%] left-[46%]'>{grade.label}</div>
-                      <div className=' absolute top-[75%] left-[21%]'>{teacher.substring(0,10)}</div>
-                      <div className=' absolute top-[79%] left-[21%]'>{head.substring(0,11)}</div>
-                    
-                      
-                  </div>
-                   
-                    <div className={cn(' flex items-center gap-x-4',
-                      language === 'ar' ? 'flex-row' : 'flex-row-reverse'
-                    )}>
-                        <Button className={cn(" w-[192px]  h-12 py-2 px-4 flex items-center justify-center gap-x-2 rounded-lg bg-text-black dark:bg-[#40444C] text-white",
-                           language === 'ar' ? 'flex-row' : 'flex-row-reverse'
-                        )}
-                          onPress={handelOpen}
-                        >
-                            <span className=' text-xs'>{getTranslation("send-by-email")}</span>
-                            <Image src={MailIcon} width={21} height={21} radius='none'  className='mt-1'/>
-                           
+    <div className="flex flex-col min-h-full">
+      {/* Header */}
+      <ControlCard
+        icon="Certificates"
+        title="sidebar-certificates"
+        neasted={false}
+        info="certificatePageDescription"
+      />
 
-                        </Button>
-                        <Button className={cn(' w-[192px]  h-12 py-2 px-4 flex items-center justify-center gap-x-2 rounded-lg bg-primary text-white',
-                           language === 'ar' ? 'flex-row' : 'flex-row-reverse'
-                        )}
-                          onPress={convertAndPrint}
-                        >
-                            <span className=' text-xs'> {getTranslation("print-certificate")} </span>
-                            <Image src={PrintIcon} width={21} height={21} radius='none'/>
-
-
-                        </Button>
-                    </div>
-                </div>
-            </div>
+      {/* Main Content */}
+      <div
+        className="flex-1 px-6 py-6"
+        style={{ direction: isRTL ? "rtl" : "ltr" }}
+      >
+        <div className="max-w-7xl mx-auto">
+          {/* Page Title */}
+          <div className="mb-6">
+            <h1 className="text-2xl font-bold text-gray-800 dark:text-white">
+              {getTranslation("certificate_info")}
+            </h1>
+            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              {getTranslation("fill_certificate_details") ||
+                "Fill in the details to generate a certificate"}
+            </p>
           </div>
 
-            
+          {/* Content Grid */}
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+            {/* Left Column - Form */}
+            <div
+              className={cn(
+                "bg-white/70 dark:bg-[#1e2330]/80",
+                "backdrop-blur-xl",
+                "rounded-2xl",
+                "border border-gray-200/50 dark:border-gray-700/30",
+                "p-6"
+              )}
+            >
+              <div className="space-y-5">
+                {/* Row 1: Student Select + School Name */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <InfiniteStudentSelect
+                    selectedStudent={selectedStudent}
+                    onSelect={setSelectedStudent}
+                  />
+                  <ReadOnlyField
+                    label="school_name"
+                    value={schoolName}
+                    placeholder={getTranslation("auto_filled") || "Auto-filled"}
+                  />
+                </div>
 
+                {/* Row 2: Student ID + Subject */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <ReadOnlyField
+                    label="student_number"
+                    value={selectedStudent?.facilityId || ""}
+                    placeholder="0000"
+                  />
+                  <SubjectSelect
+                    selectedSubject={selectedSubject}
+                    onSelect={setSelectedSubject}
+                  />
+                </div>
+
+                {/* Row 3: Manager Name + Teacher Name */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <FormInput
+                    label="head"
+                    value={managerName}
+                    onChange={setManagerName}
+                    placeholder="enter_head_name"
+                  />
+                  <FormInput
+                    label="teacher"
+                    value={teacherName}
+                    onChange={setTeacherName}
+                    placeholder="enter_teacher_name"
+                  />
+                </div>
+
+                {/* Student Details Summary */}
+                {selectedStudent && (
+                  <div
+                    className={cn(
+                      "p-4 rounded-xl",
+                      "bg-gradient-to-r from-primary/5 to-emerald-500/5",
+                      "dark:from-primary/10 dark:to-emerald-500/10",
+                      "border border-primary/10 dark:border-primary/20"
+                    )}
+                  >
+                    <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-3">
+                      {getTranslation("student_details") || "Student Details"}
+                    </h3>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                      <div>
+                        <span className="text-xs text-gray-400">
+                          {getTranslation("stage")}
+                        </span>
+                        <p className="font-medium text-gray-700 dark:text-gray-200">
+                          {selectedStudent.stageName
+                            ? getTranslation(selectedStudent.stageName) ||
+                              selectedStudent.stageName
+                            : "---"}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="text-xs text-gray-400">
+                          {getTranslation("grade")}
+                        </span>
+                        <p className="font-medium text-gray-700 dark:text-gray-200">
+                          {selectedStudent.gradeName
+                            ? getTranslation(selectedStudent.gradeName) ||
+                              selectedStudent.gradeName
+                            : "---"}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="text-xs text-gray-400">
+                          {getTranslation("section")}
+                        </span>
+                        <p className="font-medium text-gray-700 dark:text-gray-200">
+                          {selectedStudent.sectionName || "---"}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="text-xs text-gray-400">
+                          {getTranslation("school")}
+                        </span>
+                        <p className="font-medium text-gray-700 dark:text-gray-200">
+                          {selectedStudent.schoolName || "---"}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Form Validation Message */}
+                {!isCertificateReady && (
+                  <div
+                    className={cn(
+                      "flex items-center gap-2 p-3 rounded-lg",
+                      "bg-amber-500/10 dark:bg-amber-500/20",
+                      "border border-amber-500/20"
+                    )}
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="text-amber-500 flex-shrink-0"
+                    >
+                      <path
+                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M12 8V13"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M11.9946 16H12.0036"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span className="text-sm text-amber-600 dark:text-amber-400">
+                      {getTranslation("fill_all_fields_for_certificate") ||
+                        "Please fill all fields to generate the certificate"}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Right Column - Certificate Preview */}
+            <div
+              className={cn(
+                "bg-white/70 dark:bg-[#1e2330]/80",
+                "backdrop-blur-xl",
+                "rounded-2xl",
+                "border border-gray-200/50 dark:border-gray-700/30",
+                "p-6",
+                "flex flex-col items-center justify-center"
+              )}
+            >
+              <CertificatePreview
+                ref={certificateRef}
+                student={selectedStudent}
+                subject={selectedSubject}
+                managerName={managerName}
+                teacherName={teacherName}
+              />
+
+              {/* Actions */}
+              <div className="mt-8">
+                <CertificateActions
+                  certificateRef={certificateRef}
+                  studentName={selectedStudent?.name}
+                  disabled={!isCertificateReady}
+                />
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+    </div>
+  );
+};
 
-        <EnterEmailModal isOpen={isOpen} onClose={onClose} sendCertificateAsFile={sendCertificateAsFile}
-          email={email} setEmail={setEmail}
-        />
-
-    </React.Fragment>
-  )
-}
-
-export default CertificatesPage
+export default CertificatesPage;
