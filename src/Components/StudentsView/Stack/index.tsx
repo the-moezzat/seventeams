@@ -14,6 +14,7 @@ import DarkEditIcon from "@/assets/settings/dark/vuesax/linear/user-edit.svg";
 import { useThemeStore } from "@/stores/ThemeStore";
 import useTranslationStore from "@/stores/LanguageStore";
 import { CiEdit } from "react-icons/ci";
+import { MdDeleteOutline } from "react-icons/md";
 
 // View Icon
 const ViewIcon = () => (
@@ -45,12 +46,20 @@ type Student = {
   };
 };
 
+// Delete Icon
+const DeleteIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+  </svg>
+);
+
 type StudentStackProps = {
   students: Student[];
   onEditStudent?: (studentId: string) => void;
+  onDeleteStudent?: (studentId: string, studentName: string) => void;
 };
 
-const StudentsStackViews = ({ students, onEditStudent }: StudentStackProps) => {
+const StudentsStackViews = ({ students, onEditStudent, onDeleteStudent }: StudentStackProps) => {
   const { dark } = useThemeStore();
   const { getTranslation, language } = useTranslationStore();
   const navigate = useNavigate();
@@ -70,6 +79,12 @@ const StudentsStackViews = ({ students, onEditStudent }: StudentStackProps) => {
   const handleEdit = (studentId: string) => {
     if (onEditStudent) {
       onEditStudent(studentId);
+    }
+  };
+
+  const handleDelete = (studentId: string, studentName: string) => {
+    if (onDeleteStudent) {
+      onDeleteStudent(studentId, studentName);
     }
   };
 
@@ -325,6 +340,28 @@ const StudentsStackViews = ({ students, onEditStudent }: StudentStackProps) => {
                     title={getTranslation("edit")}
                   >
                     <CiEdit className="text-xl" />
+                  </button>
+
+                  {/* Delete Button */}
+                  <button
+                    onClick={() => handleDelete(student.studentId, student.name)}
+                    className="
+                      w-10 h-10 rounded-xl
+                      flex items-center justify-center
+                      bg-gradient-to-br from-red-500/10 to-red-400/10
+                      dark:from-red-500/20 dark:to-red-400/10
+                      hover:from-red-500/20 hover:to-red-400/20
+                      dark:hover:from-red-500/30 dark:hover:to-red-400/20
+                      border border-red-500/20 dark:border-red-500/30
+                      hover:border-red-500/40
+                      transition-all duration-300
+                      hover:scale-110 hover:shadow-lg hover:shadow-red-500/10
+                      group
+                      text-red-500
+                    "
+                    title={getTranslation("delete")}
+                  >
+                    <MdDeleteOutline className="text-lg" />
                   </button>
                 </div>
               </TableCell>

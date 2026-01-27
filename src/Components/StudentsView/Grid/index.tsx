@@ -13,9 +13,10 @@ type Student = {
 type StudentsGridProps = {
   students: Student[];
   onEditStudent?: (studentId: string) => void;
+  onDeleteStudent?: (studentId: string, studentName: string) => void;
 };
 
-const StudentsGridView = ({ students, onEditStudent }: StudentsGridProps) => {
+const StudentsGridView = ({ students, onEditStudent, onDeleteStudent }: StudentsGridProps) => {
   return (
     <div
       className="
@@ -36,6 +37,7 @@ const StudentsGridView = ({ students, onEditStudent }: StudentsGridProps) => {
             key={student.studentId || index} 
             student={student} 
             onEdit={onEditStudent}
+            onDelete={onDeleteStudent}
           />
         ))}
 

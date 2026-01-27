@@ -11,8 +11,9 @@ import StackSelected from "@/assets/students/stack-selected.svg";
 import StackUnSelected from "@/assets/students/stack-unselected.svg";
 import StudentsStackViews from "@/Components/StudentsView/Stack";
 import StudentsGridView from "@/Components/StudentsView/Grid";
-import { GET_STUDENTS_PAGINATED } from "@/graphql/students";
-import { useQuery } from "@apollo/client";
+import { GET_STUDENTS_PAGINATED, deleteStudent } from "@/graphql/students";
+import { useQuery, useMutation } from "@apollo/client";
+import { toast } from "sonner";
 import Loading from "@/Components/Loading";
 import { useThemeStore } from "@/stores/ThemeStore";
 import useTranslationStore from "@/stores/LanguageStore";
@@ -20,7 +21,7 @@ import CreateStudentModal from "./CreateStudentModal";
 import UpdateStudentModal from "./UpdateStudentModal";
 import ImportStudentsModal from "./ImportStudentsModal";
 import { useExportStudents } from "./useExportStudents";
-import { Pagination, SearchInput } from "@/Components/shared";
+import { Pagination, SearchInput, ConfirmDeleteModal } from "@/Components/shared";
 import { GET_SECTIONS, GET_STAGES } from "@/graphql/EducationalStructure";
 import SelectFilter from "@/Components/SelectFilter";
 import { GET_SCHOOLS_PAGINATED } from "@/graphql/School";
@@ -130,9 +131,34 @@ const StudentsPage = () => {
   const createModal = useDisclosure();
   const updateModal = useDisclosure();
   const importModal = useDisclosure();
+  const deleteModal = useDisclosure();
+
+  // Delete state
+  const [deleteStudentData, setDeleteStudentData] = useState<{
+    id: string;
+    name: string;
+  } | null>(null);
 
   // Export hook
   const { exportStudents, loading: exportLoading } = useExportStudents();
+
+  // Delete mutation
+  const [deleteStudentMutation, { loading: deleteLoading }] = useMutation(
+    deleteStudent,
+    {
+      onCompleted: () => {
+        toast.success(
+          getTranslation("student_deleted_success") || "Student deleted successfully"
+        );
+        deleteModal.onClose();
+        setDeleteStudentData(null);
+        refetch();
+      },
+      onError: (error) => {
+        toast.error(error.message || getTranslation("delete_error") || "Failed to delete student");
+      },
+    }
+  );
 
   // Server-side paginated query
   const {
@@ -170,6 +196,23 @@ const StudentsPage = () => {
     setSelectedStudentId(studentId);
     updateModal.onOpen();
   };
+
+  const handleDeleteStudent = useCallback(
+    (studentId: string, studentName: string) => {
+      setDeleteStudentData({ id: studentId, name: studentName });
+      deleteModal.onOpen();
+    },
+    [deleteModal]
+  );
+
+  const confirmDeleteStudent = useCallback(async () => {
+    if (!deleteStudentData) return;
+    await deleteStudentMutation({
+      variables: {
+        deleteStudentId: deleteStudentData.id,
+      },
+    });
+  }, [deleteStudentData, deleteStudentMutation]);
 
   const handlePageChange = useCallback((newPage: number) => {
     setPage(newPage);
@@ -495,11 +538,13 @@ const StudentsPage = () => {
               <StudentsStackViews
                 students={students}
                 onEditStudent={handleEditStudent}
+                onDeleteStudent={handleDeleteStudent}
               />
             ) : (
               <StudentsGridView
                 students={students}
                 onEditStudent={handleEditStudent}
+                onDeleteStudent={handleDeleteStudent}
               />
             ))
           )}
@@ -547,6 +592,18 @@ const StudentsPage = () => {
         isOpen={importModal.isOpen}
         onClose={importModal.onClose}
         onSuccess={() => refetch()}
+      />
+
+      {/* Delete Confirmation Modal */}
+      <ConfirmDeleteModal
+        isOpen={deleteModal.isOpen}
+        onClose={() => {
+          deleteModal.onClose();
+          setDeleteStudentData(null);
+        }}
+        onConfirm={confirmDeleteStudent}
+        itemName={deleteStudentData?.name}
+        loading={deleteLoading}
       />
     </div>
   );
