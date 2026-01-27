@@ -1,6 +1,6 @@
 import React from 'react';
 import ControlCard from '@/Components/ControlCard';
-import ChemistryVideo from '@/assets/coursePage/chemistry.mp4';
+// import ChemistryVideo from '@/assets/coursePage/chemistry.mp4';
 import HorizontalScrollGallery from './_components/HorizontalScroll';
 import './style.css';
 import { Button } from '@nextui-org/react';
@@ -18,7 +18,7 @@ const CoursePage = () => {
             <ControlCard icon="Courses" title={getTranslation("sidebar-course")} neasted info='CoursepageDescription' />
             <div className='mt-[18px] flex flex-col gap-y-5 items-center pb-8'>
                 <div className='relative w-[1000px]'>
-                    <video src={ChemistryVideo} autoPlay loop muted className='w-full h-[413px] object-cover rounded-lg z-10' />
+                    {/* <video src={ChemistryVideo} autoPlay loop muted className='w-full h-[413px] object-cover rounded-lg z-10' /> */}
                     <div className='w-full absolute inset-0 bg-[#27262652]/[0.32] rounded-lg z-20' />
                     <div className={cn('w-full z-30 absolute bottom-[8%]')}>
                         <div className={cn('w-full flex flex-col gap-y-6 px-4', textAlignment)}>
