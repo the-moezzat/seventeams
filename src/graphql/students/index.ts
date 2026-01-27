@@ -90,6 +90,22 @@ export const createStudentWithExcel = gql`
   }
 `;
 
+// Bulk create students from Excel file
+export const BULK_CREATE_STUDENTS = gql`
+  mutation BulkCreateStudents($file: Upload!) {
+    bulkCreateStudents(file: $file) {
+      successCount
+      failedCount
+      errors
+      students {
+        studentId
+        name
+        facilityId
+      }
+    }
+  }
+`;
+
 export const getStudent = gql`
   query Student($studentId: String!) {
     student(id: $studentId) {

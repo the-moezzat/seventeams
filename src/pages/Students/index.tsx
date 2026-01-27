@@ -18,10 +18,46 @@ import { useThemeStore } from "@/stores/ThemeStore";
 import useTranslationStore from "@/stores/LanguageStore";
 import CreateStudentModal from "./CreateStudentModal";
 import UpdateStudentModal from "./UpdateStudentModal";
+import ImportStudentsModal from "./ImportStudentsModal";
+import { useExportStudents } from "./useExportStudents";
 import { Pagination, SearchInput } from "@/Components/shared";
 import { GET_SECTIONS, GET_STAGES } from "@/graphql/EducationalStructure";
 import SelectFilter from "@/Components/SelectFilter";
 import { GET_SCHOOLS_PAGINATED } from "@/graphql/School";
+
+// Import Icon
+const ImportIcon = () => (
+  <svg
+    className="w-5 h-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"
+    />
+  </svg>
+);
+
+// Export Icon
+const ExportIcon = () => (
+  <svg
+    className="w-5 h-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
+    />
+  </svg>
+);
 
 const PAGE_SIZE = 12;
 
@@ -93,6 +129,10 @@ const StudentsPage = () => {
   // Modal controls
   const createModal = useDisclosure();
   const updateModal = useDisclosure();
+  const importModal = useDisclosure();
+
+  // Export hook
+  const { exportStudents, loading: exportLoading } = useExportStudents();
 
   // Server-side paginated query
   const {
@@ -192,25 +232,97 @@ const StudentsPage = () => {
             flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between
           "
         >
-          {/* Add button */}
-          <Button
-            className="
-              h-12 px-5 gap-3
-              bg-gradient-to-r from-primary to-emerald-400
-              hover:from-primary hover:to-primary
-              text-white font-semibold
-              rounded-xl
-              shadow-lg shadow-primary/25
-              hover:shadow-xl hover:shadow-primary/30
-              transition-all duration-300
-              hover:scale-[1.02] active:scale-[0.98]
-            "
-            onPress={createModal.onOpen}
-          >
-            <Image src={AddIcon} width={20} height={20} />
-            <span>{getTranslation("add_student")}</span>
-            <Image src={UserIcon} width={20} height={20} />
-          </Button>
+          {/* Action buttons */}
+          <div className="flex items-center gap-3 flex-wrap">
+            {/* Add button */}
+            <Button
+              className="
+                h-12 px-5 gap-3
+                bg-gradient-to-r from-primary to-emerald-400
+                hover:from-primary hover:to-primary
+                text-white font-semibold
+                rounded-xl
+                shadow-lg shadow-primary/25
+                hover:shadow-xl hover:shadow-primary/30
+                transition-all duration-300
+                hover:scale-[1.02] active:scale-[0.98]
+              "
+              onPress={createModal.onOpen}
+            >
+              <Image src={AddIcon} width={20} height={20} />
+              <span>{getTranslation("add_student")}</span>
+              <Image src={UserIcon} width={20} height={20} />
+            </Button>
+
+            {/* Import button */}
+            <Button
+              className="
+                h-12 px-5 gap-2
+                bg-gradient-to-r from-blue-500 to-blue-600
+                hover:from-blue-600 hover:to-blue-700
+                text-white font-semibold
+                rounded-xl
+                shadow-lg shadow-blue-500/25
+                hover:shadow-xl hover:shadow-blue-500/30
+                transition-all duration-300
+                hover:scale-[1.02] active:scale-[0.98]
+              "
+              onPress={importModal.onOpen}
+            >
+              <ImportIcon />
+              <span>{getTranslation("import_students") || "Import"}</span>
+            </Button>
+
+            {/* Export button */}
+            <Button
+              className="
+                h-12 px-5 gap-2
+                bg-gradient-to-r from-orange-500 to-orange-600
+                hover:from-orange-600 hover:to-orange-700
+                text-white font-semibold
+                rounded-xl
+                shadow-lg shadow-orange-500/25
+                hover:shadow-xl hover:shadow-orange-500/30
+                transition-all duration-300
+                hover:scale-[1.02] active:scale-[0.98]
+                disabled:opacity-60 disabled:cursor-not-allowed
+              "
+              onPress={() =>
+                exportStudents({
+                  schoolId: selectedSchool || undefined,
+                  stageId: selectedStage || undefined,
+                  gradeId: selectedGrade || undefined,
+                  search: searchQuery || undefined,
+                })
+              }
+              isDisabled={exportLoading}
+            >
+              {exportLoading ? (
+                <svg
+                  className="w-5 h-5 animate-spin"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
+                </svg>
+              ) : (
+                <ExportIcon />
+              )}
+              <span>{getTranslation("export_students") || "Export"}</span>
+            </Button>
+          </div>
 
           {/* Search box - now with debounced server-side search */}
           <SearchInput
@@ -427,6 +539,13 @@ const StudentsPage = () => {
           setSelectedStudentId(null);
         }}
         studentId={selectedStudentId}
+        onSuccess={() => refetch()}
+      />
+
+      {/* Import Students Modal */}
+      <ImportStudentsModal
+        isOpen={importModal.isOpen}
+        onClose={importModal.onClose}
         onSuccess={() => refetch()}
       />
     </div>

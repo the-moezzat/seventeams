@@ -193,11 +193,11 @@ const LoginPage = () => {
               </div>
             </div>
           </div>
-          <div className="flex items-center justify-start mt-2">
+          {/* <div className="flex items-center justify-start mt-2">
             <span className="text-[#0404045C] dark:text-white text-[11px] font-medium underline">
               {getTranslation("forgotPassword")}
             </span>
-          </div>
+          </div> */}
           <Button
             className="mt-6 w-full h-[47.875px] rounded-md bg-primary-gradient text-white text-xs font-bold"
             onPress={handleLogin}
@@ -205,9 +205,9 @@ const LoginPage = () => {
             {getTranslation("loginButton")}
           </Button>
           <div className="mt-2 w-full flex items-center justify-between">
-            <span className="text-[#3D3C3C] dark:text-white text-xs font-medium underline">
+            {/* <span className="text-[#3D3C3C] dark:text-white text-xs font-medium underline">
               {getTranslation("needHelp")}
-            </span>
+            </span> */}
             <a
               href="https://www.7teamstech.com"
               target="_black"
