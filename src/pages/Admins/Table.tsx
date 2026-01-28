@@ -212,10 +212,168 @@ const AdminsTable = ({ searchQuery }: { searchQuery: string }) => {
     );
   };
 
+  // Render mobile card for a user
+  const renderMobileCard = (user: User) => (
+    <div
+      key={user.id}
+      className="
+        bg-white/50 dark:bg-[#1e2330]/50
+        rounded-xl
+        border border-gray-200/50 dark:border-gray-700/30
+        p-4
+        space-y-3
+      "
+    >
+      {/* Header: Name and Role */}
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex-1 min-w-0">
+          <span className="text-gray-800 dark:text-white text-sm font-semibold block truncate">
+            {user.name}
+          </span>
+          <span className="text-xs text-gray-500 dark:text-gray-400 block truncate mt-0.5">
+            {user.email}
+          </span>
+        </div>
+        <span
+          className="
+            px-2 py-1
+            bg-gradient-to-r from-primary to-emerald-400
+            text-white
+            text-[10px] font-semibold
+            rounded
+            shadow-sm shadow-primary/20
+            whitespace-nowrap
+          "
+        >
+          {user.roles.name}
+        </span>
+      </div>
+
+      {/* Stats Row */}
+      <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5">
+          <span className="text-[10px] text-gray-500">{getTranslation("schools")}:</span>
+          <span
+            className="
+              text-[10px] font-bold
+              text-gray-600 dark:text-gray-300
+              bg-gray-100 dark:bg-gray-700
+              px-2 py-0.5 rounded
+            "
+          >
+            {user.schoolsCount}
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="text-[10px] text-gray-500">{getTranslation("organisations")}:</span>
+          <span
+            className="
+              text-[10px] font-bold
+              text-gray-600 dark:text-gray-300
+              bg-gray-100 dark:bg-gray-700
+              px-2 py-0.5 rounded
+            "
+          >
+            {user.organisationsCount}
+          </span>
+        </div>
+      </div>
+
+      {/* Actions Row */}
+      <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-gray-100 dark:border-gray-700/50">
+        <button
+          onClick={() => handleViewUser(user.id)}
+          className="
+            h-8 px-3 rounded-lg
+            flex items-center justify-center gap-1.5
+            bg-primary/10
+            text-primary text-xs font-medium
+            transition-all duration-300
+            active:scale-95
+          "
+        >
+          <ViewIcon />
+          <span>{getTranslation("view")}</span>
+        </button>
+
+        <button
+          onClick={() => handleEditUser(user.id)}
+          className="
+            h-8 px-3 rounded-lg
+            flex items-center justify-center gap-1.5
+            bg-primary/10
+            text-primary text-xs font-medium
+            transition-all duration-300
+            active:scale-95
+          "
+        >
+          <EditIcon />
+          <span>{getTranslation("edit")}</span>
+        </button>
+
+        {canAssignAdminToSchool() && (
+          <>
+            <button
+              onClick={() => handleAssignSchool(user)}
+              className="
+                h-8 px-3 rounded-lg
+                bg-primary/10
+                text-primary text-xs font-medium
+                transition-all duration-300
+                active:scale-95
+              "
+            >
+              + {getTranslation("school")}
+            </button>
+
+            <button
+              onClick={() => handleAssignOrg(user)}
+              className="
+                h-8 px-3 rounded-lg
+                bg-primary/10
+                text-primary text-xs font-medium
+                transition-all duration-300
+                active:scale-95
+              "
+            >
+              + {getTranslation("org")}
+            </button>
+          </>
+        )}
+      </div>
+    </div>
+  );
+
   return (
     <>
+      {/* Mobile Card View */}
       <div
         className="
+          md:hidden
+          w-full
+          bg-white/70 dark:bg-[#1e2330]/80
+          backdrop-blur-xl
+          rounded-xl
+          border border-gray-200/50 dark:border-gray-700/30
+          overflow-hidden
+        "
+        style={{ direction: language === "ar" ? "rtl" : "ltr" }}
+      >
+        {users.length === 0 ? (
+          <div className="py-12 text-center text-gray-500 dark:text-gray-400">
+            {getTranslation("no_data_found")}
+          </div>
+        ) : (
+          <div className="p-3 space-y-3">
+            {users.map(renderMobileCard)}
+          </div>
+        )}
+      </div>
+
+      {/* Desktop Table View */}
+      <div
+        className="
+          hidden md:block
           w-full
           bg-white/70 dark:bg-[#1e2330]/80
           backdrop-blur-xl
@@ -249,17 +407,11 @@ const AdminsTable = ({ searchQuery }: { searchQuery: string }) => {
           style={{ direction: language === "ar" ? "rtl" : "ltr" }}
         >
           <TableHeader>
-            {/* <TableColumn className="w-[70px]">
-              {getTranslation("image")}
-            </TableColumn> */}
             <TableColumn>{getTranslation("username")}</TableColumn>
             <TableColumn>{getTranslation("email")}</TableColumn>
             <TableColumn>{getTranslation("roleName")}</TableColumn>
             <TableColumn>{getTranslation("schools")}</TableColumn>
             <TableColumn>{getTranslation("organisations")}</TableColumn>
-            {/* <TableColumn className="w-[100px]">
-              {getTranslation("status")}
-            </TableColumn> */}
             <TableColumn className="w-[220px] text-center">
               {getTranslation("actions")}
             </TableColumn>
@@ -273,31 +425,6 @@ const AdminsTable = ({ searchQuery }: { searchQuery: string }) => {
           >
             {users.map((user) => (
               <TableRow key={user.id}>
-                {/* <TableCell>
-                  <div
-                    className="
-                      w-12 h-12
-                      bg-gray-100 dark:bg-white/10
-                      rounded-xl
-                      flex items-center justify-center
-                      border border-gray-200/50 dark:border-gray-700/30
-                    "
-                  >
-                    {user.imageUrl ? (
-                      <Avatar
-                        className="w-10 h-10"
-                        src={`${import.meta.env.VITE_API_URL}${user.imageUrl}`}
-                        fallback={noPic}
-                      />
-                    ) : (
-                      <img
-                        src={dark ? DarkNoPic : noPic}
-                        alt=""
-                        className="w-6 h-6"
-                      />
-                    )}
-                  </div>
-                </TableCell> */}
                 <TableCell>
                   <span className="font-semibold text-gray-800 dark:text-white">
                     {user.name}
@@ -322,8 +449,6 @@ const AdminsTable = ({ searchQuery }: { searchQuery: string }) => {
                     {user.roles.name}
                   </span>
                 </TableCell>
-                {/* <TableCell>{renderSchoolsColumn(user)}</TableCell>
-                <TableCell>{renderOrganisationsColumn(user)}</TableCell> */}
                 <TableCell><span className="text-xs font-bold
                         text-gray-600 dark:text-gray-300
                         bg-gray-100 dark:bg-gray-700
@@ -332,21 +457,6 @@ const AdminsTable = ({ searchQuery }: { searchQuery: string }) => {
                         text-gray-600 dark:text-gray-300
                         bg-gray-100 dark:bg-gray-700
                         px-3 py-1.5 rounded-lg">{user.organisationsCount}</span></TableCell>
-                {/* <TableCell>
-                  <div
-                    className="
-                      inline-flex items-center gap-1.5
-                      px-3 py-1.5
-                      bg-gray-200 dark:bg-gray-700
-                      rounded-full
-                    "
-                  >
-                    <div className="w-2 h-2 rounded-full bg-gray-400" />
-                    <span className="text-xs text-gray-600 dark:text-gray-300">
-                      {getTranslation("offline")}
-                    </span>
-                  </div>
-                </TableCell> */}
                 <TableCell>
                   <div className="flex items-center justify-center gap-2">
                     <Tooltip className="rounded-md" content={getTranslation("view")}>

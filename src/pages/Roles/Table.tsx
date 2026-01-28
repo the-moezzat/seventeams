@@ -116,118 +116,241 @@ const RolesTable = ({ searchQuery, onEditRole }: RolesTablesProps) => {
     return permissions;
   };
 
-  return (
-    <div
-      className="
-        w-full
-        bg-white/70 dark:bg-[#1e2330]/80
-        backdrop-blur-xl
-        rounded-2xl
-        border border-gray-200/50 dark:border-gray-700/30
-        overflow-hidden
-      "
-    >
-      <Table
-        isHeaderSticky
-        classNames={{
-          base: "w-full",
-          wrapper: "bg-transparent shadow-none p-0",
-          table: "min-w-full",
-          thead: "[&>tr]:first:rounded-none",
-          th: `
-            bg-gradient-to-r from-primary/10 to-emerald-400/10
-            text-gray-700 dark:text-gray-200
-            font-semibold text-sm
-            py-4 px-6
-            first:rounded-none last:rounded-none
-          `,
-          tr: `
-            border-b border-gray-100 dark:border-gray-800
-            hover:bg-gray-50/50 dark:hover:bg-white/5
-            transition-colors duration-200
-          `,
-          td: "py-4 px-6",
-        }}
-        style={{
-          direction: language === "ar" ? "rtl" : "ltr",
-        }}
+  // Render mobile card for a role
+  const renderMobileCard = (role: any) => {
+    const activePermissions = getActivePermissions(role);
+    
+    return (
+      <div
+        key={role.id}
+        className="
+          bg-white/50 dark:bg-[#1e2330]/50
+          rounded-xl
+          border border-gray-200/50 dark:border-gray-700/30
+          p-4
+          space-y-3
+        "
       >
-        <TableHeader>
-          <TableColumn className="w-[180px]">
-            {getTranslation("roleName")}
-          </TableColumn>
-          <TableColumn>{getTranslation("roleDescription")}</TableColumn>
-          <TableColumn className="w-[100px] text-center">
-            {getTranslation("actions")}
-          </TableColumn>
-        </TableHeader>
-        <TableBody
-          emptyContent={
-            <div className="py-8 text-center text-gray-500 dark:text-gray-400">
-              {getTranslation("no_data_found")}
-            </div>
-          }
+        {/* Header: Role Name */}
+        <div className="flex items-center justify-between gap-2">
+          <span
+            className="
+              px-2.5 py-1.5
+              bg-gradient-to-r from-primary to-emerald-400
+              text-white
+              text-xs font-semibold
+              rounded-lg
+              shadow-sm shadow-primary/20
+            "
+          >
+            {role.name}
+          </span>
+          <button
+            onClick={() => onEditRole(role.id)}
+            className="
+              h-8 px-3 rounded-lg
+              flex items-center justify-center gap-1.5
+              bg-gray-100 dark:bg-white/10
+              hover:bg-primary/10 dark:hover:bg-primary/20
+              text-gray-600 dark:text-gray-300
+              hover:text-primary
+              text-xs font-medium
+              transition-all duration-300
+              active:scale-95
+            "
+          >
+            <EditIcon />
+            <span>{getTranslation("edit")}</span>
+          </button>
+        </div>
+
+        {/* Permissions */}
+        <div>
+          <span className="text-[10px] text-gray-500 block mb-2">
+            {getTranslation("roleDescription")}:
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {activePermissions.length > 0 ? (
+              activePermissions.slice(0, 6).map((perm) => (
+                <span
+                  key={perm.key}
+                  className="
+                    inline-flex items-center
+                    px-2 py-0.5
+                    text-[10px] font-medium
+                    bg-primary/10 text-primary
+                    rounded
+                    whitespace-nowrap
+                  "
+                >
+                  {perm.label}
+                </span>
+              ))
+            ) : (
+              <span className="text-xs text-gray-400 dark:text-gray-500">
+                {getTranslation("no_data_found")}
+              </span>
+            )}
+            {activePermissions.length > 6 && (
+              <span
+                className="
+                  inline-flex items-center
+                  px-2 py-0.5
+                  text-[10px] font-medium
+                  bg-gray-100 dark:bg-gray-700
+                  text-gray-600 dark:text-gray-300
+                  rounded
+                "
+              >
+                +{activePermissions.length - 6}
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <>
+      {/* Mobile Card View */}
+      <div
+        className="
+          md:hidden
+          w-full
+          bg-white/70 dark:bg-[#1e2330]/80
+          backdrop-blur-xl
+          rounded-xl
+          border border-gray-200/50 dark:border-gray-700/30
+          overflow-hidden
+        "
+        style={{ direction: language === "ar" ? "rtl" : "ltr" }}
+      >
+        {roles.length === 0 ? (
+          <div className="py-12 text-center text-gray-500 dark:text-gray-400">
+            {getTranslation("no_data_found")}
+          </div>
+        ) : (
+          <div className="p-3 space-y-3">
+            {roles.map(renderMobileCard)}
+          </div>
+        )}
+      </div>
+
+      {/* Desktop Table View */}
+      <div
+        className="
+          hidden md:block
+          w-full
+          bg-white/70 dark:bg-[#1e2330]/80
+          backdrop-blur-xl
+          rounded-2xl
+          border border-gray-200/50 dark:border-gray-700/30
+          overflow-hidden
+        "
+      >
+        <Table
+          isHeaderSticky
+          classNames={{
+            base: "w-full",
+            wrapper: "bg-transparent shadow-none p-0",
+            table: "min-w-full",
+            thead: "[&>tr]:first:rounded-none",
+            th: `
+              bg-gradient-to-r from-primary/10 to-emerald-400/10
+              text-gray-700 dark:text-gray-200
+              font-semibold text-sm
+              py-4 px-6
+              first:rounded-none last:rounded-none
+            `,
+            tr: `
+              border-b border-gray-100 dark:border-gray-800
+              hover:bg-gray-50/50 dark:hover:bg-white/5
+              transition-colors duration-200
+            `,
+            td: "py-4 px-6",
+          }}
+          style={{
+            direction: language === "ar" ? "rtl" : "ltr",
+          }}
         >
-          {roles.map((role: any) => {
-            const activePermissions = getActivePermissions(role);
-            
-            return (
-              <TableRow key={role.id}>
-                <TableCell>
-                  <div className="flex items-center">
-                    <span
-                      className="
-                        px-3 py-1.5
-                        bg-gradient-to-r from-primary to-emerald-400
-                        text-white
-                        text-sm font-semibold
-                        rounded-lg
-                        shadow-sm shadow-primary/20
-                      "
-                    >
-                      {role.name}
-                    </span>
-                  </div>
-                </TableCell>
-                <TableCell>
-                  <div className="flex flex-wrap gap-2">
-                    {activePermissions.length > 0 ? (
-                      activePermissions.map((perm) => (
-                        <PermissionBadge key={perm.key} label={perm.label} />
-                      ))
-                    ) : (
-                      <span className="text-sm text-gray-400 dark:text-gray-500">
-                        {getTranslation("no_data_found")}
+          <TableHeader>
+            <TableColumn className="w-[180px]">
+              {getTranslation("roleName")}
+            </TableColumn>
+            <TableColumn>{getTranslation("roleDescription")}</TableColumn>
+            <TableColumn className="w-[100px] text-center">
+              {getTranslation("actions")}
+            </TableColumn>
+          </TableHeader>
+          <TableBody
+            emptyContent={
+              <div className="py-8 text-center text-gray-500 dark:text-gray-400">
+                {getTranslation("no_data_found")}
+              </div>
+            }
+          >
+            {roles.map((role: any) => {
+              const activePermissions = getActivePermissions(role);
+              
+              return (
+                <TableRow key={role.id}>
+                  <TableCell>
+                    <div className="flex items-center">
+                      <span
+                        className="
+                          px-3 py-1.5
+                          bg-gradient-to-r from-primary to-emerald-400
+                          text-white
+                          text-sm font-semibold
+                          rounded-lg
+                          shadow-sm shadow-primary/20
+                        "
+                      >
+                        {role.name}
                       </span>
-                    )}
-                  </div>
-                </TableCell>
-                <TableCell>
-                  <div className="flex items-center justify-center">
-                    <Button
-                      isIconOnly
-                      size="sm"
-                      className="
-                        w-9 h-9 min-w-0
-                        bg-gray-100 dark:bg-white/10
-                        hover:bg-primary/10 dark:hover:bg-primary/20
-                        text-gray-600 dark:text-gray-300
-                        hover:text-primary
-                        rounded-xl
-                        transition-all duration-300
-                      "
-                      onPress={() => onEditRole(role.id)}
-                    >
-                      <EditIcon />
-                    </Button>
-                  </div>
-                </TableCell>
-              </TableRow>
-            );
-          })}
-        </TableBody>
-      </Table>
-    </div>
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex flex-wrap gap-2">
+                      {activePermissions.length > 0 ? (
+                        activePermissions.map((perm) => (
+                          <PermissionBadge key={perm.key} label={perm.label} />
+                        ))
+                      ) : (
+                        <span className="text-sm text-gray-400 dark:text-gray-500">
+                          {getTranslation("no_data_found")}
+                        </span>
+                      )}
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center justify-center">
+                      <Button
+                        isIconOnly
+                        size="sm"
+                        className="
+                          w-9 h-9 min-w-0
+                          bg-gray-100 dark:bg-white/10
+                          hover:bg-primary/10 dark:hover:bg-primary/20
+                          text-gray-600 dark:text-gray-300
+                          hover:text-primary
+                          rounded-xl
+                          transition-all duration-300
+                        "
+                        onPress={() => onEditRole(role.id)}
+                      >
+                        <EditIcon />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+      </div>
+    </>
   );
 };
 

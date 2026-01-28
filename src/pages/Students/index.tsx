@@ -260,7 +260,7 @@ const StudentsPage = () => {
 
       {/* Content area */}
       <div
-        className="flex-1 px-6 py-5"
+        className="flex-1 px-4 md:px-6 py-4 md:py-5"
         style={{ direction: isArabic ? "rtl" : "ltr" }}
       >
         {/* Top action bar */}
@@ -269,126 +269,141 @@ const StudentsPage = () => {
             w-full
             bg-white/70 dark:bg-[#1e2330]/80
             backdrop-blur-xl
-            rounded-2xl
+            rounded-xl md:rounded-2xl
             border border-gray-200/50 dark:border-gray-700/30
-            p-4
-            flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between
+            p-3 md:p-4
+            flex flex-col lg:flex-row lg:justify-between gap-3 md:gap-4
           "
         >
           {/* Action buttons */}
-          <div className="flex items-center gap-3 flex-wrap">
-            {/* Add button */}
-            <Button
-              className="
-                h-12 px-5 gap-3
+          <div className="flex  items-stretch sm:items-center gap-2 md:gap-3 min-w-fit">
+
+
+            {/* Import/Export buttons container */}
+            <div className="flex items-center gap-2">
+              {/* Add button */}
+
+              <Button
+                className="
+                h-10 md:h-12 px-3 md:px-5 gap-2 md:gap-3
                 bg-gradient-to-r from-primary to-emerald-400
                 hover:from-primary hover:to-primary
                 text-white font-semibold
-                rounded-xl
+                text-sm md:text-base
+                rounded-lg md:rounded-xl
                 shadow-lg shadow-primary/25
                 hover:shadow-xl hover:shadow-primary/30
                 transition-all duration-300
                 hover:scale-[1.02] active:scale-[0.98]
+                flex-1 sm:flex-none
               "
-              onPress={createModal.onOpen}
-            >
-              <Image src={AddIcon} width={20} height={20} />
-              <span>{getTranslation("add_student")}</span>
-              <Image src={UserIcon} width={20} height={20} />
-            </Button>
+                onPress={createModal.onOpen}
+              >
+                <Image src={AddIcon} width={18} height={18} className="md:w-5 md:h-5" />
+                <span className="truncate">{getTranslation("add_student")}</span>
+                <Image src={UserIcon} width={18} height={18} className="md:w-5 md:h-5 hidden sm:block" />
+              </Button>
+              {/* Import button */}
+              <Button
+                className="
+                  h-10 md:h-12 px-3 md:px-5 gap-1.5 md:gap-2
+                  bg-gradient-to-r from-blue-500 to-blue-600
+                  hover:from-blue-600 hover:to-blue-700
+                  text-white font-semibold
+                  text-sm md:text-base
+                  rounded-lg md:rounded-xl
+                  shadow-lg shadow-blue-500/25
+                  hover:shadow-xl hover:shadow-blue-500/30
+                  transition-all duration-300
+                  hover:scale-[1.02] active:scale-[0.98]
+                  flex-1 sm:flex-none
+                "
+                onPress={importModal.onOpen}
+              >
+                <ImportIcon />
+                <span className="hidden sm:inline">{getTranslation("import_students") || "Import"}</span>
+                <span className="sm:hidden">{getTranslation("import") || "Import"}</span>
+              </Button>
 
-            {/* Import button */}
-            <Button
-              className="
-                h-12 px-5 gap-2
-                bg-gradient-to-r from-blue-500 to-blue-600
-                hover:from-blue-600 hover:to-blue-700
-                text-white font-semibold
-                rounded-xl
-                shadow-lg shadow-blue-500/25
-                hover:shadow-xl hover:shadow-blue-500/30
-                transition-all duration-300
-                hover:scale-[1.02] active:scale-[0.98]
-              "
-              onPress={importModal.onOpen}
-            >
-              <ImportIcon />
-              <span>{getTranslation("import_students") || "Import"}</span>
-            </Button>
-
-            {/* Export button */}
-            <Button
-              className="
-                h-12 px-5 gap-2
-                bg-gradient-to-r from-orange-500 to-orange-600
-                hover:from-orange-600 hover:to-orange-700
-                text-white font-semibold
-                rounded-xl
-                shadow-lg shadow-orange-500/25
-                hover:shadow-xl hover:shadow-orange-500/30
-                transition-all duration-300
-                hover:scale-[1.02] active:scale-[0.98]
-                disabled:opacity-60 disabled:cursor-not-allowed
-              "
-              onPress={() =>
-                exportStudents({
-                  schoolId: selectedSchool || undefined,
-                  stageId: selectedStage || undefined,
-                  gradeId: selectedGrade || undefined,
-                  search: searchQuery || undefined,
-                })
-              }
-              isDisabled={exportLoading}
-            >
-              {exportLoading ? (
-                <svg
-                  className="w-5 h-5 animate-spin"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                  />
-                </svg>
-              ) : (
-                <ExportIcon />
-              )}
-              <span>{getTranslation("export_students") || "Export"}</span>
-            </Button>
+              {/* Export button */}
+              <Button
+                className="
+                  h-10 md:h-12 px-3 md:px-5 gap-1.5 md:gap-2
+                  bg-gradient-to-r from-orange-500 to-orange-600
+                  hover:from-orange-600 hover:to-orange-700
+                  text-white font-semibold
+                  text-sm md:text-base
+                  rounded-lg md:rounded-xl
+                  shadow-lg shadow-orange-500/25
+                  hover:shadow-xl hover:shadow-orange-500/30
+                  transition-all duration-300
+                  hover:scale-[1.02] active:scale-[0.98]
+                  disabled:opacity-60 disabled:cursor-not-allowed
+                  flex-1 sm:flex-none
+                "
+                onPress={() =>
+                  exportStudents({
+                    schoolId: selectedSchool || undefined,
+                    stageId: selectedStage || undefined,
+                    gradeId: selectedGrade || undefined,
+                    search: searchQuery || undefined,
+                  })
+                }
+                isDisabled={exportLoading}
+              >
+                {exportLoading ? (
+                  <svg
+                    className="w-4 h-4 md:w-5 md:h-5 animate-spin"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    />
+                  </svg>
+                ) : (
+                  <ExportIcon />
+                )}
+                <span className="hidden sm:inline">{getTranslation("export_students") || "Export"}</span>
+                <span className="sm:hidden">{getTranslation("export") || "Export"}</span>
+              </Button>
+            </div>
           </div>
 
           {/* Search box - now with debounced server-side search */}
-          <SearchInput
-            value={searchQuery}
-            onChange={handleSearchChange}
-            placeholder={getTranslation("search")}
-            loading={loading}
-          />
+          <div className="w-full flex justify-end">
+            <SearchInput
+              value={searchQuery}
+              onChange={handleSearchChange}
+              placeholder={getTranslation("search")}
+              loading={loading}
+            />
+          </div>
         </div>
 
         {/* Header with filters */}
-        <div className="mt-6 flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between">
+        <div className="mt-4 md:mt-6 flex flex-col gap-3 md:gap-4">
           {/* Title & count */}
-          <div className="flex items-center gap-3">
-            <h2 className="text-xl font-bold text-gray-800 dark:text-white">
+          <div className="flex items-center gap-2 md:gap-3">
+            <h2 className="text-base md:text-xl font-bold text-gray-800 dark:text-white">
               {getTranslation("registered_students")}
             </h2>
             <span
               className="
-                text-xs font-semibold
+                text-[10px] md:text-xs font-semibold
                 text-primary
                 bg-primary/10
-                px-3 py-1 rounded-full
+                px-2 md:px-3 py-0.5 md:py-1 rounded-full
               "
             >
               {getTranslation("student_count").replace(
@@ -398,136 +413,66 @@ const StudentsPage = () => {
             </span>
           </div>
 
-          {/* Filters & view toggle */}
-          <div className="flex flex-wrap items-center gap-3">
-            {/* Filters */}
-            <div className="flex items-center gap-2">
-              {/* <ChooseGrade
-                stages={stages}
-                selectedLevel={selectedStage}
-                setSelectedLevel={setSelectedStage}
-              /> */}
-              <SelectFilter
-                options={schoolsOption}
-                selectedValue={selectedSchool}
-                handleSelect={(option: any) => {
-                  setSelectedSchool(option?.value || "");
-                }}
-                translated={false}
-                placeholder={getTranslation("choose_school")}
-                handleReset={() => {
-                  setSelectedSchool("");
-                }}
-              />
-              <SelectFilter
-                options={stages}
-                selectedValue={selectedStage}
-                handleSelect={(option: any) => {
-                  console.log("handleSelect 1");
-                  setSelectedStage(option?.value || "");
-                }}
-                translated
-                placeholder={getTranslation("choose_stage")}
-                handleReset={() => {
-                  setSelectedStage("");
-                  setSelectedClass("");
-                }}
-              />
-              {/* <ChooseClass
-                grades={grades}
-                selectedClass={selectedClass}
-                setSelectedClass={setSelectedClass}
-              /> */}
-              <SelectFilter
-                options={grades}
-                selectedValue={selectedGrade}
-                translated
-                placeholder={getTranslation("choose_class")}
-                handleReset={() => {
-                  setSelectedGrade("");
-                }}
-                handleSelect={(option: any) => {
-                  setSelectedGrade(option?.value || "");
-                }}
-              />
-              {(selectedLevel || selectedClass) && (
-                <Button
-                  isIconOnly
-                  size="sm"
-                  className="
-                    w-9 h-9 min-w-0 rounded-xl
-                    bg-red-500/10 hover:bg-red-500/20
-                    text-red-500
-                    transition-all duration-300
-                  "
-                  onPress={clearFilters}
-                >
-                  <CloseIcon />
-                </Button>
-              )}
-            </div>
-
-            {/* View toggle */}
-            {/* <div
-              className="
-                flex items-center
-                bg-gray-100 dark:bg-white/5
-                rounded-xl p-1
-                border border-gray-200/50 dark:border-gray-700/50
-              "
-            >
-              <button
-                onClick={() => setActiveTab("stack")}
-                className={`
-                  w-10 h-9 rounded-lg
-                  flex items-center justify-center
+          {/* Filters */}
+          <div className="flex flex-wrap items-center gap-2 md:gap-3">
+            <SelectFilter
+              options={schoolsOption}
+              selectedValue={selectedSchool}
+              handleSelect={(option: any) => {
+                setSelectedSchool(option?.value || "");
+              }}
+              translated={false}
+              placeholder={getTranslation("choose_school")}
+              handleReset={() => {
+                setSelectedSchool("");
+              }}
+            />
+            <SelectFilter
+              options={stages}
+              selectedValue={selectedStage}
+              handleSelect={(option: any) => {
+                console.log("handleSelect 1");
+                setSelectedStage(option?.value || "");
+              }}
+              translated
+              placeholder={getTranslation("choose_stage")}
+              handleReset={() => {
+                setSelectedStage("");
+                setSelectedClass("");
+              }}
+            />
+            <SelectFilter
+              options={grades}
+              selectedValue={selectedGrade}
+              translated
+              placeholder={getTranslation("choose_class")}
+              handleReset={() => {
+                setSelectedGrade("");
+              }}
+              handleSelect={(option: any) => {
+                setSelectedGrade(option?.value || "");
+              }}
+            />
+            {(selectedLevel || selectedClass) && (
+              <Button
+                isIconOnly
+                size="sm"
+                className="
+                  w-8 h-8 md:w-9 md:h-9 min-w-0 rounded-lg md:rounded-xl
+                  bg-red-500/10 hover:bg-red-500/20
+                  text-red-500
                   transition-all duration-300
-                  ${
-                    activeTab === "stack"
-                      ? "bg-gradient-to-r from-primary to-emerald-400  shadow-sm"
-                      : "hover:bg-white/50 dark:hover:bg-gray-700/50"
-                  }
-                `}
+                "
+                onPress={clearFilters}
               >
-                <Image
-                  src={
-                    activeTab === "stack" || dark
-                      ? StackSelected
-                      : StackUnSelected
-                  }
-                  width={20}
-                  height={20}
-                  radius="none"
-                />
-              </button>
-              <button
-                onClick={() => setActiveTab("grid")}
-                className={`
-                  w-10 h-9 rounded-lg
-                  flex items-center justify-center
-                  transition-all duration-300
-                  ${
-                    activeTab === "grid"
-                      ? "bg-gradient-to-r from-primary to-emerald-400 shadow-sm"
-                      : "hover:bg-white/50 dark:hover:bg-gray-700/50"
-                  }
-                `}
-              >
-                <Image
-                  src={
-                    activeTab === "grid" || dark ? GridSelected : GridUnSelected
-                  }
-                  width={20}
-                  height={20}
-                  radius="none"
-                />
-              </button>
-            </div> */}
+                <CloseIcon />
+              </Button>
+            )}
           </div>
         </div>
 
         {/* Content */}
-        <div className="mt-6">
+        <div className="mt-4 md:mt-6">
           {loading && !studentsData ? (
             <div className="py-12">
               <Loading />
@@ -551,8 +496,7 @@ const StudentsPage = () => {
         </div>
 
         {/* Pagination */}
-        {/* {totalCount > PAGE_SIZE && ( */}
-        <div className="mt-6">
+        <div className="mt-4 md:mt-6">
           <Pagination
             currentPage={page}
             totalPages={totalPages}
@@ -562,7 +506,6 @@ const StudentsPage = () => {
             loading={loading}
           />
         </div>
-        {/* )} */}
       </div>
 
       {/* Create Student Modal */}

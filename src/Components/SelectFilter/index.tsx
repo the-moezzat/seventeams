@@ -8,9 +8,9 @@ import CustomStyle from "./CustomStyles";
 
 
 type SelectFilterProps = {
-  options: {value: string; label: string}[];
+  options: { value: string; label: string }[];
   selectedValue: string;
-//   setSelectedValue: (classValue: string) => void;
+  //   setSelectedValue: (classValue: string) => void;
   handleReset?: () => void;
   handleSelect?: (option: any) => void;
   translated?: boolean;
@@ -22,7 +22,7 @@ type SelectFilterProps = {
 const SelectFilter = ({
   options,
   selectedValue,
-//   setSelectedValue,
+  //   setSelectedValue,
   handleSelect,
   handleReset,
   translated = true,
@@ -38,7 +38,7 @@ const SelectFilter = ({
     setSelectedOption(option);
     handleSelect && handleSelect(option);
     console.log("option", option);
-    if(option === null) {
+    if (option === null) {
       handleReset && handleReset();
     }
   };
@@ -63,6 +63,7 @@ const SelectFilter = ({
     <Select
       options={options}
       styles={customStyles}
+      className="w-full lg:w-auto"
       placeholder={placeholder || ""}
       value={selectedOption}
       onChange={handleChange}
@@ -77,9 +78,8 @@ const SelectFilter = ({
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className={`transition-colors duration-300 ${
-                selectedOption ? "text-white" : "text-gray-400"
-              }`}
+              className={`transition-colors duration-300 ${selectedOption ? "text-white" : "text-gray-400"
+                }`}
             >
               <path
                 d="M19.92 8.95L13.4 15.47C12.63 16.24 11.37 16.24 10.6 15.47L4.08 8.95"

@@ -12,6 +12,7 @@ import BackIconLight from "../../assets/ControlCard/Light/Iconsax/Outline/arrowl
 import DarkArrow from "../../assets/ControlCard/dark/arrow.svg";
 
 import useTranslationStore from "../../stores/LanguageStore";
+import { useSidebarStore } from "../../stores/SidebarStore";
 
 import {
   Dropdown,
@@ -25,6 +26,51 @@ import Placeholder from "../../assets/ControlCard/placeholder.jpeg";
 import { useNavigate } from "react-router-dom";
 import { useThemeStore } from "../../stores/ThemeStore";
 import { useEffect, useState } from "react";
+
+// Burger Menu Icon
+const BurgerIcon = () => (
+  <svg
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M3 7H21"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+    <path
+      d="M3 12H21"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+    <path
+      d="M3 17H21"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+// More/Ellipsis Icon for mobile dropdown
+const MoreIcon = () => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <circle cx="12" cy="12" r="2" fill="currentColor" />
+    <circle cx="12" cy="5" r="2" fill="currentColor" />
+    <circle cx="12" cy="19" r="2" fill="currentColor" />
+  </svg>
+);
 
 type Props = {
   icon: string;
@@ -215,8 +261,10 @@ const BackArrowIcon = ({ className }: { className?: string }) => (
 const ControlCard = ({ icon, title, neasted, info }: Props) => {
   const { dark, setTheme } = useThemeStore();
   const { language, setLanguage, getTranslation } = useTranslationStore();
+  const { isMobile, toggleMobileOpen } = useSidebarStore();
   const [userName, setUserName] = useState("User");
   const [userEmail, setUserEmail] = useState("User");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     setTheme(
@@ -280,7 +328,7 @@ const ControlCard = ({ icon, title, neasted, info }: Props) => {
     >
       <div
         className={`
-          w-full px-6 py-4
+          w-full px-4 md:px-6 py-3 md:py-4
           bg-white/70 dark:bg-[#1e2330]/80
           backdrop-blur-xl
           border-b border-gray-200/50 dark:border-gray-700/30
@@ -289,7 +337,28 @@ const ControlCard = ({ icon, title, neasted, info }: Props) => {
       >
         <div className="flex items-center justify-between">
           {/* Left Section - Title & Navigation */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
+            {/* Burger Menu Button - Mobile Only */}
+            {isMobile && (
+              <button
+                onClick={toggleMobileOpen}
+                className={`
+                  flex items-center justify-center
+                  w-10 h-10 rounded-xl
+                  bg-gray-100 dark:bg-white/5
+                  hover:bg-primary/10 dark:hover:bg-primary/20
+                  border border-gray-200/50 dark:border-gray-700/50
+                  hover:border-primary/30
+                  text-gray-600 dark:text-gray-300
+                  hover:text-primary
+                  transition-all duration-300
+                  active:scale-95
+                `}
+              >
+                <BurgerIcon />
+              </button>
+            )}
+
             {/* Back Button */}
             {neasted && (
               <button
@@ -321,16 +390,17 @@ const ControlCard = ({ icon, title, neasted, info }: Props) => {
               <div
                 className={`
                   flex items-center justify-center
-                  w-11 h-11 rounded-xl
+                  w-10 h-10 md:w-11 md:h-11 rounded-xl
                   bg-gradient-to-br from-primary/20 to-emerald-500/10
                   dark:from-primary/30 dark:to-emerald-500/20
                   border border-primary/20
                 `}
               >
-                <img src={getIcon(icon)} className="w-6 h-6" alt="" />
+                <img src={getIcon(icon)} className="w-5 h-5 md:w-6 md:h-6" alt="" />
               </div>
 
-              <div className="flex flex-col">
+              {/* Title - Hidden on mobile, shown on desktop */}
+              <div className="hidden md:flex flex-col">
                 <h1 className="text-xl font-bold text-gray-800 dark:text-white tracking-tight">
                   {getTranslation(title)}
                 </h1>
@@ -362,7 +432,8 @@ const ControlCard = ({ icon, title, neasted, info }: Props) => {
           </div>
 
           {/* Right Section - Controls */}
-          <div className="flex items-center gap-3">
+          {/* Desktop Controls */}
+          <div className="hidden md:flex items-center gap-3">
             {/* Theme Toggle */}
             <div
               dir="ltr"
@@ -433,24 +504,17 @@ const ControlCard = ({ icon, title, neasted, info }: Props) => {
             <div className="w-px h-8 bg-gray-200 dark:bg-gray-700 mx-1" />
 
             {/* User Profile */}
-            {/* <Dropdown placement="bottom-end"> */}
-            {/* <DropdownTrigger> */}
             <button
               className={`
-                    flex items-center gap-3 px-3 py-2
-                    bg-gray-100/50 dark:bg-white/5
-                    hover:bg-gray-100 dark:hover:bg-white/10
-                    rounded-xl
-                    border border-gray-200/50 dark:border-gray-700/50
-                    transition-all duration-300
-                    hover:scale-[1.02] active:scale-[0.98]
-                  `}
+                flex items-center gap-3 px-3 py-2
+                bg-gray-100/50 dark:bg-white/5
+                hover:bg-gray-100 dark:hover:bg-white/10
+                rounded-xl
+                border border-gray-200/50 dark:border-gray-700/50
+                transition-all duration-300
+                hover:scale-[1.02] active:scale-[0.98]
+              `}
             >
-              {/* <Avatar
-                    src={Placeholder}
-                    size="sm"
-                    className="w-9 h-9 ring-2 ring-primary/30 ring-offset-2 ring-offset-white dark:ring-offset-gray-900"
-                  /> */}
               <div className="flex flex-col items-start">
                 <span className="text-sm font-semibold text-gray-800 dark:text-white">
                   {userName}
@@ -458,27 +522,93 @@ const ControlCard = ({ icon, title, neasted, info }: Props) => {
                 <span className="text-[10px] text-gray-400">{userEmail}</span>
               </div>
             </button>
-            {/* </DropdownTrigger> */}
-            {/* <DropdownMenu
-                aria-label="User Actions"
-                className="bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700"
-              >
-                <DropdownItem
-                  key="profile"
-                  className="text-gray-600 dark:text-gray-300"
+          </div>
+
+          {/* Mobile Controls - Dropdown Menu */}
+          {isMobile && (
+            <Dropdown 
+              isOpen={isMobileMenuOpen} 
+              onOpenChange={setIsMobileMenuOpen}
+              placement={language === "ar" ? "bottom-start" : "bottom-end"}
+            >
+              <DropdownTrigger>
+                <button
+                  className={`
+                    flex items-center justify-center
+                    w-10 h-10 rounded-xl
+                    bg-gray-100 dark:bg-white/5
+                    hover:bg-primary/10 dark:hover:bg-primary/20
+                    border border-gray-200/50 dark:border-gray-700/50
+                    hover:border-primary/30
+                    text-gray-600 dark:text-gray-300
+                    hover:text-primary
+                    transition-all duration-300
+                    active:scale-95
+                  `}
                 >
-                  {getTranslation("profile") || "Profile"}
+                  <MoreIcon />
+                </button>
+              </DropdownTrigger>
+              <DropdownMenu
+                aria-label="Mobile Menu"
+                className="bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 min-w-[200px]"
+              >
+                {/* User Info */}
+                <DropdownItem
+                  key="user"
+                  className="py-3 cursor-default"
+                  isReadOnly
+                >
+                  <div className="flex flex-col">
+                    <span className="text-sm font-semibold text-gray-800 dark:text-white">
+                      {userName}
+                    </span>
+                    <span className="text-xs text-gray-400">{userEmail}</span>
+                  </div>
                 </DropdownItem>
+                
+                {/* Theme Toggle */}
+                <DropdownItem
+                  key="theme"
+                  className="py-3"
+                  onPress={() => setThemeHandler(!dark)}
+                >
+                  <div className="flex items-center gap-3">
+                    {dark ? <MoonIcon /> : <SunIcon />}
+                    <span className="text-gray-600 dark:text-gray-300">
+                      {dark ? (getTranslation("light_mode") || "Light Mode") : (getTranslation("dark_mode") || "Dark Mode")}
+                    </span>
+                  </div>
+                </DropdownItem>
+
+                {/* Language Toggle */}
+                <DropdownItem
+                  key="language"
+                  className="py-3"
+                  onPress={() => language === "ar" ? setLanguage("en") : setLanguage("ar")}
+                >
+                  <div className="flex items-center gap-3">
+                    <GlobeIcon />
+                    <span className="text-gray-600 dark:text-gray-300">
+                      {language === "ar" ? "English" : "العربية"}
+                    </span>
+                  </div>
+                </DropdownItem>
+
+                {/* Logout */}
                 <DropdownItem
                   key="logout"
-                  className="text-red-500"
-                  onClick={handelLogout}
+                  className="py-3 text-red-500"
+                  onPress={handelLogout}
                 >
-                  {getTranslation("logout") || "Logout"}
+                  <div className="flex items-center gap-3">
+                    <LogoutIcon />
+                    <span>{getTranslation("logout") || "Logout"}</span>
+                  </div>
                 </DropdownItem>
-              </DropdownMenu> */}
-            {/* </Dropdown> */}
-          </div>
+              </DropdownMenu>
+            </Dropdown>
+          )}
         </div>
       </div>
     </div>

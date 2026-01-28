@@ -106,12 +106,14 @@ const ChooseCourseSection = ({ selectedHeadsets, setSelectedHeadsets }: ChooseCo
         setSelectedExpriemnt={setSelectedExpriemnt}
       />
       <SelectHowToStart
+
         SelectHowToStart={SelectedHowToStart}
         setSelectedHowToStart={setSelectedHowToStart}
       />
 
       <Button
         className="
+          w-full lg:w-auto
           h-12 px-5 gap-3
           bg-gradient-to-r from-primary to-emerald-400
           hover:from-primary hover:to-primary

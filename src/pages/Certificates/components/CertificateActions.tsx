@@ -194,8 +194,8 @@ const CertificateActions = ({
   return (
     <div
       className={cn(
-        "flex items-center gap-4",
-        isRTL ? "flex-row" : "flex-row-reverse",
+        "flex flex-col sm:flex-row items-center gap-3 md:gap-4 w-full sm:w-auto",
+        isRTL ? "sm:flex-row" : "sm:flex-row-reverse",
         className
       )}
     >
@@ -204,7 +204,9 @@ const CertificateActions = ({
         onPress={handleDownload}
         disabled={disabled || isDownloading}
         className={cn(
-          "h-12 px-6 gap-3 rounded-xl font-semibold",
+          "h-11 md:h-12 px-4 md:px-6 gap-2 md:gap-3 rounded-xl font-semibold",
+          "w-full sm:w-auto",
+          "text-sm md:text-base",
           "bg-gray-800 dark:bg-gray-700",
           "text-white",
           "transition-all duration-300",
@@ -217,7 +219,7 @@ const CertificateActions = ({
       >
         <span>{getTranslation("download_certificate") || "Download"}</span>
         {isDownloading ? (
-          <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+          <div className="w-4 h-4 md:w-5 md:h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
         ) : (
           <DownloadIcon />
         )}
@@ -228,7 +230,9 @@ const CertificateActions = ({
         onPress={handlePrint}
         disabled={disabled || isPrinting}
         className={cn(
-          "h-12 px-6 gap-3 rounded-xl font-semibold",
+          "h-11 md:h-12 px-4 md:px-6 gap-2 md:gap-3 rounded-xl font-semibold",
+          "w-full sm:w-auto",
+          "text-sm md:text-base",
           "bg-gradient-to-r from-primary to-emerald-400",
           "text-white",
           "shadow-lg shadow-primary/25",
@@ -241,7 +245,7 @@ const CertificateActions = ({
       >
         <span>{getTranslation("print-certificate")}</span>
         {isPrinting ? (
-          <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+          <div className="w-4 h-4 md:w-5 md:h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
         ) : (
           <PrintIcon />
         )}

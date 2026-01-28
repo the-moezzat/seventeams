@@ -240,7 +240,7 @@ const InfiniteStudentSelect = ({
     <div ref={dropdownRef} className={cn("relative", className)}>
       <label
         className={cn(
-          "block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2",
+          "block text-xs md:text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1.5 md:mb-2",
           isRTL ? "mr-1" : "ml-1"
         )}
       >
@@ -252,8 +252,8 @@ const InfiniteStudentSelect = ({
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "w-full h-14 px-4 rounded-xl",
-          "flex items-center justify-between gap-3",
+          "w-full h-12 md:h-14 px-3 md:px-4 rounded-lg md:rounded-xl",
+          "flex items-center justify-between gap-2 md:gap-3",
           "transition-all duration-300",
           selectedStudent
             ? "bg-gradient-to-r from-primary to-emerald-400 text-white shadow-lg shadow-primary/25"
@@ -266,7 +266,7 @@ const InfiniteStudentSelect = ({
           isOpen && "ring-2 ring-primary/30"
         )}
       >
-        <div className="flex items-center gap-3 flex-1 min-w-0">
+        <div className="flex items-center gap-2 md:gap-3 flex-1 min-w-0">
           <span
             className={cn(
               "flex-shrink-0",
@@ -275,7 +275,7 @@ const InfiniteStudentSelect = ({
           >
             <UserIcon />
           </span>
-          <span className="truncate font-medium">
+          <span className="truncate font-medium text-sm">
             {selectedStudent
               ? selectedStudent.name
               : getTranslation("choose_student_name")}

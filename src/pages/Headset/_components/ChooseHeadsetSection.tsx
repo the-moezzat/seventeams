@@ -120,7 +120,7 @@ const ChooseHeadsetSection = ({
       "
     >
       {/* Left side - Select all and connected count */}
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap flex-col lg:flex-row items-center gap-3">
         {/* Checkbox Section */}
         <Checkbox
           classNames={{
@@ -128,7 +128,8 @@ const ChooseHeadsetSection = ({
               "h-12",
               "py-2",
               "px-5",
-              "flex",
+              "hidden lg:flex",
+
               "items-center",
               "gap-x-3",
               "bg-gray-100",
@@ -145,7 +146,8 @@ const ChooseHeadsetSection = ({
               "hover:bg-gray-200",
               "dark:hover:bg-[#555]",
               "transition-all",
-              "duration-300"
+              "duration-300",
+              "w-full lg:w-auto max-w-auto lg:max-w-fit",
             ),
           }}
           radius="sm"
@@ -168,6 +170,7 @@ const ChooseHeadsetSection = ({
             rounded-xl gap-x-3
             bg-gradient-to-r from-primary to-emerald-400
             shadow-lg shadow-primary/25
+            w-full lg:w-auto
           "
         >
           <Image src={HeadsetImage} width={20} height={20} />

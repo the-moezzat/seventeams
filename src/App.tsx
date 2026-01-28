@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import SideBar from "./Components/SideBar";
 import ProtectedRoutes from "./utils/ProtectedRoutes";
@@ -14,7 +14,26 @@ import { useSidebarStore } from "./stores/SidebarStore";
 function App() {
   const isLoginPage = useLocation().pathname === "/login";
   const { language } = useTranslationStore();
-  const { isCollapsed } = useSidebarStore();
+  const { isCollapsed, isMobile, isMobileOpen, setIsMobile, setMobileOpen } = useSidebarStore();
+
+  // Detect mobile screen size
+  useEffect(() => {
+    const checkMobile = () => {
+      const mobile = window.innerWidth < 768;
+      setIsMobile(mobile);
+      // Close mobile sidebar when switching to desktop
+      if (!mobile) {
+        setMobileOpen(false);
+      }
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, [setIsMobile, setMobileOpen]);
+
+  // Calculate sidebar width - on mobile, sidebar is always collapsed in the layout (hidden/overlay)
+  const sidebarWidth = isMobile ? 0 : (isCollapsed ? 80 : 240);
 
   return (
     <div style={{ fontFamily: "Cairo" }}>
@@ -25,12 +44,25 @@ function App() {
         }`}
       >
         {!isLoginPage && (
-          <div
-            className="transition-all duration-300 ease-out flex-shrink-0"
-            style={{ width: isCollapsed ? 80 : 240 }}
-          >
-            <SideBar />
-          </div>
+          <>
+            {/* Sidebar - on mobile it's fixed overlay, on desktop it takes space */}
+            <div
+              className={`transition-all duration-300 ease-out flex-shrink-0 ${
+                isMobile ? "fixed z-50" : "relative"
+              }`}
+              style={{ width: isMobile ? "auto" : sidebarWidth }}
+            >
+              <SideBar />
+            </div>
+            
+            {/* Mobile overlay backdrop */}
+            {isMobile && isMobileOpen && (
+              <div
+                className="fixed inset-0 bg-black/50 z-40 transition-opacity duration-300"
+                onClick={() => setMobileOpen(false)}
+              />
+            )}
+          </>
         )}
         <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
           <div

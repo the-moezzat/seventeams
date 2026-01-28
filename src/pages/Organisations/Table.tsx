@@ -172,10 +172,209 @@ const OrganisationsTable = ({
     );
   }
 
+  // Render mobile card for an organisation
+  const renderMobileCard = (org: Organisation) => (
+    <div
+      key={org.id}
+      className="
+        bg-white/50 dark:bg-[#1e2330]/50
+        rounded-xl
+        border border-gray-200/50 dark:border-gray-700/30
+        p-4
+        space-y-3
+      "
+    >
+      {/* Header: Name and Date */}
+      <div className="flex items-start justify-between gap-2">
+        <Link
+          to={`/organisations/${org.id}`}
+          className="
+            text-gray-800 dark:text-white text-sm font-semibold
+            hover:text-primary transition-colors duration-200
+            flex-1
+          "
+        >
+          {org.name}
+        </Link>
+        <span className="text-[10px] font-medium text-gray-400 whitespace-nowrap">
+          {formatDate(org.createdAt)}
+        </span>
+      </div>
+
+      {/* Stats Row */}
+      <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5">
+          <span className="text-[10px] text-gray-500">{getTranslation("schools_count")}:</span>
+          <span
+            className="
+              text-[10px] font-bold
+              text-primary
+              bg-gradient-to-r from-primary/10 to-emerald-500/10
+              px-2 py-0.5 rounded
+              border border-primary/20
+            "
+          >
+            {org.schools?.length || 0}
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="text-[10px] text-gray-500">{getTranslation("admins_count")}:</span>
+          <span
+            className="
+              text-[10px] font-bold
+              text-gray-600 dark:text-gray-300
+              bg-gray-100 dark:bg-gray-700
+              px-2 py-0.5 rounded
+            "
+          >
+            {org.users?.length || 0}
+          </span>
+        </div>
+      </div>
+
+      {/* Actions Row */}
+      <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-gray-100 dark:border-gray-700/50">
+        {/* View Button */}
+        <button
+          onClick={() => navigate(`/organisations/${org.id}`)}
+          className="
+            h-8 px-3 rounded-lg
+            flex items-center justify-center gap-1.5
+            bg-gradient-to-br from-primary/10 to-emerald-400/10
+            dark:from-primary/20 dark:to-emerald-400/20
+            border border-primary/20 dark:border-primary/30
+            text-primary text-xs font-medium
+            transition-all duration-300
+            active:scale-95
+          "
+        >
+          <ViewIcon className="w-3.5 h-3.5" />
+          <span>{getTranslation("view")}</span>
+        </button>
+
+        {canUpdateOrganisation() && (
+          <button
+            onClick={() => handleEdit(org)}
+            className="
+              h-8 px-3 rounded-lg
+              flex items-center justify-center gap-1.5
+              bg-gradient-to-br from-primary/10 to-emerald-400/10
+              dark:from-primary/20 dark:to-emerald-400/20
+              border border-primary/20 dark:border-primary/30
+              text-primary text-xs font-medium
+              transition-all duration-300
+              active:scale-95
+            "
+          >
+            <CiEdit className="text-base" />
+            <span>{getTranslation("edit")}</span>
+          </button>
+        )}
+
+        {canAssignAdminToSchool() && (
+          <>
+            <button
+              onClick={() => handleAddSchool(org)}
+              className="
+                h-8 px-3 rounded-lg
+                bg-primary/10
+                text-primary text-xs font-medium
+                transition-all duration-300
+                active:scale-95
+              "
+            >
+              + {getTranslation("school")}
+            </button>
+
+            <button
+              onClick={() => handleAddAdmin(org)}
+              className="
+                h-8 px-3 rounded-lg
+                bg-primary/10
+                text-primary text-xs font-medium
+                transition-all duration-300
+                active:scale-95
+              "
+            >
+              + {getTranslation("admin")}
+            </button>
+          </>
+        )}
+
+        {canDeleteOrganisation() && (
+          <button
+            onClick={() => handleDelete(org)}
+            className="
+              h-8 w-8 rounded-lg
+              flex items-center justify-center
+              bg-red-500/10
+              text-red-500
+              transition-all duration-300
+              active:scale-95
+              ml-auto
+            "
+          >
+            <MdDeleteOutline className="text-base" />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+
   return (
     <>
+      {/* Mobile Card View */}
       <div
         className="
+          md:hidden
+          w-full
+          bg-white/70 dark:bg-[#1e2330]/80
+          backdrop-blur-xl
+          rounded-xl
+          border border-gray-200/50 dark:border-gray-700/30
+          overflow-hidden
+          shadow-sm
+          relative
+        "
+        style={{ direction: language === "ar" ? "rtl" : "ltr" }}
+      >
+        {/* Loading overlay */}
+        {loading && (
+          <div className="absolute inset-0 bg-white/50 dark:bg-gray-900/50 z-10 flex items-center justify-center backdrop-blur-sm">
+            <Spinner size="lg" color="primary" />
+          </div>
+        )}
+
+        {organisations.length === 0 ? (
+          <div className="py-12 text-gray-400 text-center">
+            <svg
+              className="w-12 h-12 mx-auto mb-3 opacity-40"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1.5}
+                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+              />
+            </svg>
+            <p className="text-sm font-medium">
+              {getTranslation("no_organisations")}
+            </p>
+          </div>
+        ) : (
+          <div className="p-3 space-y-3">
+            {organisations.map(renderMobileCard)}
+          </div>
+        )}
+      </div>
+
+      {/* Desktop Table View */}
+      <div
+        className="
+          hidden md:block
           w-full
           bg-white/70 dark:bg-[#1e2330]/80
           backdrop-blur-xl

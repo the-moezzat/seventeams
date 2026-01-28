@@ -853,10 +853,14 @@
   "tip": "نصيحة",
   "import_tip": "قم بتحميل ملف القالب أولاً واملأ معلومات الطالب، ثم قم بتحميله هنا.",
   "export_success": "تم تصدير {count} طالب بنجاح",
+  "export": "تصدير",
   "export_error": "فشل تصدير الطلاب",
   "no_students_to_export": "لم يتم العثور على طلاب للتصدير",
   "student_deleted_success": "تم حذف الطالب بنجاح",
   "confirm_delete": "تأكيد الحذف",
   "confirm_delete_message": "هل أنت متأكد أنك تريد حذف {name}؟",
-  "confirm_delete_generic": "هل أنت متأكد أنك تريد حذف هذا العنصر؟"
+  "confirm_delete_generic": "هل أنت متأكد أنك تريد حذف هذا العنصر؟",
+  "dark_mode": "الوضع الليلي",
+  "light_mode": "الوضع النهاري",
+  "logout": "تسجيل الخروج"
 }

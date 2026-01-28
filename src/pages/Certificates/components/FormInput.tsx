@@ -22,10 +22,10 @@ const FormInput = ({
   const isRTL = language === "ar";
 
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
+    <div className={cn("flex flex-col gap-1.5 md:gap-2", className)}>
       <label
         className={cn(
-          "text-sm font-semibold text-gray-700 dark:text-gray-200",
+          "text-xs md:text-sm font-semibold text-gray-700 dark:text-gray-200",
           isRTL ? "mr-1" : "ml-1"
         )}
       >
@@ -38,7 +38,7 @@ const FormInput = ({
         disabled={disabled}
         placeholder={placeholder ? getTranslation(placeholder) : ""}
         className={cn(
-          "h-14 px-4 rounded-xl",
+          "h-12 md:h-14 px-3 md:px-4 rounded-lg md:rounded-xl",
           "bg-gray-100/80 dark:bg-white/5",
           "border border-gray-200/50 dark:border-gray-700/50",
           "text-gray-800 dark:text-white",

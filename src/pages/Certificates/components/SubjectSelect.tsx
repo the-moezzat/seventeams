@@ -105,7 +105,7 @@ const SubjectSelect = ({
     <div ref={dropdownRef} className={cn("relative", className)}>
       <label
         className={cn(
-          "block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2",
+          "block text-xs md:text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1.5 md:mb-2",
           isRTL ? "mr-1" : "ml-1"
         )}
       >
@@ -117,8 +117,8 @@ const SubjectSelect = ({
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "w-full h-14 px-4 rounded-xl",
-          "flex items-center justify-between gap-3",
+          "w-full h-12 md:h-14 px-3 md:px-4 rounded-lg md:rounded-xl",
+          "flex items-center justify-between gap-2 md:gap-3",
           "transition-all duration-300",
           selectedSubject
             ? "bg-gradient-to-r from-primary to-emerald-400 text-white shadow-lg shadow-primary/25"
@@ -131,18 +131,17 @@ const SubjectSelect = ({
           isOpen && "ring-2 ring-primary/30"
         )}
       >
-        <div className="flex items-center gap-3 flex-1 min-w-0">
+        <div className="flex items-center gap-2 md:gap-3 flex-1 min-w-0">
           {selectedSubject ? (
             <img
               src={selectedSubject.image}
               alt={selectedSubject.label}
-              className="w-8 h-8 flex-shrink-0"
+              className="w-6 h-6 md:w-8 md:h-8 flex-shrink-0"
             />
           ) : (
-            <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-600 flex items-center justify-center flex-shrink-0">
+            <div className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-gray-200 dark:bg-gray-600 flex items-center justify-center flex-shrink-0">
               <svg
-                width="16"
-                height="16"
+                className="w-3 h-3 md:w-4 md:h-4"
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -164,7 +163,7 @@ const SubjectSelect = ({
               </svg>
             </div>
           )}
-          <span className="truncate font-medium">
+          <span className="truncate font-medium text-sm">
             {selectedSubject
               ? getTranslation(selectedSubject.label)
               : getTranslation("choose_subject")}

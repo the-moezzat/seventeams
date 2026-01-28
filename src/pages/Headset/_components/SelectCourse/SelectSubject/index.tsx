@@ -13,9 +13,8 @@ const DropdownIndicator = ({ selectedOption }: { selectedOption: any }) => (
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`transition-colors duration-300 ${
-        selectedOption ? "text-white" : "text-gray-400"
-      }`}
+      className={`transition-colors duration-300 ${selectedOption ? "text-white" : "text-gray-400"
+        }`}
     >
       <path
         d="M19.92 8.95L13.4 15.47C12.63 16.24 11.37 16.24 10.6 15.47L4.08 8.95"
@@ -64,6 +63,7 @@ const SelectSubject = (props) => {
 
   return (
     <Select
+      className="w-full lg:w-auto"
       options={transformedOptions}
       styles={customStyles}
       placeholder={getTranslation("select_course_placeholder")}

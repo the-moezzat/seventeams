@@ -44,17 +44,17 @@ const GeneralSettingsPage = () => {
       />
 
       <div
-        className="flex-1 px-6 py-5"
+        className="flex-1 px-4 md:px-6 py-4 md:py-5"
         style={{ direction: isRTL ? "rtl" : "ltr" }}
       >
         {/* Tabs */}
-        <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-2">
+        <div className="flex items-center gap-2 mb-4 md:mb-6 overflow-x-auto pb-2">
           {tabs.map((tab) => (
             <button
               key={tab.key}
               onClick={() => handleTabChange(tab.key)}
               className={`
-                px-5 py-2.5 rounded-xl
+                px-4 md:px-5 py-2 md:py-2.5 rounded-lg md:rounded-xl
                 font-medium text-sm
                 whitespace-nowrap
                 transition-all duration-200

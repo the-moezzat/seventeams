@@ -67,10 +67,9 @@ const CustomInput = ({
           bg-gradient-to-br from-gray-50 to-gray-100/50
           dark:from-[#252b3b] dark:to-[#1a1f2e]
           border-2 transition-all duration-300
-          ${
-            isFocused
-              ? "border-primary shadow-lg shadow-primary/10 dark:shadow-primary/5"
-              : "border-transparent hover:border-gray-200 dark:hover:border-gray-700"
+          ${isFocused
+            ? "border-primary shadow-lg shadow-primary/10 dark:shadow-primary/5"
+            : "border-transparent hover:border-gray-200 dark:hover:border-gray-700"
           }
         `}
       >
@@ -191,7 +190,7 @@ const CustomSelect = ({
   const [isFocused, setIsFocused] = useState(false);
   const selectRef = useRef<HTMLDivElement>(null);
   const selectedOption = options.find((opt) => opt.value === value);
-  const {getTranslation} = useTranslationStore();
+  const { getTranslation } = useTranslationStore();
 
   // useEffect(() => {
   //   console.log(label,options);
@@ -243,10 +242,9 @@ const CustomSelect = ({
           dark:from-[#252b3b] dark:to-[#1a1f2e]
           border-2 transition-all duration-300
           ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
-          ${
-            isFocused
-              ? "border-primary shadow-lg shadow-primary/10 dark:shadow-primary/5"
-              : "border-transparent hover:border-gray-200 dark:hover:border-gray-700"
+          ${isFocused
+            ? "border-primary shadow-lg shadow-primary/10 dark:shadow-primary/5"
+            : "border-transparent hover:border-gray-200 dark:hover:border-gray-700"
           }
         `}
         dir={isRTL ? "rtl" : "ltr"}
@@ -254,10 +252,9 @@ const CustomSelect = ({
         <span
           className={`
             text-sm font-medium
-            ${
-              selectedOption
-                ? "text-gray-800 dark:text-white"
-                : "text-gray-400 dark:text-gray-600"
+            ${selectedOption
+              ? "text-gray-800 dark:text-white"
+              : "text-gray-400 dark:text-gray-600"
             }
           `}
         >
@@ -313,10 +310,9 @@ const CustomSelect = ({
                   transition-colors duration-150
                   ${isRTL ? "text-right" : "text-left"}
                   ${value === option.value ? "bg-primary/5 text-primary" : ""}
-                  ${
-                    index !== options.length - 1
-                      ? "border-b border-gray-50 dark:border-gray-700/50"
-                      : ""
+                  ${index !== options.length - 1
+                    ? "border-b border-gray-50 dark:border-gray-700/50"
+                    : ""
                   }
                 `}
                 dir={isRTL ? "rtl" : "ltr"}
@@ -438,7 +434,7 @@ const CreateStudentModal = ({
   const [selectedGrade, setSelectedGrade] = useState("");
   const [selectedSection, setSelectedSection] = useState("");
 
-  
+
 
   const stages =
     data?.stages?.items?.map((s: any) => ({
@@ -475,14 +471,14 @@ const CreateStudentModal = ({
       getSections();
     }
   }, [selectedSchool]);
-  
+
 
   const [createStudentMutation, { loading }] = useMutation(createStudent, {
     refetchQueries: [{ query: getStudents }, { query: GetStudents }],
     onCompleted: () => {
       toast.success(
         getTranslation("student_created_success") ||
-          "Student created successfully"
+        "Student created successfully"
       );
       resetForm();
       onClose();
@@ -546,9 +542,9 @@ const CreateStudentModal = ({
       label: s.name,
     })) || [];
 
-    // useEffect(() => {
-    //   console.log("schoolsData", schoolsData);
-    // }, [schoolsData]);
+  // useEffect(() => {
+  //   console.log("schoolsData", schoolsData);
+  // }, [schoolsData]);
 
 
 

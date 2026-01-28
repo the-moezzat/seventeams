@@ -132,7 +132,7 @@ const Tooltip = ({
 const SideBar = () => {
   const { dark } = useThemeStore();
   const [active, setActive] = useState("/headsets");
-  const { isCollapsed, toggleCollapsed } = useSidebarStore();
+  const { isCollapsed, toggleCollapsed, isMobile, isMobileOpen, setMobileOpen } = useSidebarStore();
   const navigate = useNavigate();
   const location = useLocation();
   const { language, getTranslation } = useTranslationStore();
@@ -140,6 +140,10 @@ const SideBar = () => {
   const handleNavigation = (route: string) => {
     setActive(getFirstWordFromPath(route));
     navigate(route);
+    // Close mobile sidebar after navigation
+    if (isMobile) {
+      setMobileOpen(false);
+    }
   };
 
   const getFirstWordFromPath = (path: string) => `/${path.split("/")[1]}`;
@@ -169,7 +173,7 @@ const SideBar = () => {
     const translatedText = getTranslation(text);
 
     return (
-      <Tooltip text={translatedText} show={isCollapsed}>
+      <Tooltip text={translatedText} show={isCollapsed && !isMobile}>
         <button
           onClick={() => handleNavigation(`/${route}`)}
           className={`
@@ -180,7 +184,7 @@ const SideBar = () => {
               ? "bg-gradient-to-r from-primary/20 to-primary/5 dark:text-gray-400 text-gray-600 shadow-sm"
               : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white"
             }
-            ${isCollapsed ? "justify-center px-0" : "px-4 gap-x-4"}
+            ${isCollapsed && !isMobile ? "justify-center px-0" : "px-4 gap-x-4"}
           `}
         >
           {/* Icon container */}
@@ -207,8 +211,8 @@ const SideBar = () => {
             )}
           </div>
 
-          {/* Text - completely hidden when collapsed */}
-          {!isCollapsed && (
+          {/* Text - completely hidden when collapsed on desktop, always show on mobile */}
+          {(isMobile || !isCollapsed) && (
             <span className="font-medium text-sm whitespace-nowrap">
               {translatedText}
             </span>
@@ -225,7 +229,7 @@ const SideBar = () => {
     const translatedText = getTranslation("sidebar-organisations");
 
     return (
-      <Tooltip text={translatedText} show={isCollapsed}>
+      <Tooltip text={translatedText} show={isCollapsed && !isMobile}>
         <button
           onClick={() => handleNavigation("/organisations")}
           className={`
@@ -236,7 +240,7 @@ const SideBar = () => {
               ? "bg-gradient-to-r from-primary/20 to-primary/5 dark:text-gray-400 text-gray-600 shadow-sm"
               : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white"
             }
-            ${isCollapsed ? "justify-center px-0" : "px-4 gap-x-4"}
+            ${isCollapsed && !isMobile ? "justify-center px-0" : "px-4 gap-x-4"}
           `}
         >
           {/* Icon container */}
@@ -259,8 +263,8 @@ const SideBar = () => {
             )}
           </div>
 
-          {/* Text - completely hidden when collapsed */}
-          {!isCollapsed && (
+          {/* Text - completely hidden when collapsed on desktop, always show on mobile */}
+          {(isMobile || !isCollapsed) && (
             <span className="font-medium text-sm whitespace-nowrap">
               {translatedText}
             </span>
@@ -288,12 +292,18 @@ const SideBar = () => {
   //   console.log(hasAnyAccess);
   // }, [hasAnyAccess]);
 
+  // Determine if sidebar should be visible
+  const isVisible = isMobile ? isMobileOpen : true;
+  const sidebarWidth = isMobile ? "w-[280px]" : (isCollapsed ? "w-[80px]" : "w-[240px]");
+
   return (
     <div
       className={`
-        fixed h-screen z-40
+        fixed h-screen z-50
         transition-all duration-300 ease-out
-        ${isCollapsed ? "w-[80px]" : "w-[240px]"}
+        ${sidebarWidth}
+        ${isMobile ? (isMobileOpen ? "translate-x-0" : (language === "ar" ? "translate-x-full" : "-translate-x-full")) : ""}
+        ${language === "ar" ? "right-0" : "left-0"}
       `}
     >
       <div
@@ -328,26 +338,46 @@ const SideBar = () => {
             )}
           </div>
 
-          {/* Collapse button */}
-          <button
-            onClick={toggleCollapsed}
-            className={`
-              absolute ${language === "ar" ? "-left-3" : "-right-3"
-              } top-1/2 -translate-y-1/2
-              w-6 h-6 rounded-full
-              bg-white dark:bg-gray-800
-              border border-gray-200 dark:border-gray-700
-              shadow-md hover:shadow-lg
-              flex items-center justify-center
-              text-gray-500 dark:text-gray-400
-              hover:text-primary hover:border-primary/50
-              transition-all duration-300
-              z-50
-              ${language === "ar" ? "rotate-180" : ""}
-            `}
-          >
-            <CollapseIcon isCollapsed={isCollapsed} />
-          </button>
+          {/* Collapse button - hide on mobile, show close button instead */}
+          {isMobile ? (
+            <button
+              onClick={() => setMobileOpen(false)}
+              className={`
+                absolute ${language === "ar" ? "left-3" : "right-3"} top-1/2 -translate-y-1/2
+                w-8 h-8 rounded-full
+                bg-gray-100 dark:bg-gray-800
+                hover:bg-red-100 dark:hover:bg-red-900/30
+                flex items-center justify-center
+                text-gray-500 dark:text-gray-400
+                hover:text-red-500
+                transition-all duration-300
+              `}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          ) : (
+            <button
+              onClick={toggleCollapsed}
+              className={`
+                absolute ${language === "ar" ? "-left-3" : "-right-3"
+                } top-1/2 -translate-y-1/2
+                w-6 h-6 rounded-full
+                bg-white dark:bg-gray-800
+                border border-gray-200 dark:border-gray-700
+                shadow-md hover:shadow-lg
+                flex items-center justify-center
+                text-gray-500 dark:text-gray-400
+                hover:text-primary hover:border-primary/50
+                transition-all duration-300
+                z-50
+                ${language === "ar" ? "rotate-180" : ""}
+              `}
+            >
+              <CollapseIcon isCollapsed={isCollapsed} />
+            </button>
+          )}
         </div>
 
         {/* Navigation Items */}

@@ -37,51 +37,55 @@ const AdminsPage = ({ embedded = false }: AdminsPageProps) => {
             w-full
             bg-white/70 dark:bg-[#1e2330]/80
             backdrop-blur-xl
-            rounded-2xl
+            rounded-xl md:rounded-2xl
             border border-gray-200/50 dark:border-gray-700/30
-            p-4
-            flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between
+            p-3 md:p-4
+            flex flex-col sm:flex-row gap-3 md:gap-4 sm:items-center sm:justify-between
           "
         >
           {/* Add button */}
           <Button
             className="
-              h-12 px-5 gap-3
+              h-10 md:h-12 px-4 md:px-5 gap-2 md:gap-3
               bg-gradient-to-r from-primary to-emerald-400
               hover:from-primary hover:to-primary
               text-white font-semibold
-              rounded-xl
+              text-sm md:text-base
+              rounded-lg md:rounded-xl
               shadow-lg shadow-primary/25
               hover:shadow-xl hover:shadow-primary/30
               transition-all duration-300
               hover:scale-[1.02] active:scale-[0.98]
+              w-full sm:w-auto
             "
             onPress={() => setIsCreateModalOpen(true)}
           >
-            <Image src={AddIcon} width={20} height={20} />
-            <span>{getTranslation("addAdmin")}</span>
-            <Image src={UserIcon} width={20} height={20} />
+            <Image src={AddIcon} width={18} height={18} className="md:w-5 md:h-5" />
+            <span className="truncate">{getTranslation("addAdmin")}</span>
+            <Image src={UserIcon} width={18} height={18} className="hidden sm:block md:w-5 md:h-5" />
           </Button>
 
           {/* Search box */}
-          <SearchInput
-            value={searchQuery}
-            onChange={handleSearchChange}
-            placeholder={getTranslation("search")}
-          />
+          <div className="w-full sm:max-w-xs md:max-w-sm">
+            <SearchInput
+              value={searchQuery}
+              onChange={handleSearchChange}
+              placeholder={getTranslation("search")}
+            />
+          </div>
         </div>
 
         {/* Header with count */}
-        <div className="mt-6 flex items-center gap-3">
-          <h2 className="text-xl font-bold text-gray-800 dark:text-white">
+        <div className="mt-4 md:mt-6 flex items-center gap-2 md:gap-3">
+          <h2 className="text-base md:text-xl font-bold text-gray-800 dark:text-white">
             {getTranslation("admins")}
           </h2>
           <span
             className="
-              text-xs font-semibold
+              text-[10px] md:text-xs font-semibold
               text-primary
               bg-primary/10
-              px-3 py-1 rounded-full
+              px-2 md:px-3 py-0.5 md:py-1 rounded-full
             "
           >
             {totalCount}
@@ -89,7 +93,7 @@ const AdminsPage = ({ embedded = false }: AdminsPageProps) => {
         </div>
 
         {/* Table */}
-        <div className="mt-6">
+        <div className="mt-4 md:mt-6">
           <AdminsTable searchQuery={searchQuery} />
         </div>
       </div>

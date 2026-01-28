@@ -101,7 +101,7 @@ const SchoolsPage = () => {
       />
       {/* Content area */}
       <div
-        className="flex-1 px-6 py-5"
+        className="flex-1 px-4 md:px-6 py-4 md:py-5"
         style={{ direction: isArabic ? "rtl" : "ltr" }}
       >
         {/* Top action bar */}
@@ -110,35 +110,37 @@ const SchoolsPage = () => {
             w-full
             bg-white/70 dark:bg-[#1e2330]/80
             backdrop-blur-xl
-            rounded-2xl
+            rounded-xl md:rounded-2xl
             border border-gray-200/50 dark:border-gray-700/30
-            p-4
-            flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between
+            p-3 md:p-4
+            flex flex-col sm:flex-row gap-3 md:gap-4 sm:items-center sm:justify-between
           "
         >
           {/* Add button */}
           <Button
             className="
-              h-12 px-5 gap-3
+              h-10 md:h-12 px-4 md:px-5 gap-2 md:gap-3
               bg-gradient-to-r from-primary to-emerald-400
               hover:from-primary hover:to-primary
               text-white font-semibold
-              rounded-xl
+              text-sm md:text-base
+              rounded-lg md:rounded-xl
               shadow-lg shadow-primary/25
               hover:shadow-xl hover:shadow-primary/30
               transition-all duration-300
               hover:scale-[1.02] active:scale-[0.98]
+              w-full sm:w-auto
             "
             // onPress={() => navigate("/schools/create")}
             onPress={createModal.onOpen}
           >
-            <Image src={AddIcon} width={20} height={20} />
-            <span>{getTranslation("add_school")}</span>
-            <img src={SelectedSchoolIcon} width={22} height={18} alt="" />
+            <Image src={AddIcon} width={18} height={18} className="md:w-5 md:h-5" />
+            <span className="truncate">{getTranslation("add_school")}</span>
+            <img src={SelectedSchoolIcon} width={20} height={16} alt="" className="md:w-[22px] md:h-[18px]" />
           </Button>
 
           {/* Search box */}
-          <div className="flex-1 max-w-md">
+          <div className="flex-1 w-full sm:max-w-md">
             <SearchInput
               value={searchQuery}
               onChange={handleSearch}
@@ -150,16 +152,16 @@ const SchoolsPage = () => {
         </div>
 
         {/* Header with count */}
-        <div className="mt-6 flex items-center gap-3">
-          <h2 className="text-xl font-bold text-gray-800 dark:text-white">
+        <div className="mt-4 md:mt-6 flex items-center gap-2 md:gap-3">
+          <h2 className="text-base md:text-xl font-bold text-gray-800 dark:text-white">
             {getTranslation("registered_schools")}
           </h2>
           {/* <span
             className="
-              text-xs font-semibold
+              text-[10px] md:text-xs font-semibold
               text-primary
               bg-primary/10
-              px-3 py-1 rounded-full
+              px-2 md:px-3 py-0.5 md:py-1 rounded-full
             "
           >
             {totalCount}
@@ -167,7 +169,7 @@ const SchoolsPage = () => {
         </div>
 
         {/* Table */}
-        <div className="mt-6">
+        <div className="mt-4 md:mt-6">
           <SchoolTable
             // schoolsData={schoolsData}
             // refetch={refetch}
@@ -183,7 +185,7 @@ const SchoolsPage = () => {
         </div>
         {/* Pagination */}
         {totalCount > 0 && (
-          <div className="mt-6">
+          <div className="mt-4 md:mt-6">
             <Pagination
               currentPage={currentPage}
               totalPages={totalPages}
