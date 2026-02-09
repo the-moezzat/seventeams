@@ -60,6 +60,8 @@
   "view-experiments": "View Experiment",
   "students": "Students",
   "science 1": "Science 2",
+  "select_stage": "Select Stage",
+  "select_grade": "Select Grade",
   "add_student": "Add Student",
   "registered_students": "Students Registered in the System",
   "student_count": "{count} students",
