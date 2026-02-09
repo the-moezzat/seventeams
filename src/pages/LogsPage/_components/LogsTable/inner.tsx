@@ -29,7 +29,82 @@ const LogsTableItem = ({ loading, logs }: LogsTableItemProps) => {
   };
 
   const rewriteLogs = (action: string, user: any, admin: any) => {
-    if (language !== "ar") return action;
+    // English formatting
+    if (language !== "ar") {
+      let newAction = action;
+
+      // Add bold styling to user/admin names and color-code actions
+      if (user) {
+        newAction = newAction
+          .replace(
+            /^Created/,
+            `<span style="font-weight: bold;">${user.roles?.name || ""} ${user.name}</span> <span style="color: #2DEC4C; font-weight: bold;">Created</span>`,
+          )
+          .replace(
+            /^Updated/,
+            `<span style="font-weight: bold;">${user.roles?.name || ""} ${user.name}</span> <span style="color: #F98535; font-weight: bold;">Updated</span>`,
+          )
+          .replace(
+            /^Create/,
+            `<span style="font-weight: bold;">${user.roles?.name || ""} ${user.name}</span> <span style="color: #2DEC4C; font-weight: bold;">Created</span>`,
+          )
+          .replace(
+            /^Update/,
+            `<span style="font-weight: bold;">${user.roles?.name || ""} ${user.name}</span> <span style="color: #F98535; font-weight: bold;">Updated</span>`,
+          )
+          .replace(
+            /^Start/,
+            `<span style="font-weight: bold;">${user.roles?.name || ""} ${user.name}</span> <span style="color: #2DEC4C; font-weight: bold;">Started</span>`,
+          )
+          .replace(
+            /^Deleted/,
+            `<span style="font-weight: bold;">${user.roles?.name || ""} ${user.name}</span> <span style="color: #FB3471; font-weight: bold;">Deleted</span>`,
+          )
+          .replace(
+            /^Removed/,
+            `<span style="font-weight: bold;">${user.roles?.name || ""} ${user.name}</span> <span style="color: #FB3471; font-weight: bold;">Removed</span>`,
+          )
+          .replace(
+            /^Added/,
+            `<span style="font-weight: bold;">${user.roles?.name || ""} ${user.name}</span> <span style="color: #2DEC4C; font-weight: bold;">Added</span>`,
+          );
+      } else if (admin) {
+        newAction = newAction
+          .replace(
+            /^Created/,
+            `<span style="font-weight: bold;">Admin ${admin.name}</span> <span style="color: #2DEC4C; font-weight: bold;">Created</span>`,
+          )
+          .replace(
+            /^Updated/,
+            `<span style="font-weight: bold;">Admin ${admin.name}</span> <span style="color: #F98535; font-weight: bold;">Updated</span>`,
+          )
+          .replace(
+            /^Create/,
+            `<span style="font-weight: bold;">Admin ${admin.name}</span> <span style="color: #2DEC4C; font-weight: bold;">Created</span>`,
+          )
+          .replace(
+            /^Update/,
+            `<span style="font-weight: bold;">Admin ${admin.name}</span> <span style="color: #F98535; font-weight: bold;">Updated</span>`,
+          )
+          .replace(
+            /^Start/,
+            `<span style="font-weight: bold;">Admin ${admin.name}</span> <span style="color: #2DEC4C; font-weight: bold;">Started</span>`,
+          );
+      }
+
+      // Color code login/logout actions
+      newAction = newAction.replace(
+        /logged in/gi,
+        '<span style="color: #2DEC4C; font-weight: bold;">logged in</span>',
+      );
+      newAction = newAction.replace(
+        /logged out/gi,
+        '<span style="color: #FB3471; font-weight: bold;">logged out</span>',
+      );
+
+      return newAction;
+    }
+
     let newAction = action
       .replace("user", "المستخدم")
       .replace("student", "طالب")
