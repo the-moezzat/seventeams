@@ -9,17 +9,45 @@ import {
   SubjectSelect,
   CertificatePreview,
   CertificateActions,
+  FilterSelect,
+  useSchoolsFilter,
+  useStagesFilter,
+  useGradesFilter,
   type StudentOption,
   type SubjectOption,
+  type FilterOption,
 } from "./components";
 
 const CertificatesPage = () => {
   const { language, getTranslation } = useTranslationStore();
   const isRTL = language === "ar";
 
+  // Filter state
+  const [selectedSchool, setSelectedSchool] = useState<FilterOption | null>(
+    null,
+  );
+  const [selectedStage, setSelectedStage] = useState<FilterOption | null>(null);
+  const [selectedGrade, setSelectedGrade] = useState<FilterOption | null>(null);
+
+  // Load filter options
+  const { schools, loading: schoolsLoading } = useSchoolsFilter();
+  const {
+    stages,
+    stagesWithGrades,
+    loading: stagesLoading,
+  } = useStagesFilter();
+  const { grades, loading: gradesLoading } = useGradesFilter(
+    stagesWithGrades,
+    selectedStage?.id,
+  );
+
   // Form state
-  const [selectedStudent, setSelectedStudent] = useState<StudentOption | null>(null);
-  const [selectedSubject, setSelectedSubject] = useState<SubjectOption | null>(null);
+  const [selectedStudent, setSelectedStudent] = useState<StudentOption | null>(
+    null,
+  );
+  const [selectedSubject, setSelectedSubject] = useState<SubjectOption | null>(
+    null,
+  );
   const [managerName, setManagerName] = useState("");
   const [teacherName, setTeacherName] = useState("");
 
@@ -32,6 +60,23 @@ const CertificatesPage = () => {
   // Check if certificate is ready for print/download
   const isCertificateReady =
     selectedStudent && selectedSubject && managerName && teacherName;
+
+  // Handle filter changes - reset dependent filters and student
+  const handleSchoolChange = (school: FilterOption | null) => {
+    setSelectedSchool(school);
+    setSelectedStudent(null);
+  };
+
+  const handleStageChange = (stage: FilterOption | null) => {
+    setSelectedStage(stage);
+    setSelectedGrade(null);
+    setSelectedStudent(null);
+  };
+
+  const handleGradeChange = (grade: FilterOption | null) => {
+    setSelectedGrade(grade);
+    setSelectedStudent(null);
+  };
 
   return (
     <div className="flex flex-col min-h-full">
@@ -69,15 +114,47 @@ const CertificatesPage = () => {
                 "backdrop-blur-xl",
                 "rounded-xl md:rounded-2xl",
                 "border border-gray-200/50 dark:border-gray-700/30",
-                "p-4 md:p-6"
+                "p-4 md:p-6",
               )}
             >
               <div className="space-y-4 md:space-y-5">
+                {/* Row 0: Filter dropdowns - School, Stage, Grade */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+                  <FilterSelect
+                    label="school"
+                    placeholder="select_school"
+                    selectedOption={selectedSchool}
+                    onSelect={handleSchoolChange}
+                    options={schools}
+                    loading={schoolsLoading}
+                  />
+                  <FilterSelect
+                    label="stage"
+                    placeholder="select_stage"
+                    selectedOption={selectedStage}
+                    onSelect={handleStageChange}
+                    options={stages}
+                    loading={stagesLoading}
+                  />
+                  <FilterSelect
+                    label="grade"
+                    placeholder="select_grade"
+                    selectedOption={selectedGrade}
+                    onSelect={handleGradeChange}
+                    options={grades}
+                    loading={gradesLoading}
+                    disabled={!selectedStage}
+                  />
+                </div>
+
                 {/* Row 1: Student Select + School Name */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
                   <InfiniteStudentSelect
                     selectedStudent={selectedStudent}
                     onSelect={setSelectedStudent}
+                    schoolId={selectedSchool?.id}
+                    stageId={selectedStage?.id}
+                    gradeId={selectedGrade?.id}
                   />
                   <ReadOnlyField
                     label="school_name"
@@ -122,7 +199,7 @@ const CertificatesPage = () => {
                       "p-3 md:p-4 rounded-xl",
                       "bg-gradient-to-r from-primary/5 to-emerald-500/5",
                       "dark:from-primary/10 dark:to-emerald-500/10",
-                      "border border-primary/10 dark:border-primary/20"
+                      "border border-primary/10 dark:border-primary/20",
                     )}
                   >
                     <h3 className="text-xs md:text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2 md:mb-3">
@@ -177,7 +254,7 @@ const CertificatesPage = () => {
                     className={cn(
                       "flex items-center gap-2 p-2 md:p-3 rounded-lg",
                       "bg-amber-500/10 dark:bg-amber-500/20",
-                      "border border-amber-500/20"
+                      "border border-amber-500/20",
                     )}
                   >
                     <svg
@@ -228,7 +305,7 @@ const CertificatesPage = () => {
                 "border border-gray-200/50 dark:border-gray-700/30",
                 "p-4 md:p-6",
                 "flex flex-col items-center justify-center",
-                "overflow-hidden"
+                "overflow-hidden",
               )}
             >
               <CertificatePreview

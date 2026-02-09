@@ -16,13 +16,13 @@ const CustomStyle = ({ dark, selectedOption }: customStylesProps) => {
       backgroundColor: selectedOption
         ? "linear-gradient(135deg, #50D766 0%, #3ABD4C 100%)"
         : dark
-        ? "rgba(255, 255, 255, 0.05)"
-        : "rgba(255, 255, 255, 0.9)",
+          ? "rgba(255, 255, 255, 0.05)"
+          : "rgba(255, 255, 255, 0.9)",
       background: selectedOption
         ? "linear-gradient(135deg, #50D766 0%, #3ABD4C 100%)"
         : dark
-        ? "rgba(255, 255, 255, 0.05)"
-        : "rgba(255, 255, 255, 0.9)",
+          ? "rgba(255, 255, 255, 0.05)"
+          : "rgba(255, 255, 255, 0.9)",
       backdropFilter: "blur(20px)",
       borderRadius: "12px",
       cursor: "pointer",
@@ -30,16 +30,16 @@ const CustomStyle = ({ dark, selectedOption }: customStylesProps) => {
       border: state.isFocused
         ? "2px solid rgba(80, 215, 102, 0.5)"
         : selectedOption
-        ? "2px solid transparent"
-        : dark
-        ? "1px solid rgba(255, 255, 255, 0.1)"
-        : "1px solid rgba(0, 0, 0, 0.1)",
+          ? "2px solid transparent"
+          : dark
+            ? "1px solid rgba(255, 255, 255, 0.1)"
+            : "1px solid rgba(0, 0, 0, 0.1)",
       padding: "4px 8px",
       boxShadow: state.isFocused
         ? "0 0 0 4px rgba(80, 215, 102, 0.15)"
         : selectedOption
-        ? "0 4px 15px rgba(80, 215, 102, 0.3)"
-        : "0 2px 10px rgba(0, 0, 0, 0.05)",
+          ? "0 4px 15px rgba(80, 215, 102, 0.3)"
+          : "0 2px 10px rgba(0, 0, 0, 0.05)",
       transition: "all 0.3s ease",
       "&:hover": {
         borderColor: selectedOption ? "transparent" : "rgba(80, 215, 102, 0.5)",
@@ -62,6 +62,9 @@ const CustomStyle = ({ dark, selectedOption }: customStylesProps) => {
       fontWeight: "600",
       marginLeft: isRTL ? "0" : "4px",
       marginRight: isRTL ? "4px" : "0",
+      whiteSpace: "normal",
+      wordBreak: "break-word",
+      lineHeight: "1.4",
     }),
 
     option: (provided: any, state: any) => ({
@@ -69,14 +72,14 @@ const CustomStyle = ({ dark, selectedOption }: customStylesProps) => {
       backgroundColor: state.isSelected
         ? "rgba(80, 215, 102, 0.2)"
         : state.isFocused
-        ? dark
-          ? "rgba(255, 255, 255, 0.1)"
-          : "rgba(80, 215, 102, 0.1)"
-        : "transparent",
+          ? dark
+            ? "rgba(255, 255, 255, 0.1)"
+            : "rgba(80, 215, 102, 0.1)"
+          : "transparent",
       color: state.isSelected ? "#50D766" : dark ? "#e5e7eb" : "#374151",
       display: "flex",
-      alignItems: "center",
-      padding: "8px 12px",
+      alignItems: "flex-start",
+      padding: "10px 12px",
       cursor: "pointer",
       gap: "12px",
       fontSize: "14px",
@@ -85,6 +88,9 @@ const CustomStyle = ({ dark, selectedOption }: customStylesProps) => {
       margin: "4px 8px",
       width: "calc(100% - 16px)",
       transition: "all 0.2s ease",
+      whiteSpace: "normal",
+      wordBreak: "break-word",
+      lineHeight: "1.4",
       "&:active": {
         backgroundColor: "rgba(80, 215, 102, 0.25)",
       },

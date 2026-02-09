@@ -38,10 +38,7 @@ const ChevronDownIcon = ({ isOpen }: { isOpen: boolean }) => (
     viewBox="0 0 24 24"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className={cn(
-      "transition-transform duration-300",
-      isOpen && "rotate-180"
-    )}
+    className={cn("transition-transform duration-300", isOpen && "rotate-180")}
   >
     <path
       d="M19.92 8.95L13.4 15.47C12.63 16.24 11.37 16.24 10.6 15.47L4.08 8.95"
@@ -117,6 +114,9 @@ type InfiniteStudentSelectProps = {
   selectedStudent: StudentOption | null;
   onSelect: (student: StudentOption | null) => void;
   className?: string;
+  schoolId?: string;
+  stageId?: string;
+  gradeId?: string;
 };
 
 const PAGE_SIZE = 10;
@@ -125,6 +125,9 @@ const InfiniteStudentSelect = ({
   selectedStudent,
   onSelect,
   className,
+  schoolId,
+  stageId,
+  gradeId,
 }: InfiniteStudentSelectProps) => {
   const { getTranslation, language } = useTranslationStore();
   const { dark } = useThemeStore();
@@ -140,7 +143,7 @@ const InfiniteStudentSelect = ({
   const dropdownRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  // Debounce search
+  // Debounce search and reset on filter changes
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(search);
@@ -150,12 +153,21 @@ const InfiniteStudentSelect = ({
     return () => clearTimeout(timer);
   }, [search]);
 
+  // Reset students when filters change
+  useEffect(() => {
+    setPage(1);
+    setStudents([]);
+  }, [schoolId, stageId, gradeId]);
+
   // Query for students
   const { loading, data, fetchMore } = useQuery(GET_STUDENTS_PAGINATED, {
     variables: {
       skip: 0,
       take: PAGE_SIZE,
       search: debouncedSearch || undefined,
+      schoolId: schoolId || undefined,
+      stageId: stageId || undefined,
+      gradeId: gradeId || undefined,
     },
     fetchPolicy: "cache-and-network",
     skip: !isOpen,
@@ -190,6 +202,9 @@ const InfiniteStudentSelect = ({
           skip: newSkip,
           take: PAGE_SIZE,
           search: debouncedSearch || undefined,
+          schoolId: schoolId || undefined,
+          stageId: stageId || undefined,
+          gradeId: gradeId || undefined,
         },
       }).then((result) => {
         if (result.data?.students?.items) {
@@ -241,7 +256,7 @@ const InfiniteStudentSelect = ({
       <label
         className={cn(
           "block text-xs md:text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1.5 md:mb-2",
-          isRTL ? "mr-1" : "ml-1"
+          isRTL ? "mr-1" : "ml-1",
         )}
       >
         {getTranslation("student_name")}
@@ -263,14 +278,14 @@ const InfiniteStudentSelect = ({
             ? "border-transparent"
             : "border-gray-200/50 dark:border-gray-700/50",
           "hover:shadow-md",
-          isOpen && "ring-2 ring-primary/30"
+          isOpen && "ring-2 ring-primary/30",
         )}
       >
         <div className="flex items-center gap-2 md:gap-3 flex-1 min-w-0">
           <span
             className={cn(
               "flex-shrink-0",
-              selectedStudent ? "text-white" : "text-gray-400"
+              selectedStudent ? "text-white" : "text-gray-400",
             )}
           >
             <UserIcon />
@@ -303,7 +318,7 @@ const InfiniteStudentSelect = ({
             "rounded-xl shadow-xl",
             "border border-gray-200/50 dark:border-gray-700/50",
             "overflow-hidden",
-            "animate-in fade-in slide-in-from-top-2 duration-200"
+            "animate-in fade-in slide-in-from-top-2 duration-200",
           )}
           style={{ direction: isRTL ? "rtl" : "ltr" }}
         >
@@ -314,7 +329,7 @@ const InfiniteStudentSelect = ({
                 "flex items-center gap-2 px-3 h-10 rounded-lg",
                 "bg-gray-100 dark:bg-white/5",
                 "border border-gray-200/50 dark:border-gray-700/50",
-                "focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/20"
+                "focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/20",
               )}
             >
               <span className="text-gray-400">
@@ -329,7 +344,7 @@ const InfiniteStudentSelect = ({
                   "flex-1 bg-transparent text-sm",
                   "text-gray-700 dark:text-gray-200",
                   "placeholder:text-gray-400",
-                  "outline-none"
+                  "outline-none",
                 )}
                 autoFocus
               />
@@ -359,13 +374,13 @@ const InfiniteStudentSelect = ({
                       "transition-all duration-200",
                       selectedStudent?.studentId === student.studentId
                         ? "bg-primary/10 text-primary"
-                        : "hover:bg-gray-100 dark:hover:bg-white/5 text-gray-700 dark:text-gray-200"
+                        : "hover:bg-gray-100 dark:hover:bg-white/5 text-gray-700 dark:text-gray-200",
                     )}
                   >
                     <div
                       className={cn(
                         "w-10 h-10 rounded-full flex items-center justify-center",
-                        "bg-gradient-to-br from-primary/20 to-emerald-500/20"
+                        "bg-gradient-to-br from-primary/20 to-emerald-500/20",
                       )}
                     >
                       <UserIcon />
