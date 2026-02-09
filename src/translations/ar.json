@@ -21,7 +21,7 @@
   "physics": "الفيزياء",
   "physics_first": "الفيزياء 1",
   "select_course_placeholder": "اختر المنهج",
-  "select_how_to_start": "اختر كيف تريد ان تبدا",
+  "select_how_to_start": "اختر كيف تريد ان تبدأ",
   "full_course": "ابدأ التجربه كاملة",
   "start_training": "ابدأ الشرح النظري",
   "practical_test": "ابدأ الاختبار العملي",
@@ -323,7 +323,7 @@
   "adminControlDescription": "سيكون لدى المستخدم في هذا الدور القدرة على الاطلاع عالتحم الكامل في اضافة وحذف والأطلاع علي المسؤولين",
   "roleUpdatedSuccessfully": "تم تعديل الدور بنجاح",
   "enterRoleName": "أدخل اسم الدور",
-  
+
   "organisationPermissions": "صلاحيات المؤسسات",
   "canAccessOrganisation": "عرض المؤسسات",
   "canAccessOrganisationDesc": "يمكن للمستخدم بهذا الدور عرض وتصفح المؤسسات في النظام.",
@@ -331,19 +331,19 @@
   "canCreateOrganisationDesc": "يمكن للمستخدم بهذا الدور إنشاء مؤسسات جديدة في النظام.",
   "canUpdateOrganisation": "تعديل مؤسسة",
   "canUpdateOrganisationDesc": "يمكن للمستخدم بهذا الدور تعديل وتحديث المؤسسات الموجودة.",
-  
+
   "schoolPermissions": "صلاحيات المدارس",
   "canCreateSchool": "إنشاء مدرسة",
   "canCreateSchoolDesc": "يمكن للمستخدم بهذا الدور إنشاء مدارس جديدة في النظام.",
   "canUpdateSchool": "تعديل مدرسة",
   "canUpdateSchoolDesc": "يمكن للمستخدم بهذا الدور تعديل وتحديث المدارس الموجودة.",
-  
+
   "studentPermissions": "صلاحيات الطلاب",
   "canCreateStudent": "إنشاء طالب",
   "canCreateStudentDesc": "يمكن للمستخدم بهذا الدور إنشاء طلاب جدد في النظام.",
   "canUpdateStudent": "تعديل طالب",
   "canUpdateStudentDesc": "يمكن للمستخدم بهذا الدور تعديل وتحديث الطلاب الموجودين.",
-  
+
   "systemPermissions": "صلاحيات النظام",
   "contentPermissions": "صلاحيات المحتوى",
   "grade1Primary": "الصف الأول الابتدائي",
@@ -431,6 +431,7 @@
   "repair": "اصلاح",
   "help": "مساعده",
   "noStudent": "لا يوجد",
+  "no_students": "لا يوجد طلاب",
   "deviceActions": "اجراءات الجهاز",
   "startStreaming": "بث الفيديو المباشر",
   "screenshot": "لقطة شاشة",
@@ -579,7 +580,6 @@
   "admin_assigned_to_school": "تم تعيين المسؤول للمدرسة بنجاح",
   "admin_assigned_to_organisation": "تم تعيين المسؤول للمؤسسة بنجاح",
 
-
   "assign_school_to_user": "تعيين مدرسة لـ {name}",
   "assign_org_to_user": "تعيين مؤسسة لـ {name}",
   "user_assigned_to_school": "تم تعيين المسؤول للمدرسة بنجاح",
@@ -708,7 +708,7 @@
   "Fourth Grade": "الصف الرابع",
   "Fifth Grade": "الصف الخامس",
   "Sixth Grade": "الصف السادس",
-  "choose_stage": "اختر المرحلة", 
+  "choose_stage": "اختر المرحلة",
   "choose_grade": "اختر الصف",
   "student_created_success": "تم إنشاء الطالب بنجاح",
   "school_created_success": "تم إنشاء المدرسة بنجاح",
@@ -824,7 +824,7 @@
   "remove_organisation_from_admin": "إزالة المؤسسة من المسؤول",
   "confirm_remove_school_from_admin": "هل أنت متأكد من رغبتك في إزالة هذه المدرسة من المسؤول؟",
   "confirm_remove_org_from_admin": "هل أنت متأكد من رغبتك في إزالة هذه المؤسسة من المسؤول؟",
-  
+
   "fill_certificate_details": "أدخل البيانات لإنشاء الشهادة",
   "fill_certificate_info": "أدخل معلومات الشهادة أعلاه للمعاينة",
   "fill_all_fields_for_certificate": "يرجى ملء جميع الحقول لإنشاء الشهادة",

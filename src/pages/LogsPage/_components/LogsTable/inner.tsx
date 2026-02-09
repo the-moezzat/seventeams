@@ -48,51 +48,78 @@ const LogsTableItem = ({ loading, logs }: LogsTableItemProps) => {
       .replace("StartTraining", "التدريب لتجربه")
       .replace("Practical", "الاختبار العملي لتجربه")
       .replace("Theoretical", "الاختبار النظري لتجربه")
-      .replace("School", "مدرسه :");
+      .replace("School", "مدرسة :")
+      .replace("Organisation", "المؤسسة :")
+      .replace("to", "إلي")
+      .replace("from", "من")
+      .replace("section", "فصل")
+      .replace("grade", "صف")
+      .replace("stage", "مرحلة")
+      .replace("via bulk upload", "من خلال رفع جماعي");
 
     if (user) {
       newAction = newAction
         .split("Created")
         .join(
-          `قام <span style="font-weight: bold;"> ${user.roles?.name || ""} ${user.name} </span>  بإنشاء`
+          `قام <span style="font-weight: bold;"> ${user.roles?.name || ""} ${user.name} </span>  بإنشاء`,
         )
         .split("Updated")
         .join(
-          `قام <span style="font-weight: bold;"> ${user?.roles?.name || ""} ${user?.name} </span> بتحديث`
+          `قام <span style="font-weight: bold;"> ${user?.roles?.name || ""} ${user?.name} </span> بتحديث`,
         )
         .split("Create")
         .join(
-          `قام <span style="font-weight: bold;"> ${user?.roles?.name || ""} ${user?.name} </span>  بإنشاء`
+          `قام <span style="font-weight: bold;"> ${user?.roles?.name || ""} ${user?.name} </span>  بإنشاء`,
         )
         .split("Update")
         .join(
-          `قام <span style="font-weight: bold;"> ${user?.roles?.name || ""} ${user?.name} </span> بتحديث`
+          `قام <span style="font-weight: bold;"> ${user?.roles?.name || ""} ${user?.name} </span> بتحديث`,
         )
         .split("Start")
         .join(
-          `قام <span style="font-weight: bold;"> ${user?.roles?.name || ""} ${user?.name} </span> ببدأ `
+          `قام <span style="font-weight: bold;"> ${user?.roles?.name || ""} ${user?.name} </span> ببدء `,
+        )
+        .split("Deleted")
+        .join(
+          `قام <span style="font-weight: bold;"> ${user?.roles?.name || ""} ${user?.name} </span> بحذف `,
+        )
+        // .split("Delete")
+        // .join(
+        //   `قام <span style="font-weight: bold;"> ${user?.roles?.name || ""} ${user?.name} </span> بحذف `,
+        // )
+        // .split("Remove")
+        // .join(
+        //   `قام <span style="font-weight: bold;"> ${user?.roles?.name || ""} ${user?.name} </span> بحذف `,
+        // )
+        .split("Removed")
+        .join(
+          `قام <span style="font-weight: bold;"> ${user?.roles?.name || ""} ${user?.name} </span> بحذف `,
+        )
+        .split("Added")
+        .join(
+          `قام <span style="font-weight: bold;"> ${user?.roles?.name || ""} ${user?.name} </span> بإضافة `,
         );
     } else if (admin) {
       newAction = newAction
         .split("Created")
         .join(
-          `قام <span style="font-weight: bold;"> كبير المشرفين ${admin.name}</span> بإنشاء`
+          `قام <span style="font-weight: bold;"> كبير المشرفين ${admin.name}</span> بإنشاء`,
         )
         .split("Updated")
         .join(
-          `قام <span style="font-weight: bold;"> كبير المشرفين ${admin.name}</span> بتحديث`
+          `قام <span style="font-weight: bold;"> كبير المشرفين ${admin.name}</span> بتحديث`,
         )
         .split("Create")
         .join(
-          `قام <span style="font-weight: bold;"> كبير المشرفين ${admin.name}</span> بإنشاء`
+          `قام <span style="font-weight: bold;"> كبير المشرفين ${admin.name}</span> بإنشاء`,
         )
         .split("Update")
         .join(
-          `قام <span style="font-weight: bold;"> كبير المشرفين ${admin.name}</span> بتحديث`
+          `قام <span style="font-weight: bold;"> كبير المشرفين ${admin.name}</span> بتحديث`,
         )
         .split("Start")
         .join(
-          `قام <span style="font-weight: bold;"> كبير المشرفين ${admin.name}</span> ببدأ `
+          `قام <span style="font-weight: bold;"> كبير المشرفين ${admin.name}</span> ببدء `,
         );
     }
 
@@ -100,23 +127,31 @@ const LogsTableItem = ({ loading, logs }: LogsTableItemProps) => {
     const regex = new RegExp("بإنشاء", "g");
     newAction = newAction.replace(
       regex,
-      '<span style="color: #2DEC4C; font-weight: bold;">بانشاء</span>'
+      '<span style="color: #2DEC4C; font-weight: bold;">بإنشاء</span>',
     );
     newAction = newAction.replace(
       "بتحديث",
-      '<span style="color: #F98535; font-weight: bold;">بتحديث</span>'
+      '<span style="color: #F98535; font-weight: bold;">بتحديث</span>',
     );
     newAction = newAction.replace(
       "قام بتسجيل الدخول",
-      '<span style="color: #2DEC4C; font-weight: bold;">قام بتسجيل الدخول</span>'
+      '<span style="color: #2DEC4C; font-weight: bold;">قام بتسجيل الدخول</span>',
     );
     newAction = newAction.replace(
       "قام بتسجيل الخروج",
-      '<span style="color: #FB3471; font-weight: bold;">قام بتسجيل الخروج</span>'
+      '<span style="color: #FB3471; font-weight: bold;">قام بتسجيل الخروج</span>',
     );
     newAction = newAction.replace(
-      "ببدأ ",
-      '<span style="color: #2DEC4C; font-weight: bold;">ببدا</span>'
+      "ببدء",
+      '<span style="color: #2DEC4C; font-weight: bold;">ببدء</span>',
+    );
+    newAction = newAction.replace(
+      "بحذف",
+      '<span style="color: #FB3471; font-weight: bold;">بحذف</span>',
+    );
+    newAction = newAction.replace(
+      "بإضافة",
+      '<span style="color: #2DEC4C; font-weight: bold;">بإضافة</span>',
     );
 
     return newAction;

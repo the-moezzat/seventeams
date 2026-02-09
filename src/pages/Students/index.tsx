@@ -21,7 +21,11 @@ import CreateStudentModal from "./CreateStudentModal";
 import UpdateStudentModal from "./UpdateStudentModal";
 import ImportStudentsModal from "./ImportStudentsModal";
 import { useExportStudents } from "./useExportStudents";
-import { Pagination, SearchInput, ConfirmDeleteModal } from "@/Components/shared";
+import {
+  Pagination,
+  SearchInput,
+  ConfirmDeleteModal,
+} from "@/Components/shared";
 import { GET_SECTIONS, GET_STAGES } from "@/graphql/EducationalStructure";
 import SelectFilter from "@/Components/SelectFilter";
 import { GET_SCHOOLS_PAGINATED } from "@/graphql/School";
@@ -88,7 +92,7 @@ const StudentsPage = () => {
   const [selectedLevel, setSelectedLevel] = useState("");
   const [selectedClass, setSelectedClass] = useState("");
   const [selectedStudentId, setSelectedStudentId] = useState<string | null>(
-    null
+    null,
   );
   const [selectedStage, setSelectedStage] = useState<string | null>(null);
   const [selectedGrade, setSelectedGrade] = useState<string | null>(null);
@@ -148,16 +152,21 @@ const StudentsPage = () => {
     {
       onCompleted: () => {
         toast.success(
-          getTranslation("student_deleted_success") || "Student deleted successfully"
+          getTranslation("student_deleted_success") ||
+            "Student deleted successfully",
         );
         deleteModal.onClose();
         setDeleteStudentData(null);
         refetch();
       },
       onError: (error) => {
-        toast.error(error.message || getTranslation("delete_error") || "Failed to delete student");
+        toast.error(
+          error.message ||
+            getTranslation("delete_error") ||
+            "Failed to delete student",
+        );
       },
-    }
+    },
   );
 
   // Server-side paginated query
@@ -202,7 +211,7 @@ const StudentsPage = () => {
       setDeleteStudentData({ id: studentId, name: studentName });
       deleteModal.onOpen();
     },
-    [deleteModal]
+    [deleteModal],
   );
 
   const confirmDeleteStudent = useCallback(async () => {
@@ -231,12 +240,12 @@ const StudentsPage = () => {
   // Client-side filtering for level and class (until we have server-side support)
   if (selectedLevel) {
     students = students.filter(
-      (student: any) => student?.team?.name === selectedLevel
+      (student: any) => student?.team?.name === selectedLevel,
     );
   }
   if (selectedClass) {
     students = students.filter(
-      (student: any) => student?.class?.number === selectedClass
+      (student: any) => student?.class?.number === selectedClass,
     );
   }
 
@@ -277,8 +286,6 @@ const StudentsPage = () => {
         >
           {/* Action buttons */}
           <div className="flex  items-stretch sm:items-center gap-2 md:gap-3 min-w-fit">
-
-
             {/* Import/Export buttons container */}
             <div className="flex items-center gap-2">
               {/* Add button */}
@@ -299,9 +306,21 @@ const StudentsPage = () => {
               "
                 onPress={createModal.onOpen}
               >
-                <Image src={AddIcon} width={18} height={18} className="md:w-5 md:h-5" />
-                <span className="truncate">{getTranslation("add_student")}</span>
-                <Image src={UserIcon} width={18} height={18} className="md:w-5 md:h-5 hidden sm:block" />
+                <Image
+                  src={AddIcon}
+                  width={18}
+                  height={18}
+                  className="md:w-5 md:h-5"
+                />
+                <span className="truncate">
+                  {getTranslation("add_student")}
+                </span>
+                <Image
+                  src={UserIcon}
+                  width={18}
+                  height={18}
+                  className="md:w-5 md:h-5 hidden sm:block"
+                />
               </Button>
               {/* Import button */}
               <Button
@@ -321,8 +340,12 @@ const StudentsPage = () => {
                 onPress={importModal.onOpen}
               >
                 <ImportIcon />
-                <span className="hidden sm:inline">{getTranslation("import_students") || "Import"}</span>
-                <span className="sm:hidden">{getTranslation("import") || "Import"}</span>
+                <span className="hidden sm:inline">
+                  {getTranslation("import_students") || "Import"}
+                </span>
+                <span className="sm:hidden">
+                  {getTranslation("import") || "Import"}
+                </span>
               </Button>
 
               {/* Export button */}
@@ -374,8 +397,12 @@ const StudentsPage = () => {
                 ) : (
                   <ExportIcon />
                 )}
-                <span className="hidden sm:inline">{getTranslation("export_students") || "Export"}</span>
-                <span className="sm:hidden">{getTranslation("export") || "Export"}</span>
+                <span className="hidden sm:inline">
+                  {getTranslation("export_students") || "Export"}
+                </span>
+                <span className="sm:hidden">
+                  {getTranslation("export") || "Export"}
+                </span>
               </Button>
             </div>
           </div>
@@ -408,7 +435,7 @@ const StudentsPage = () => {
             >
               {getTranslation("student_count").replace(
                 "{count}",
-                String(totalCount)
+                String(totalCount),
               )}
             </span>
           </div>
@@ -438,7 +465,7 @@ const StudentsPage = () => {
               placeholder={getTranslation("choose_stage")}
               handleReset={() => {
                 setSelectedStage("");
-                setSelectedClass("");
+                setSelectedGrade("");
               }}
             />
             <SelectFilter

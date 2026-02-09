@@ -18,9 +18,24 @@ import { MdDeleteOutline } from "react-icons/md";
 
 // View Icon
 const ViewIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"
+    />
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+    />
   </svg>
 );
 
@@ -48,8 +63,19 @@ type Student = {
 
 // Delete Icon
 const DeleteIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"
+    />
   </svg>
 );
 
@@ -59,7 +85,11 @@ type StudentStackProps = {
   onDeleteStudent?: (studentId: string, studentName: string) => void;
 };
 
-const StudentsStackViews = ({ students, onEditStudent, onDeleteStudent }: StudentStackProps) => {
+const StudentsStackViews = ({
+  students,
+  onEditStudent,
+  onDeleteStudent,
+}: StudentStackProps) => {
   const { dark } = useThemeStore();
   const { getTranslation, language } = useTranslationStore();
   const navigate = useNavigate();
@@ -153,9 +183,10 @@ const StudentsStackViews = ({ students, onEditStudent, onDeleteStudent }: Studen
           inline-flex items-center gap-1.5
           px-2.5 py-1.5 rounded-lg
           text-[10px] font-bold
-          ${student.device?.name
-            ? "bg-gradient-to-r from-primary to-emerald-400 text-white shadow-sm shadow-primary/25"
-            : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
+          ${
+            student.device?.name
+              ? "bg-gradient-to-r from-primary to-emerald-400 text-white shadow-sm shadow-primary/25"
+              : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
           }
         `}
       >
@@ -260,7 +291,9 @@ const StudentsStackViews = ({ students, onEditStudent, onDeleteStudent }: Studen
                 d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
               />
             </svg>
-            <p className="text-sm font-medium">{getTranslation("no_students") || "No students found"}</p>
+            <p className="text-sm font-medium">
+              {getTranslation("no_students") || "No students found"}
+            </p>
           </div>
         ) : (
           <div className="p-3 space-y-3">
@@ -342,7 +375,9 @@ const StudentsStackViews = ({ students, onEditStudent, onDeleteStudent }: Studen
                     d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
                   />
                 </svg>
-                <p className="text-sm font-medium">No students found</p>
+                <p className="text-sm font-medium">
+                  {getTranslation("no_students") || "No students found"}
+                </p>
               </div>
             }
           >
@@ -374,7 +409,9 @@ const StudentsStackViews = ({ students, onEditStudent, onDeleteStudent }: Studen
                 {/* School */}
                 <TableCell>
                   <div className="flex items-center justify-start">
-                    <span>{student?.school?.name || getTranslation("n_a")}</span>
+                    <span>
+                      {student?.school?.name || getTranslation("n_a")}
+                    </span>
                   </div>
                 </TableCell>
 
@@ -395,7 +432,9 @@ const StudentsStackViews = ({ students, onEditStudent, onDeleteStudent }: Studen
                 {/* Section */}
                 <TableCell>
                   <div className="flex items-center justify-start">
-                    <span>{student?.section?.name || getTranslation("n_a")}</span>
+                    <span>
+                      {student?.section?.name || getTranslation("n_a")}
+                    </span>
                   </div>
                 </TableCell>
                 {/* Status */}
@@ -407,18 +446,20 @@ const StudentsStackViews = ({ students, onEditStudent, onDeleteStudent }: Studen
                         px-4 py-2 rounded-xl
                         text-xs font-bold
                         transition-all duration-300
-                        ${student.device?.name
-                          ? "bg-gradient-to-r from-primary to-emerald-400 text-white shadow-lg shadow-primary/25"
-                          : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
+                        ${
+                          student.device?.name
+                            ? "bg-gradient-to-r from-primary to-emerald-400 text-white shadow-lg shadow-primary/25"
+                            : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
                         }
                       `}
                     >
                       <div
                         className={`
                           w-2 h-2 rounded-full
-                          ${student.device?.name
-                            ? "bg-white animate-pulse"
-                            : "bg-gray-400"
+                          ${
+                            student.device?.name
+                              ? "bg-white animate-pulse"
+                              : "bg-gray-400"
                           }
                         `}
                       />
@@ -430,12 +471,6 @@ const StudentsStackViews = ({ students, onEditStudent, onDeleteStudent }: Studen
                     </div>
                   </div>
                 </TableCell>
-
-
-
-
-
-
 
                 {/* Actions */}
                 <TableCell>
@@ -486,7 +521,9 @@ const StudentsStackViews = ({ students, onEditStudent, onDeleteStudent }: Studen
 
                     {/* Delete Button */}
                     <button
-                      onClick={() => handleDelete(student.studentId, student.name)}
+                      onClick={() =>
+                        handleDelete(student.studentId, student.name)
+                      }
                       className="
                         w-10 h-10 rounded-xl
                         flex items-center justify-center

@@ -321,7 +321,7 @@
   "adminControlDescription": "The user with this role can fully control adding, removing, and viewing admins.",
   "roleUpdatedSuccessfully": "Role updated successfully",
   "enterRoleName": "Enter role name",
-  
+
   "organisationPermissions": "Organisation Permissions",
   "canAccessOrganisation": "Access Organisations",
   "canAccessOrganisationDesc": "The user with this role can view and browse organisations in the system.",
@@ -329,19 +329,19 @@
   "canCreateOrganisationDesc": "The user with this role can create new organisations in the system.",
   "canUpdateOrganisation": "Update Organisation",
   "canUpdateOrganisationDesc": "The user with this role can edit and update existing organisations.",
-  
+
   "schoolPermissions": "School Permissions",
   "canCreateSchool": "Create School",
   "canCreateSchoolDesc": "The user with this role can create new schools in the system.",
   "canUpdateSchool": "Update School",
   "canUpdateSchoolDesc": "The user with this role can edit and update existing schools.",
-  
+
   "studentPermissions": "Student Permissions",
   "canCreateStudent": "Create Student",
   "canCreateStudentDesc": "The user with this role can create new students in the system.",
   "canUpdateStudent": "Update Student",
   "canUpdateStudentDesc": "The user with this role can edit and update existing students.",
-  
+
   "systemPermissions": "System Permissions",
   "contentPermissions": "Content Permissions",
   "grade1Primary": "First Grade Primary",
@@ -429,6 +429,7 @@
   "repair": "Repair",
   "help": "Help",
   "noStudent": "No Student",
+  "no_students": "No students found",
   "deviceActions": "Device Actions",
   "startStreaming": "Start Streaming",
   "screenshot": "Screenshot",
@@ -700,7 +701,7 @@
   "Sixth Grade": "Sixth Grade",
   "choose_stage": "Choose Stage",
   "student_created_success": "Student created successfully",
-  "school_created_success":"School created successfully",
+  "school_created_success": "School created successfully",
   "update_student": "Update Student",
   "back_to_organisations": "Back to Organisations",
   "view": "View",
@@ -813,7 +814,7 @@
   "remove_organisation_from_admin": "Remove Organisation from Admin",
   "confirm_remove_school_from_admin": "Are you sure you want to remove this school from the admin?",
   "confirm_remove_org_from_admin": "Are you sure you want to remove this organisation from the admin?",
-  
+
   "fill_certificate_details": "Fill in the details to generate a certificate",
   "fill_certificate_info": "Fill in the certificate information above to preview",
   "fill_all_fields_for_certificate": "Please fill all fields to generate the certificate",
