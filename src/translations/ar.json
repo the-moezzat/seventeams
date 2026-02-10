@@ -666,7 +666,7 @@
   "choose_semester": "اختر الفصل الدراسي",
   "select_semester": "اختر الفصل الدراسي",
 
-  "sections": "الأقسام",
+  "sections": "الفصول",
   "add_section": "إضافة قسم",
   "create_section": "إنشاء قسم",
   "edit_section": "تعديل القسم",
@@ -683,7 +683,7 @@
   "school_details": "تفاصيل المدرسة",
   "school_info": "معلومات المدرسة",
   "back_to_schools": "العودة للمدارس",
-  "schoolDetailsPageDescription": "عرض تفاصيل المدرسة وإدارة الهيكل الأكاديمي بما في ذلك المراحل والفصول الدراسية والأقسام.",
+  "schoolDetailsPageDescription": "عرض تفاصيل المدرسة وإدارة الهيكل الأكاديمي بما في ذلك المراحل والفصول الدراسية الفصول.",
 
   "filter_by_school": "تصفية حسب المدرسة",
   "filter_by_grade": "تصفية حسب المرحلة",
@@ -756,7 +756,7 @@
   "engagement_metrics": "مقاييس المشاركة",
   "vr_sessions_per_student": "جلسات VR/طالب",
   "weekly_active_students": "الطلاب النشطين أسبوعياً",
-  "total_sessions": "إجمالي الجلسات",
+  "total_sessions": "إجمالي التجارب المنجزة",
   "peak_usage_hours": "ساعات الذروة",
 
   "difficulty_index": "مؤشر الصعوبة",
@@ -766,7 +766,7 @@
   "student_dashboard": "لوحة معلومات الطالب",
   "student_not_found": "الطالب غير موجود",
   "back_to_students": "العودة للطلاب",
-  "studentDetailsPageDescription": "عرض التحليلات التفصيلية وسجل الجلسات لهذا الطالب",
+  "studentDetailsPageDescription": "عرض التحليلات التفصيلية وسجل التجارب المنجزة لهذا الطالب",
 
   "avg_practical": "متوسط العملي",
   "avg_theoretical": "متوسط النظري",
@@ -795,7 +795,7 @@
   "subject_performance": "الأداء حسب المادة",
   "performance_by_subject": "الأداء حسب المادة",
 
-  "sessions": "الجلسات",
+  "sessions": "التجارب المنجزة",
   "filters": "الفلاتر",
   "from_date": "من تاريخ",
   "to_date": "إلى تاريخ",
