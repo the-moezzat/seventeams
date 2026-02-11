@@ -26,7 +26,7 @@ type isImageUploadingAction = {
 
 const dispacth = (
   state: isImageUploadingState,
-  action: isImageUploadingAction
+  action: isImageUploadingAction,
 ) => {
   switch (action.type) {
     case "start":
@@ -41,7 +41,7 @@ const dispacth = (
 };
 
 // Check if we're in an Electron environment
-const isElectron = typeof (window as any).ipcRenderer !== 'undefined';
+const isElectron = typeof (window as any).ipcRenderer !== "undefined";
 
 const HeadsetPage = () => {
   const { mac } = useParams<{ mac: string }>();
@@ -159,7 +159,7 @@ const HeadsetPage = () => {
     let physicsTotalProgress = 0;
     if (device && device?.deviceByMac?.student[0]?.studnetExpriment) {
       const highestProgressForEachExperiment = getHighestProgress(
-        device.deviceByMac.student[0].studnetExpriment
+        device.deviceByMac.student[0].studnetExpriment,
       ) as any;
       console.log(device.deviceByMac.student[0].studnetExpriment);
       highestProgressForEachExperiment.forEach((expriment) => {
@@ -252,13 +252,13 @@ const HeadsetPage = () => {
               </div>
 
               {/* Bottom row - Courses + Progress */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <ThridCard />
                 <FourthCard
                   chemistryProgres={chemistryProgres}
                   physicsProgres={physicsProgres}
                 />
-              </div>
+              </div> */}
             </div>
           )}
         </div>
