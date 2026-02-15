@@ -11,20 +11,53 @@ const PAGE_SIZE = 10;
 
 // Icons
 const CalendarIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"
+    />
   </svg>
 );
 
 const FilterIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z" />
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z"
+    />
   </svg>
 );
 
 const ClearIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M6 18L18 6M6 6l12 12"
+    />
   </svg>
 );
 
@@ -85,7 +118,10 @@ const SessionsSkeleton = () => (
     <div className="h-16 bg-gray-200 dark:bg-gray-700/50 rounded-2xl animate-pulse" />
     <div className="h-12 bg-gray-200 dark:bg-gray-700/50 rounded-xl animate-pulse" />
     {[...Array(5)].map((_, i) => (
-      <div key={i} className="h-16 bg-gray-200 dark:bg-gray-700/50 rounded-xl animate-pulse" />
+      <div
+        key={i}
+        className="h-16 bg-gray-200 dark:bg-gray-700/50 rounded-xl animate-pulse"
+      />
     ))}
   </div>
 );
@@ -106,8 +142,12 @@ const StudentSessions = ({ studentId }: StudentSessionsProps) => {
       studentId,
       skip: (page - 1) * PAGE_SIZE,
       take: PAGE_SIZE,
-      startedAtFrom: startedAtFrom ? new Date(startedAtFrom).toISOString() : undefined,
-      startedAtTo: startedAtTo ? new Date(startedAtTo + "T23:59:59").toISOString() : undefined,
+      startedAtFrom: startedAtFrom
+        ? new Date(startedAtFrom).toISOString()
+        : undefined,
+      startedAtTo: startedAtTo
+        ? new Date(startedAtTo + "T23:59:59").toISOString()
+        : undefined,
     },
     skip: !studentId,
   });
@@ -137,7 +177,7 @@ const StudentSessions = ({ studentId }: StudentSessionsProps) => {
       render: (session) => (
         <div className="flex flex-col">
           <span className="font-semibold text-gray-800 dark:text-white">
-            {session.experimentName}
+            {getTranslation(session.experimentName)}
           </span>
         </div>
       ),
@@ -191,7 +231,9 @@ const StudentSessions = ({ studentId }: StudentSessionsProps) => {
       key: "practicalGrade",
       label: "practical_grade",
       render: (session) => (
-        <span className={`font-semibold ${getGradeColor(session.practicalGrade)}`}>
+        <span
+          className={`font-semibold ${getGradeColor(session.practicalGrade)}`}
+        >
           {session.practicalGrade}%
         </span>
       ),
@@ -200,7 +242,9 @@ const StudentSessions = ({ studentId }: StudentSessionsProps) => {
       key: "theoreticalGrade",
       label: "theoretical_grade",
       render: (session) => (
-        <span className={`font-semibold ${getGradeColor(session.theoreticalGrade)}`}>
+        <span
+          className={`font-semibold ${getGradeColor(session.theoreticalGrade)}`}
+        >
           {session.theoreticalGrade}%
         </span>
       ),
@@ -234,9 +278,10 @@ const StudentSessions = ({ studentId }: StudentSessionsProps) => {
           <Button
             className={`
               h-11 px-5 gap-2
-              ${showFilters 
-                ? "bg-gradient-to-r from-primary to-emerald-400 text-white"
-                : "bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300"
+              ${
+                showFilters
+                  ? "bg-gradient-to-r from-primary to-emerald-400 text-white"
+                  : "bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300"
               }
               font-medium
               rounded-xl
@@ -347,7 +392,9 @@ const StudentSessions = ({ studentId }: StudentSessionsProps) => {
                   isDisabled={!hasFilters}
                 >
                   <ClearIcon />
-                  <span className="ms-2">{getTranslation("clear_filters")}</span>
+                  <span className="ms-2">
+                    {getTranslation("clear_filters")}
+                  </span>
                 </Button>
               </div>
             </div>

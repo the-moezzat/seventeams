@@ -500,7 +500,7 @@ const StudentDashboard = ({ studentId }: StudentDashboardProps) => {
                 className="flex items-center justify-between p-2 rounded-lg bg-gray-50 dark:bg-white/5"
               >
                 <span className="text-sm text-gray-700 dark:text-gray-300 truncate flex-1">
-                  {item.experimentName}
+                  {getTranslation(item.experimentName)}
                 </span>
                 <div className="flex items-center gap-4 text-xs">
                   <span className="text-gray-500">
@@ -530,8 +530,8 @@ const StudentDashboard = ({ studentId }: StudentDashboardProps) => {
               {experimentPerformance.map((exp: any, idx: number) => (
                 <ExperimentRow
                   key={idx}
-                  experimentName={exp.experimentName}
-                  courseName={exp.courseName}
+                  experimentName={getTranslation(exp.experimentName)}
+                  courseName={getTranslation(exp.courseName)}
                   practicalGrade={exp.practicalGrade}
                   theoreticalGrade={exp.theoreticalGrade}
                   progress={exp.progress.toFixed(0)}
@@ -579,7 +579,9 @@ const StudentDashboard = ({ studentId }: StudentDashboardProps) => {
               <div className="grid grid-cols-2 gap-3">
                 <PatternStat
                   label={getTranslation("preferred_time")}
-                  value={learningPatterns.preferredTimeOfDay || "-"}
+                  value={
+                    getTranslation(learningPatterns.preferredTimeOfDay) || "-"
+                  }
                   icon={<VRTimeIcon />}
                 />
                 <PatternStat
@@ -590,7 +592,9 @@ const StudentDashboard = ({ studentId }: StudentDashboardProps) => {
                 <PatternStat
                   label={getTranslation("stronger_in")}
                   value={
-                    learningPatterns.practicalVsTheoretical?.stronger || "-"
+                    getTranslation(
+                      learningPatterns.practicalVsTheoretical?.stronger,
+                    ) || "-"
                   }
                   icon={<PracticalIcon />}
                 />

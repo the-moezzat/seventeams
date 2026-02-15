@@ -18,6 +18,7 @@
   "start_experiment": "ابدا التجربة",
   "chemistry": "الكيمياء",
   "science": "العلوم",
+  "Science": "العلوم",
   "science_first": "العلوم 1",
   "science 1": "العلوم 2",
   "science_one": "العلوم 1",
@@ -788,6 +789,8 @@
   "experiment_performance": "أداء التجارب",
   "insights": "رؤى وتحليلات",
   "learning_patterns": "أنماط التعلم",
+  "Practical": "عملي",
+  "Theoretical": "نظري",
   "preferred_time": "الوقت المفضل",
   "avg_session_duration": "متوسط مدة الجلسة",
   "stronger_in": "أقوى في",
@@ -932,5 +935,8 @@
   "Energy_Measurement_Experiment": "قياس الطاقة المستعملة",
   "MassAndVolume": "الكتلة والحجم",
   "TempOfReaction": "درجة حرارة التفاعل",
-  "SlidingAngle": "زاوية الانزلاق"
+  "SlidingAngle": "زاوية الانزلاق",
+  "Morning": "الصباح",
+  "Afternoon": "الظهيرة",
+  "Evening": "المساء"
 }

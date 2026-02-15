@@ -60,6 +60,7 @@
   "view-experiments": "View Experiment",
   "students": "Students",
   "science 1": "Science 2",
+  "Science": "Science",
   "select_stage": "Select Stage",
   "select_grade": "Select Grade",
   "add_student": "Add Student",
@@ -776,6 +777,8 @@
   "experiment_performance": "Experiment Performance",
   "insights": "Insights",
   "learning_patterns": "Learning Patterns",
+  "Practical": "Practical",
+  "Theoretical": "Theoretical",
   "preferred_time": "Preferred Time",
   "avg_session_duration": "Avg Session Duration",
   "stronger_in": "Stronger In",
@@ -917,5 +920,8 @@
   "Energy_Measurement_Experiment": "Measuring Used Energy",
   "MassAndVolume": "Mass and Volume",
   "TempOfReaction": "Reaction Temperature",
-  "SlidingAngle": "Angle of Sliding"
+  "SlidingAngle": "Angle of Sliding",
+  "Morning": "Morning",
+  "Afternoon": "Afternoon",
+  "Evening": "Evening"
 }
