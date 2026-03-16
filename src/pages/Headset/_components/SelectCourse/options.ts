@@ -1,23 +1,7 @@
 import Chemistry from "../../../../assets/SelectCourse/SelectSubject/chemistry.svg";
-import Physics from "../../../../assets/SelectCourse/SelectSubject/physics.svg";
-import Biology from "../../../../assets/SelectCourse/SelectSubject/biology.svg";
-import Geology from "../../../../assets/SelectCourse/SelectSubject/geology.svg";
-// Chemistry
-import LiquidExpirment from "../../../../assets/SelectCourse/SelectExpriment/Chemistry/liquid.svg";
-import DenistyOfWood from "../../../../assets/SelectCourse/SelectExpriment/Chemistry/DensityOfWood.svg";
-import VolumeCalculation from "../../../../assets/SelectCourse/SelectExpriment/Chemistry/size.svg";
-import HeatExpriment from "../../../../assets/SelectCourse/SelectExpriment/Chemistry/heat.svg";
-import CharlesLaw from "../../../../assets/SelectCourse/SelectExpriment/Chemistry/Charles.svg";
-import SizeOfMole from "../../../../assets/SelectCourse/SelectExpriment/Chemistry/SizeOfMole.svg";
-
-// Physics
-import GeigerDevice from "../../../../assets/SelectCourse/SelectExpriment/Physics/GeigerDevice.svg";
-import Inertia from "../../../../assets/SelectCourse/SelectExpriment/Physics/Inertia.svg";
-
 import {
-  chemistryOptions,
-  physicsOptions,
-  scienceOptions,
+  experimentsByLevel,
+  nonClassroomExperimentsOptions,
 } from "../../../../data/expermients";
 
 const options = {
@@ -26,11 +10,36 @@ const options = {
     name: "science",
     value: "science",
     chapters: {
-      first: {
+      fourthPrimary: {
         icon: Chemistry,
-        name: "science 1",
-        value: "first",
-        expermients: [...scienceOptions],
+        name: "fourth_primary",
+        value: "fourthPrimary",
+        expermients: experimentsByLevel.fourthPrimary,
+      },
+      fifthPrimary: {
+        icon: Chemistry,
+        name: "fifth_primary",
+        value: "fifthPrimary",
+        expermients: experimentsByLevel.fifthPrimary,
+      },
+      sixthPrimary: {
+        icon: Chemistry,
+        name: "sixth_primary",
+        value: "sixthPrimary",
+        expermients: experimentsByLevel.sixthPrimary,
+      },
+    },
+  },
+  non_classroom: {
+    icon: Chemistry,
+    name: "non_classroom_experiments",
+    value: "non_classroom",
+    chapters: {
+      all: {
+        icon: Chemistry,
+        name: "non_classroom_experiments",
+        value: "all",
+        expermients: nonClassroomExperimentsOptions,
       },
     },
   },
