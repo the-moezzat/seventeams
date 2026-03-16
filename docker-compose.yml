@@ -1,0 +1,18 @@
+# Run the app locally with Docker (same as Coolify production)
+# Usage: docker compose up --build
+# Then open http://localhost:4000
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - BACKEND_URL=http://134.199.190.75:4000
+    restart: "no"

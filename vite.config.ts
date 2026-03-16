@@ -16,5 +16,13 @@ export default defineConfig({
   server: {
     port: 4000,
     open: true,
+    // Proxy API to backend in dev to avoid CORS (use VITE_API_URL=/api when using this)
+    proxy: {
+      "/api": {
+        target: "http://134.199.190.75:4000",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ""),
+      },
+    },
   },
 });
