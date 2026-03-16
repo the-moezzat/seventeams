@@ -230,6 +230,10 @@ export const GET_STUDENT_DASHBOARD = gql`
           label
           value
         }
+        experimentOpens {
+          label
+          value
+        }
       }
       experimentPerformance {
         experimentName

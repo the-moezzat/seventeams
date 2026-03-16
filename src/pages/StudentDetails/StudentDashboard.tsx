@@ -388,6 +388,9 @@ const StudentDashboard = ({ studentId }: StudentDashboardProps) => {
   // Prepare weekly activity data
   const weeklyActivityData = charts.weeklyActivity || [];
 
+  // Prepare experiment opens data for bar chart
+  const experimentOpensData = charts.experimentOpens || [];
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -517,6 +520,21 @@ const StudentDashboard = ({ studentId }: StudentDashboardProps) => {
           </div>
         </ChartCard>
       </div>
+
+      {/* Experiment Opens Bar Chart */}
+      {experimentOpensData.length > 0 && (
+        <div className="grid grid-cols-1 gap-4">
+          <DashboardBarChart
+            title={getTranslation("experiment_opens")}
+            data={experimentOpensData}
+            color="blue"
+            horizontal={true}
+            index={4}
+            isRTL={isRTL}
+            showValues={true}
+          />
+        </div>
+      )}
 
       {/* Experiment Performance Section */}
       {experimentPerformance && experimentPerformance.length > 0 && (
