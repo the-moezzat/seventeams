@@ -14,5 +14,5 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=4000
-      - BACKEND_URL=http://134.199.190.75:4000
+      - BACKEND_URL=https://api.b-vision.tech
     restart: "no"

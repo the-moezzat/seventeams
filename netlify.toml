@@ -1,6 +1,6 @@
 # Proxy /api to backend to avoid CORS (no backend changes needed)
 [[redirects]]
   from = "/api/*"
-  to = "http://134.199.190.75:4000/:splat"
+  to = "https://api.b-vision.tech/:splat"
   status = 200
   force = true

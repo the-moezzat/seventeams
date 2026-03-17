@@ -13,7 +13,7 @@ Or without Compose:
 
 ```bash
 docker build -t seventeams-front .
-docker run -p 4000:4000 -e BACKEND_URL=http://134.199.190.75:4000 seventeams-front
+docker run -p 4000:4000 -e BACKEND_URL=https://api.b-vision.tech seventeams-front
 ```
 
 Then open **http://localhost:4000** and test login + API. Same setup as on Coolify.
@@ -59,7 +59,7 @@ In the application → **Environment Variables**, add:
 | Variable          | Value                         | When        |
 |------------------|-------------------------------|-------------|
 | `VITE_API_URL`   | `/api`                        | **Required** (so the app calls your domain and avoids CORS) |
-| `BACKEND_URL`    | `http://134.199.190.75:4000`  | Optional (this is the default in `server.js`) |
+| `BACKEND_URL`    | `https://api.b-vision.tech`   | Optional (this is the default in `server.js`) |
 | `PORT`           | `4000`                        | Optional (Coolify often sets it) |
 
 For **Dockerfile** builds, `VITE_API_URL` must be set **before** the image is built (so it’s used at build time). In Coolify, env vars are usually available at build time; if not, add a build argument in the Dockerfile and set it in Coolify’s “Build Args” if that option exists.

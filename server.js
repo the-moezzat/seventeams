@@ -5,7 +5,7 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const BACKEND_URL = process.env.BACKEND_URL || "http://134.199.190.75:4000";
+const BACKEND_URL = process.env.BACKEND_URL || "https://api.b-vision.tech";
 const PORT = process.env.PORT || 4000;
 
 const app = express();
