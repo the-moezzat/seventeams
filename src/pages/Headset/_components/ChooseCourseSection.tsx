@@ -47,7 +47,7 @@ const ChooseCourseSection = ({ selectedHeadsets, setSelectedHeadsets }: ChooseCo
   };
 
   const handelStartCourse = async (macAddress) => {
-    const deviceQuery = ref(db, `/Devices/${macAddress}`);
+    const deviceQuery = ref(db, `/TuwaiqAcademyDevices/${macAddress}`);
     try {
       update(deviceQuery, {
         "Control-App": {

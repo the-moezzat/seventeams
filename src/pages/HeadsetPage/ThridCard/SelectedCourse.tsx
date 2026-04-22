@@ -46,7 +46,7 @@ const SelectedCourse = ({
   };
 
   const handelOpenCourse = async (type) => {
-    const deviceQuery = ref(db, `/Devices/${mac}`);
+    const deviceQuery = ref(db, `/TuwaiqAcademyDevices/${mac}`);
     try {
       update(deviceQuery, {
         "Control-App": {

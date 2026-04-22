@@ -78,8 +78,8 @@ const HeadsetPage = () => {
   });
 
   useEffect(() => {
-    const deviceQuery = ref(db, `/Devices/${mac}`);
-    const ipQuery = ref(db, `/Devices/${mac}/Get-IP`);
+    const deviceQuery = ref(db, `/TuwaiqAcademyDevices/${mac}`);
+    const ipQuery = ref(db, `/TuwaiqAcademyDevices/${mac}/Get-IP`);
 
     update(deviceQuery, { "Get-IP": "get" });
 

@@ -105,7 +105,7 @@ const HeadsetCard = ({
   };
 
   const updateStudentPing = () => {
-    const deviceQuery = ref(db, `/Devices/${device.macAddress}`);
+    const deviceQuery = ref(db, `/TuwaiqAcademyDevices/${device.macAddress}`);
     set(deviceQuery, { ...device, StudentPing: false });
   };
 

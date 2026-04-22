@@ -26,7 +26,7 @@ export function FirstCard({ device, deviceState }) {
   };
 
   const handlePing = () => {
-    const deviceQuery = ref(db, `/Devices/${mac}`);
+    const deviceQuery = ref(db, `/TuwaiqAcademyDevices/${mac}`);
     set(deviceQuery, { ...device, StudentPing: false });
     if (deviceState.StudentPing) {
       setIsClicked(true);

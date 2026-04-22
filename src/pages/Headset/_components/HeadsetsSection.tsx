@@ -59,7 +59,7 @@ const HeadsetsSection = ({
 
       devicesMap.forEach((mac) => {
         if (devicesMap[0] === mac) setDevicesCount(0);
-        const deviceQuery = ref(db, `/Devices/${mac}`);
+        const deviceQuery = ref(db, `/TuwaiqAcademyDevices/${mac}`);
         onValue(deviceQuery, (snapshot) => {
           const deviceInfo = snapshot.val();
 
