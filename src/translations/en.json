@@ -21,6 +21,8 @@
   "physics": "Physics",
   "physics_first": "Physics 1",
   "select_course_placeholder": "Select Course",
+  "curriculum": "Curriculum",
+  "non_curriculum": "Non-curriculum",
   "select_how_to_start": "Select how to start",
   "full_course": "full experiment",
   "start_training": "theoretical explanation",

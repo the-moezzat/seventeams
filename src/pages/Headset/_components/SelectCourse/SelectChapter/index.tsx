@@ -48,17 +48,12 @@ const SelectChapter = (props) => {
     ? props.options[props.SelectdSubject]?.chapters
     : [];
 
-  // Transforming chapters into options required by react-select
-  console.log(selectedSubjectChapters);
   const transformedChapters = Object.entries(selectedSubjectChapters).map(
-    ([key, chapter]: any) => ({
+    ([, chapter]: any) => ({
       value: chapter.value,
       label: chapter.name,
-      image: chapter.icon,
     }),
   );
-
-  console.log(transformedChapters);
 
   const customStyles = CustomStyle({ dark, selectedOption });
 
@@ -78,14 +73,7 @@ const SelectChapter = (props) => {
         ),
       }}
       formatOptionLabel={(option: any) => (
-        <div className="flex items-center gap-3">
-          <img
-            src={option.image}
-            alt={option.label}
-            className="w-8 h-8 rounded-lg object-cover"
-          />
-          <span className="font-medium">{getTranslation(option.label)}</span>
-        </div>
+        <span className="font-medium">{getTranslation(option.label)}</span>
       )}
     />
   );

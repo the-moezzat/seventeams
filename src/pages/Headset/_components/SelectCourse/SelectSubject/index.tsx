@@ -31,11 +31,15 @@ const DropdownIndicator = ({ selectedOption }: { selectedOption: any }) => (
 const SelectSubject = (props) => {
   const { dark } = useThemeStore();
   const [selectedOption, setSelectedOption] = useState(props.SelectdSubject);
-  const { language, getTranslation } = useTranslationStore();
+  const { getTranslation } = useTranslationStore();
 
   const handleChange = (selectedOption) => {
-    props.setSelectedChapter(null);
     props.setSelectedExpriemnt(null);
+    if (selectedOption.value === "non_classroom") {
+      props.setSelectedChapter("all");
+    } else {
+      props.setSelectedChapter(null);
+    }
     setSelectedOption(selectedOption);
     props.setSelectedSubject(selectedOption.value);
   };
@@ -44,13 +48,10 @@ const SelectSubject = (props) => {
     if (props.SelectdSubject == null) setSelectedOption(props.SelectdSubject);
   }, [props.SelectdSubject]);
 
-  const transformedOptions = Object.keys(props.options).map((field) => {
-    return {
-      value: field,
-      label: props.options[field].name,
-      image: props.options[field].icon,
-    };
-  });
+  const transformedOptions = Object.keys(props.options).map((field) => ({
+    value: field,
+    label: props.options[field].name,
+  }));
 
   const customStyles = CustomStyle({ dark, selectedOption });
 
@@ -77,14 +78,7 @@ const SelectSubject = (props) => {
         ),
       }}
       formatOptionLabel={(option: any) => (
-        <div className="flex items-center gap-3">
-          <img
-            src={option.image}
-            alt={option.label}
-            className="w-8 h-8 rounded-lg object-cover"
-          />
-          <span className="font-medium">{getTranslation(option.label)}</span>
-        </div>
+        <span className="font-medium">{getTranslation(option.label)}</span>
       )}
     />
   );

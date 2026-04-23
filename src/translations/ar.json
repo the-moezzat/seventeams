@@ -27,6 +27,8 @@
 
   "physics_first": "الفيزياء 1",
   "select_course_placeholder": "اختر المنهج",
+  "curriculum": "صفيه",
+  "non_curriculum": "لاصفيه",
   "select_how_to_start": "اختر كيف تريد ان تبدأ",
   "full_course": "ابدأ التجربه كاملة",
   "start_training": "ابدأ الشرح النظري",

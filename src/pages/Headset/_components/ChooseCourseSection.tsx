@@ -11,6 +11,10 @@ import db from '@/config/firebase';
 import { ref, update } from 'firebase/database';
 import useTranslationStore from '@/stores/LanguageStore';
 
+const NON_CURRICULUM_SUBJECT = "non_classroom";
+/** VR app mode when user skips “how to start” (non-curriculum flow). */
+const DEFAULT_NON_CURRICULUM_START_TYPE = "FullCourse";
+
 type ChooseCourseSectionProps = {
   selectedHeadsets: any[];
   setSelectedHeadsets: React.Dispatch<any>;
@@ -48,20 +52,24 @@ const ChooseCourseSection = ({ selectedHeadsets, setSelectedHeadsets }: ChooseCo
 
   const handelStartCourse = async (macAddress) => {
     const deviceQuery = ref(db, `/TuwaiqAcademyDevices/${macAddress}`);
+    const startType =
+      SelectdSubject === NON_CURRICULUM_SUBJECT
+        ? DEFAULT_NON_CURRICULUM_START_TYPE
+        : SelectedHowToStart;
     try {
       update(deviceQuery, {
         "Control-App": {
           "Course": "com.SevenTeams.ScienceExperiments",
           "ExperimentId": SelectedExpirment.value,
           "ExperimentName": SelectedExpirment.title,
-          "Type": SelectedHowToStart,
+          "Type": startType,
           "Command": "Open"
         }
       });
       await createLog({
         variables: {
           data: {
-            action: `Start ${SelectedHowToStart} ${SelectedExpirment.title} on device number ${macAddress}`
+            action: `Start ${startType} ${SelectedExpirment.title} on device number ${macAddress}`
           }
         }
       });
@@ -91,13 +99,15 @@ const ChooseCourseSection = ({ selectedHeadsets, setSelectedHeadsets }: ChooseCo
         setSelectedChapter={setSelectedChapter}
         setSelectedExpriemnt={setSelectedExpriemnt}
       />
-      <SelectChapter
-        options={options}
-        SelectdSubject={SelectdSubject}
-        SelectedChapter={SelectedChapter}
-        setSelectedChapter={setSelectedChapter}
-        setSelectedExpriemnt={setSelectedExpriemnt}
-      />
+      {SelectdSubject !== NON_CURRICULUM_SUBJECT && (
+        <SelectChapter
+          options={options}
+          SelectdSubject={SelectdSubject}
+          SelectedChapter={SelectedChapter}
+          setSelectedChapter={setSelectedChapter}
+          setSelectedExpriemnt={setSelectedExpriemnt}
+        />
+      )}
       <SelectExpirment
         options={options}
         SelectdSubject={SelectdSubject}
@@ -105,11 +115,12 @@ const ChooseCourseSection = ({ selectedHeadsets, setSelectedHeadsets }: ChooseCo
         SelectedExpirment={SelectedExpirment}
         setSelectedExpriemnt={setSelectedExpriemnt}
       />
-      <SelectHowToStart
-
-        SelectHowToStart={SelectedHowToStart}
-        setSelectedHowToStart={setSelectedHowToStart}
-      />
+      {SelectdSubject !== NON_CURRICULUM_SUBJECT && (
+        <SelectHowToStart
+          SelectHowToStart={SelectedHowToStart}
+          setSelectedHowToStart={setSelectedHowToStart}
+        />
+      )}
 
       <Button
         className="
@@ -126,12 +137,14 @@ const ChooseCourseSection = ({ selectedHeadsets, setSelectedHeadsets }: ChooseCo
         "
         onPress={handelOpenCourse}
         isDisabled={
-          !(
-            SelectdSubject &&
-            SelectedChapter &&
-            SelectedExpirment &&
-            SelectedHowToStart
-          )
+          SelectdSubject === NON_CURRICULUM_SUBJECT
+            ? !(SelectdSubject && SelectedExpirment)
+            : !(
+                SelectdSubject &&
+                SelectedChapter &&
+                SelectedExpirment &&
+                SelectedHowToStart
+              )
         }
       >
         {getTranslation("start_experiment")}

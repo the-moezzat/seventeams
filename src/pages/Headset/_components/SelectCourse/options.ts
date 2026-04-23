@@ -1,42 +1,35 @@
-import Chemistry from "../../../../assets/SelectCourse/SelectSubject/chemistry.svg";
 import {
   experimentsByLevel,
   nonClassroomExperimentsOptions,
 } from "../../../../data/expermients";
 
 const options = {
-  Science: {
-    icon: Chemistry,
-    name: "science",
-    value: "science",
+  curriculum: {
+    name: "curriculum",
+    value: "curriculum",
     chapters: {
       fourthPrimary: {
-        icon: Chemistry,
         name: "fourth_primary",
         value: "fourthPrimary",
         expermients: experimentsByLevel.fourthPrimary,
       },
       fifthPrimary: {
-        icon: Chemistry,
         name: "fifth_primary",
         value: "fifthPrimary",
         expermients: experimentsByLevel.fifthPrimary,
       },
       sixthPrimary: {
-        icon: Chemistry,
         name: "sixth_primary",
         value: "sixthPrimary",
         expermients: experimentsByLevel.sixthPrimary,
       },
     },
   },
-  non_classroom: {
-    icon: Chemistry,
-    name: "non_classroom_experiments",
-    value: "non_classroom",
+  non_curriculum: {
+    name: "non_curriculum",
+    value: "non_curriculum",
     chapters: {
       all: {
-        icon: Chemistry,
         name: "non_classroom_experiments",
         value: "all",
         expermients: nonClassroomExperimentsOptions,
