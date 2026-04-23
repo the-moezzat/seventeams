@@ -66,6 +66,7 @@ type Session = {
   experimentName: string;
   startedAt: string;
   endedAt: string | null;
+  /** Elapsed time in seconds (always use this for the duration column). */
   duration: number | null;
   practicalGrade: number;
   theoreticalGrade: number;
@@ -94,15 +95,27 @@ const formatTime = (dateStr: string): string => {
   });
 };
 
-// Format duration helper
-const formatDuration = (minutes: number | null): string => {
-  if (!minutes) return "-";
-  const hours = Math.floor(minutes / 60);
-  const mins = minutes % 60;
-  if (hours > 0) {
-    return `${hours}h ${mins}m`;
+// Format duration helper — values are in seconds
+const formatDurationSeconds = (totalSeconds: number | null): string => {
+  if (
+    totalSeconds === null ||
+    totalSeconds === undefined ||
+    !Number.isFinite(totalSeconds) ||
+    totalSeconds < 0
+  ) {
+    return "-";
   }
-  return `${mins}m`;
+  if (totalSeconds === 0) return "0s";
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const secs = Math.floor(totalSeconds % 60);
+  if (hours > 0) {
+    return `${hours}h ${minutes}m`;
+  }
+  if (minutes > 0) {
+    return `${minutes}m ${secs}s`;
+  }
+  return `${secs}s`;
 };
 
 // Get grade color
@@ -223,7 +236,7 @@ const StudentSessions = ({ studentId }: StudentSessionsProps) => {
       label: "duration",
       render: (session) => (
         <span className="text-gray-600 dark:text-gray-300">
-          {formatDuration(session.duration)}
+          {formatDurationSeconds(session.duration)}
         </span>
       ),
     },

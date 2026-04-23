@@ -49,14 +49,10 @@ const StatusCard = ({data, expermients, maxGrades}) => {
 
   }, [expermients])
 
-  const convertMillisecondsToHoursAndMinutes = (ms) => {
-    const hours = Math.floor(ms / 3600000)
-    const minutes = Math.floor((ms % 3600000) / 60000)
-    return `${hours}h ${minutes} min`
-  }
-  const convertSecondsToHoursAndMinutes = (seconds) => {
-    const hours = Math.floor(seconds / 3600)
-    const minutes = Math.floor((seconds % 3600) / 60)
+  /** totalPraticalTime, totalTheorticalTime, totalTrainingTime are stored in minutes (same as student sessions / API docs). */
+  const convertMinutesToHoursAndMinutes = (totalMinutes: number) => {
+    const hours = Math.floor(totalMinutes / 60)
+    const minutes = Math.floor(totalMinutes % 60)
     return `${hours}h ${minutes} min`
   }
 
@@ -65,7 +61,7 @@ const StatusCard = ({data, expermients, maxGrades}) => {
     <div className='max-w-full grid grid-cols-2 gap-4'>
       <Card title={getTranslation('total_completed_courses')} icon={'certificate'} description={`${totalFinished}`} />
       <Card title={getTranslation('overall_performance')} icon={'reports'} description={`${grade(totalMarks) ? grade(totalMarks) : 'F'}`} />
-      <Card title={getTranslation('total_time')} icon={'clock'} description={convertSecondsToHoursAndMinutes(totalTime)} />
+      <Card title={getTranslation('total_time')} icon={'clock'} description={convertMinutesToHoursAndMinutes(totalTime)} />
       <Card title={getTranslation('total_logins')} icon={'user'} description={`${totalEntrance}`} />
     </div>
   </div>

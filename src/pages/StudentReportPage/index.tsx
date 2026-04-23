@@ -109,7 +109,10 @@ const StudentReportsPage = () => {
         
         {/* Experiments History Table */}
         <div className="mt-6 bg-[#F7F9FC] dark:bg-[#252A33] rounded-lg p-6">
-          <ExperimentsHistoryTable experiments={experimentsHistoryData} />
+          <ExperimentsHistoryTable
+            experiments={experimentsHistoryData}
+            studentName={data?.student?.name}
+          />
         </div>
       </div>
     </div>

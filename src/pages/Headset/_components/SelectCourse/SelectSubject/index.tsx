@@ -35,7 +35,7 @@ const SelectSubject = (props) => {
 
   const handleChange = (selectedOption) => {
     props.setSelectedExpriemnt(null);
-    if (selectedOption.value === "non_classroom") {
+    if (selectedOption.value === "non_curriculum") {
       props.setSelectedChapter("all");
     } else {
       props.setSelectedChapter(null);

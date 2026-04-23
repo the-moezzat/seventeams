@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   Table,
   TableHeader,
@@ -10,7 +9,12 @@ import {
   Progress,
 } from '@nextui-org/react';
 import useTranslationStore from '@/stores/LanguageStore';
-import { cn } from '@/lib/utils';
+import {
+  getExperimentKind,
+  isNonCurriculumExperiment,
+  translateExperimentDisplayName,
+  type ExperimentKind,
+} from '@/data/expermients';
 
 type Experiment = {
   expriment: {
@@ -26,6 +30,7 @@ type Experiment = {
   progress: number;
   practicalTestGrade: number;
   theoreticalTestGrade: number;
+  /** Total VR training time for this attempt, in minutes (API / student sessions). */
   totalTrainingTime: number;
   startedAt?: string;
   endedAt?: string;
@@ -33,24 +38,42 @@ type Experiment = {
 
 type ExperimentsHistoryTableProps = {
   experiments: Experiment[];
+  /** Shown under the section title (e.g. print-friendly report context). */
+  studentName?: string;
 };
 
-const ExperimentsHistoryTable = ({ experiments }: ExperimentsHistoryTableProps) => {
+function experimentKindLabel(
+  kind: ExperimentKind,
+  getTranslation: (key: string) => string,
+): string {
+  switch (kind) {
+    case 'curriculum':
+      return getTranslation('curriculum');
+    case 'non_curriculum':
+      return getTranslation('non_curriculum');
+    case 'physics':
+      return getTranslation('physics');
+    case 'chemistry':
+      return getTranslation('chemistry');
+    default:
+      return getTranslation('experiment_track_unknown');
+  }
+}
+
+const ExperimentsHistoryTable = ({
+  experiments,
+  studentName,
+}: ExperimentsHistoryTableProps) => {
   const { language, getTranslation } = useTranslationStore();
 
-  const formatTime = (seconds: number): string => {
-    if (!seconds) return '-';
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    const secs = seconds % 60;
-    
+  const formatTrainingDuration = (totalMinutes: number): string => {
+    if (!Number.isFinite(totalMinutes) || totalMinutes <= 0) return '-';
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = Math.floor(totalMinutes % 60);
     if (hours > 0) {
       return `${hours}h ${minutes}m`;
     }
-    if (minutes > 0) {
-      return `${minutes}m ${secs}s`;
-    }
-    return `${secs}s`;
+    return `${minutes}m`;
   };
 
   const formatDate = (dateString?: string): string => {
@@ -80,13 +103,23 @@ const ExperimentsHistoryTable = ({ experiments }: ExperimentsHistoryTableProps) 
 
   return (
     <div className="flex flex-col gap-y-4">
-      <h3 
-        className="text-lg font-bold text-text-black dark:text-white"
+      <div
+        className="flex flex-col gap-1"
         style={{ direction: language === 'ar' ? 'rtl' : 'ltr' }}
       >
-        {getTranslation('experiments_history')}
-      </h3>
-      
+        <h3 className="text-lg font-bold text-text-black dark:text-white">
+          {getTranslation('experiments_history')}
+        </h3>
+        {studentName ? (
+          <p className="text-sm text-[#929496] dark:text-[#EAEBEC]">
+            <span className="font-semibold text-text-black/70 dark:text-white/70">
+              {getTranslation('student_name')}:
+            </span>{' '}
+            <span className="text-text-black dark:text-white">{studentName}</span>
+          </p>
+        ) : null}
+      </div>
+
       <Table
         isHeaderSticky
         classNames={{
@@ -99,6 +132,9 @@ const ExperimentsHistoryTable = ({ experiments }: ExperimentsHistoryTableProps) 
       >
         <TableHeader>
           <TableColumn className="text-center">{getTranslation('experiment_name')}</TableColumn>
+          <TableColumn className="text-center min-w-[100px]">
+            {getTranslation('experiment_track')}
+          </TableColumn>
           <TableColumn className="text-center">{getTranslation('chapter')}</TableColumn>
           <TableColumn className="text-center">{getTranslation('course')}</TableColumn>
           <TableColumn className="text-center w-[100px]">{getTranslation('progress')}</TableColumn>
@@ -109,21 +145,46 @@ const ExperimentsHistoryTable = ({ experiments }: ExperimentsHistoryTableProps) 
           <TableColumn className="text-center">{getTranslation('training_time')}</TableColumn>
         </TableHeader>
         <TableBody emptyContent={getTranslation('no_experiments_found')}>
-          {experiments.map((exp, index) => (
+          {experiments.map((exp, index) => {
+            const isNonCurriculum = isNonCurriculumExperiment(
+              exp.expriment.exprimentId,
+              exp.expriment.name,
+            );
+            const experimentKind = getExperimentKind(
+              exp.expriment.exprimentId,
+              exp.expriment.name,
+            );
+            const kindLabel = experimentKindLabel(experimentKind, getTranslation);
+            const displayName = translateExperimentDisplayName(
+              exp.expriment.exprimentId,
+              exp.expriment.name,
+              getTranslation,
+            );
+            const chapterLabel =
+              exp.expriment.chapter?.name ||
+              (isNonCurriculum ? getTranslation('non_curriculum') : '-');
+            const courseLabel = exp.expriment.chapter?.course?.name || '-';
+
+            return (
             <TableRow key={`${exp.expriment.exprimentId}-${index}`}>
               <TableCell>
                 <span className="text-text-black dark:text-white text-xs font-medium">
-                  {getTranslation(exp.expriment.name) || exp.expriment.name}
+                  {displayName}
+                </span>
+              </TableCell>
+              <TableCell className="text-center">
+                <span className="text-[#929496] dark:text-[#EAEBEC] text-[11px] font-medium">
+                  {kindLabel}
                 </span>
               </TableCell>
               <TableCell>
                 <span className="text-[#929496] text-xs">
-                  {exp.expriment.chapter?.name || '-'}
+                  {chapterLabel}
                 </span>
               </TableCell>
               <TableCell>
                 <span className="text-[#929496] text-xs">
-                  {exp.expriment.chapter?.course?.name || '-'}
+                  {courseLabel}
                 </span>
               </TableCell>
               <TableCell>
@@ -140,6 +201,9 @@ const ExperimentsHistoryTable = ({ experiments }: ExperimentsHistoryTableProps) 
                 </div>
               </TableCell>
               <TableCell className="text-center">
+                {isNonCurriculum ? (
+                  <span className="text-[#929496] text-xs">—</span>
+                ) : (
                 <Chip 
                   size="sm" 
                   color={getGradeColor(exp.practicalTestGrade)}
@@ -147,8 +211,12 @@ const ExperimentsHistoryTable = ({ experiments }: ExperimentsHistoryTableProps) 
                 >
                   {exp.practicalTestGrade.toFixed(1)}
                 </Chip>
+                )}
               </TableCell>
               <TableCell className="text-center">
+                {isNonCurriculum ? (
+                  <span className="text-[#929496] text-xs">—</span>
+                ) : (
                 <Chip 
                   size="sm" 
                   color={getGradeColor(exp.theoreticalTestGrade)}
@@ -156,6 +224,7 @@ const ExperimentsHistoryTable = ({ experiments }: ExperimentsHistoryTableProps) 
                 >
                   {exp.theoreticalTestGrade.toFixed(1)}
                 </Chip>
+                )}
               </TableCell>
               <TableCell>
                 <span className="text-[#929496] text-[10px]">
@@ -169,11 +238,12 @@ const ExperimentsHistoryTable = ({ experiments }: ExperimentsHistoryTableProps) 
               </TableCell>
               <TableCell className="text-center">
                 <span className="text-primary text-xs font-medium">
-                  {formatTime(exp.totalTrainingTime)}
+                  {formatTrainingDuration(exp.totalTrainingTime)}
                 </span>
               </TableCell>
             </TableRow>
-          ))}
+            );
+          })}
         </TableBody>
       </Table>
     </div>

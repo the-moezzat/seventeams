@@ -10,8 +10,9 @@ import options from './SelectCourse/options';
 import db from '@/config/firebase';
 import { ref, update } from 'firebase/database';
 import useTranslationStore from '@/stores/LanguageStore';
+import { PACKAGE_SCIENCE_EXPERIMENTS } from '@/data/expermients';
 
-const NON_CURRICULUM_SUBJECT = "non_classroom";
+const NON_CURRICULUM_SUBJECT = "non_curriculum";
 /** VR app mode when user skips “how to start” (non-curriculum flow). */
 const DEFAULT_NON_CURRICULUM_START_TYPE = "FullCourse";
 
@@ -59,7 +60,7 @@ const ChooseCourseSection = ({ selectedHeadsets, setSelectedHeadsets }: ChooseCo
     try {
       update(deviceQuery, {
         "Control-App": {
-          "Course": "com.SevenTeams.ScienceExperiments",
+          "Course": SelectedExpirment.packageName ?? PACKAGE_SCIENCE_EXPERIMENTS,
           "ExperimentId": SelectedExpirment.value,
           "ExperimentName": SelectedExpirment.title,
           "Type": startType,

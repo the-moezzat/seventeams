@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Select from "react-select";
 import { useThemeStore } from "@/stores/ThemeStore";
 import CustomStyle from "../CustomStyle";
@@ -17,6 +17,7 @@ const DropdownIndicator = ({ selectedOption }: { selectedOption: any }) => (
         selectedOption ? "text-white" : "text-gray-400"
       }`}
     >
+      <title>Open menu</title>
       <path
         d="M19.92 8.95L13.4 15.47C12.63 16.24 11.37 16.24 10.6 15.47L4.08 8.95"
         stroke="currentColor"
@@ -32,7 +33,7 @@ const DropdownIndicator = ({ selectedOption }: { selectedOption: any }) => (
 const SelectExpirment = (props) => {
   const [selectedOption, setSelectedOption] = useState(props.SelectedExpirment);
   const { dark } = useThemeStore();
-  const { language, getTranslation } = useTranslationStore();
+  const { getTranslation } = useTranslationStore();
 
   const handleChange = (selectedOption) => {
     setSelectedOption(selectedOption);
@@ -41,6 +42,7 @@ const SelectExpirment = (props) => {
       value: selectedOption.value,
       icon: selectedOption.icon,
       title: selectedOption.title,
+      packageName: selectedOption.packageName,
     });
   };
 
@@ -61,6 +63,7 @@ const SelectExpirment = (props) => {
         name: expermient.name,
         icon: expermient.icon,
         title: expermient.title,
+        packageName: expermient.packageName,
       };
     },
   );
@@ -88,11 +91,13 @@ const SelectExpirment = (props) => {
       }}
       formatOptionLabel={(option: any) => (
         <div className="flex items-center gap-3">
-          {/* <img
-            src={option.icon}
-            alt={option.name}
-            className="w-8 h-8 rounded-lg object-cover"
-          /> */}
+          {option.icon ? (
+            <img
+              src={option.icon}
+              alt={getTranslation(option.name)}
+              className="w-8 h-8 shrink-0 rounded-lg object-cover"
+            />
+          ) : null}
           <span className="font-medium whitespace-normal break-words">
             {getTranslation(option.name)}
           </span>

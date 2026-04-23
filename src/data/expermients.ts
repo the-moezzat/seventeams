@@ -27,6 +27,18 @@ import MassAndVolume from "@/assets/SelectCourse/SelectExpriment/Physics/MassAnd
 import ForceOnTrain from "@/assets/SelectCourse/SelectExpriment/Physics/ForceOnTrain.svg";
 import SlidingAngle from "@/assets/SelectCourse/SelectExpriment/Physics/SlidingAngle.svg";
 import Electroplating from "@/assets/SelectCourse/SelectExpriment/Physics/Electroplating.svg";
+import expIconColor from "@/assets/experiment-icons/color.png";
+import expIconColor1 from "@/assets/experiment-icons/color-1.png";
+import expIconColor2 from "@/assets/experiment-icons/color-2.png";
+import expIconColor3 from "@/assets/experiment-icons/color-3.png";
+import expIconColor4 from "@/assets/experiment-icons/color-4.png";
+import expIconColor5 from "@/assets/experiment-icons/color-5.png";
+import expIconColor6 from "@/assets/experiment-icons/color-6.png";
+import expIconColor7 from "@/assets/experiment-icons/color-7.png";
+import expIconColor8 from "@/assets/experiment-icons/color-8.png";
+import expIconColor9 from "@/assets/experiment-icons/color-9.png";
+import expIconColor10 from "@/assets/experiment-icons/color-10.png";
+
 export const chemistryOptions = [
   {
     value: "bf018686-aa10-40ba-99b8-a2d272110bb3",
@@ -201,86 +213,180 @@ export const physicsOptions = [
   },
 ];
 
-// ========== Data matching Dart constants.dart (allLevels, allExperiments, allExperimentsForNonLevels) ==========
-const defaultExperimentIcon = ForceOnTrain;
+// ========== Headset flow — synced with mobile `constants.dart` (allExperiments, allExperimentsForNonLevels) ==========
+export const PACKAGE_SCIENCE_EXPERIMENTS = "com.SevenTeams.ScienceExperiments";
+export const PACKAGE_PUBLIC_EXPERIMENTS = "com.SevenTeams.PublicExperiments";
 
-export const allLevels = [
-  { gradeId: "a553386d-6961-4d2f-bc0e-0c5ce9d81b63", nameEn: "firstPrimary", nameAr: "first_primary" },
-  { gradeId: "029ab9f1-fdbb-4b5a-897d-ed596a32ad5e", nameEn: "secondPrimary", nameAr: "second_primary" },
-  { gradeId: "cad3d38d-1d28-4b6a-a388-622736149c74", nameEn: "thirdPrimary", nameAr: "third_primary" },
-  { gradeId: "fa5e3aff-1c00-47a1-8878-07c2bc2d7efc", nameEn: "fourthPrimary", nameAr: "fourth_primary" },
-  { gradeId: "09e337be-f325-4dde-a915-9fe6560ebdee", nameEn: "fifthPrimary", nameAr: "fifth_primary" },
-  { gradeId: "c43affe5-3094-440c-a163-f3dfd337f33e", nameEn: "sixthPrimary", nameAr: "sixth_primary" },
-  { gradeId: "", nameEn: "nonClassroom", nameAr: "non_classroom_experiments" },
-];
-
-// allExperiments from Dart - level indices 3=fourthPrimary, 4=fifthPrimary, 5=sixthPrimary
-export const allExperiments = [
-  { id: "9ca881ec-395b-4a00-b2bb-d23bcd7fe611", nameEn: "ChemicalChanges", nameAr: "التغير الكيميائي", levelIndices: [3, 4, 5] },
-  { id: "ca19b2ea-6870-43ba-8e7a-9a2752a3f27f", nameEn: "PhysicalChanges", nameAr: "التغير الفيزيائي", levelIndices: [3] },
-  { id: "8defafcb-1be5-4b42-be3d-0d6f0be7b76d", nameEn: "ColloidalAndSuspension", nameAr: "الفرق بين المخلوط الغروي و المعلق", levelIndices: [5] },
-  { id: "63718ea6-7b60-45d0-8a83-0df5a7eac454", nameEn: "MagneticLines", nameAr: "خطوط المجال المغناطيسي", levelIndices: [5] },
-  { id: "ccc0c335-5940-45d2-899b-f843b13f1cca", nameEn: "MeasuringMassAndVolume", nameAr: "قياس الكتلة والحجم", levelIndices: [4] },
-  { id: "e49a85a4-0136-44c2-a6df-3d2544292275", nameEn: "Metal_NonMetal", nameAr: "كيف أميز بين الفلزات واللافلزات", levelIndices: [4] },
-  { id: "4ab74b88-0f50-452e-82c2-7838ab840853", nameEn: "ElectroMagnet", nameAr: "عمل المغناطيس الكهربائي", levelIndices: [3, 5] },
-  { id: "ee65578c-3b0d-4040-b089-b12a7836b4da", nameEn: "ForceMotion", nameAr: "كيف تغير القوى الحركة", levelIndices: [3] },
-  { id: "027bda18-b6fc-43c2-874c-1fcc3faa98e1", nameEn: "GlassSpeed", nameAr: "سرعة الكرة الزجاجية", levelIndices: [3] },
-  { id: "75089184-dbfe-4241-ae37-09099928c790", nameEn: "InertiaPrimary", nameAr: "القصور الذاتي", levelIndices: [3] },
-  { id: "18a18920-7f33-4ca3-b9c4-ea2f59d31958", nameEn: "MagnetEffect", nameAr: "تأثير المغناطيسات على بعضها", levelIndices: [3] },
-  { id: "02424f18-0739-41ac-8b76-d894c58b32df", nameEn: "Potential and kinetic energy", nameAr: "العوامل المؤثرة في طاقة الوضع والحركة", levelIndices: [4] },
-  { id: "111fb3d4-fb11-4a31-8e86-c4fb40ab29b5", nameEn: "Solubility", nameAr: "الذائبية", levelIndices: [5] },
-  { id: "69cac8d5-48b5-45a7-ba39-56921ebd5f2d", nameEn: "AcidsAndBases", nameAr: "الكشف عن الأحماض و القواعد", levelIndices: [5] },
-  { id: "32980f7b-4c07-4be0-9206-cb1a50a49f30", nameEn: "Levers", nameAr: "الروافع", levelIndices: [4] },
-  { id: "00fc5a0d-d152-4a09-8485-312464904dff", nameEn: "DensityComparison", nameAr: "مقارنه الكثافات", levelIndices: [3] },
-  { id: "c703f254-2ea2-459b-bef1-26252b94e38f", nameEn: "Electricity", nameAr: "الكهرباء", levelIndices: [3] },
-  { id: "dfaa3121-4e0d-4f5c-9113-7bbd182cf580", nameEn: "ThermalConductionAndConvection", nameAr: "التوصيل الحراري والحمل الحراري", levelIndices: [3] },
-  { id: "0713dac7-f318-4ec0-8951-f299308cc535", nameEn: "ObjectFallingAgainstAir", nameAr: "كيف تؤثر مقاومة الهواء في سقوط الأجسام", levelIndices: [5] },
-  { id: "c75c38d7-3af2-465a-8ed1-28cdf3a074c8", nameEn: "SeriesAndParallelCircuits", nameAr: "دوائر التوالي والتوازي", levelIndices: [3] },
-  { id: "88def1f7-ccf3-4a19-ac1e-e0f4ac13315d", nameEn: "MixturesFiltering", nameAr: "المخاليط وترشيحها", levelIndices: [3] },
-  { id: "7414bb27-bccc-4237-8e72-f5222dcfa7e6", nameEn: "WaterDistillation", nameAr: "تقطير الماء", levelIndices: [3, 5] },
-  { id: "36b6b81c-a481-4635-91f8-2e3cdb66c258", nameEn: "Water Soil and Gravel", nameAr: "تسريب الماء من التربه والحصى", levelIndices: [3] },
-  { id: "38357c25-b635-4f26-8db1-8b5344d8913c", nameEn: "SolarAndLunarEclipses", nameAr: "نموذج الخسوف والكسوف", levelIndices: [3, 5] },
-  { id: "58a6166c-4ebf-4dbd-ad6f-f54d6ded1b9a", nameEn: "MassAndChemicalChanges", nameAr: "هل تتغير الكتلة في التغيرات الكيميائية", levelIndices: [4] },
-  { id: "985d25f7-e7a7-4d96-aed2-a8741e49f199", nameEn: "LightReflection", nameAr: "ما المسار الذي يسلكه الضوء عند انعكاسه؟", levelIndices: [4] },
-  { id: "a5f3b3f0-60ab-410a-a6e5-027b2db50a5b", nameEn: "MeltingIce", nameAr: "ماذا يحدث عندما ينصهر الجليد", levelIndices: [4] },
-  { id: "96761216-cc1f-419b-93a2-40436cfbf801", nameEn: "RainDrops", nameAr: "كيف تتكون قطرات المطر", levelIndices: [4] },
-  { id: "8545015d-864a-469e-8360-7bce6932eb9a", nameEn: "ConeTornado", nameAr: "الإعصار القمعي داخل قنينة", levelIndices: [4] },
-  { id: "55846709-f9e8-4952-9ec1-1cee613c8cac", nameEn: "MetalProperties", nameAr: "خصائص المعادن", levelIndices: [3] },
-  { id: "50e10c0e-13f3-41d9-9ebf-0277bef393e5", nameEn: "MeetingOfAirMasses", nameAr: "ماذا يحدث عند التقاء كتلتين من الهواء", levelIndices: [4] },
-  { id: "80dd1fce-efe4-40a2-a297-4ddf1a5de72f", nameEn: "EnergyChangeDueToGravity", nameAr: "تغير طاقة الجسم بفعل الجاذبية", levelIndices: [4] },
-  { id: "f100f67e-8224-4db0-b2eb-014e90354f41", nameEn: "Energy_Measurement_Experiment", nameAr: "قياس الطاقة المستعملة", levelIndices: [4] },
-  { id: "04bfd850-9412-4439-8b9b-68c6370ebc84", nameEn: "ElectricalConductivity", nameAr: "أقارن بين الفلزات والافلزات من حيث التوصيل الكهربي", levelIndices: [4] },
-  { id: "5e5aa5b2-400b-41a0-94b0-c48c7a771da5", nameEn: "LightRefraction", nameAr: "انكسار الضوء", levelIndices: [4] },
-  { id: "f8b27785-0595-485f-b228-986c3ce8cc58", nameEn: "LightReflection2", nameAr: "انعكاس الضوء", levelIndices: [4] },
-  { id: "a3100e6a-95fb-495b-af88-c931d269002c", nameEn: "Sublimation", nameAr: "التسامي", levelIndices: [5] },
-  { id: "ce60a7fa-560f-4b37-bbd3-a34cda7ed43d", nameEn: "SaturatedSolution", nameAr: "المحلول المشبع", levelIndices: [5] },
-  { id: "49d22631-8177-4166-afe7-355e9c43ed20", nameEn: "FacesOfMoon", nameAr: "ما سبب تغير أوجه القمر؟", levelIndices: [5] },
-];
-
-// Non-classroom experiments (تجارب لاصفيه) from Dart allExperimentsForNonLevels
-export const allExperimentsForNonLevels = [
-  { id: "60944e6a-0e5e-4aef-a510-1d3e88efee3a", nameEn: "SolarSystem", nameAr: "المجموعة الشمسية" },
-  { id: "5a932a40-d62c-4335-8044-1277599c866e", nameEn: "BloodCells", nameAr: "خلايا الدم" },
-  { id: "5c954a8a-1452-4578-b189-ba79a75ab21a", nameEn: "EnglishLetterMatch", nameAr: "الحروف الانجليزية" },
-  { id: "cf9badea-c494-456d-8aac-8d86fd55e950", nameEn: "PaintingAndColoring", nameAr: "الرسم والتلوين" },
-  { id: "70d5b1d6-99bd-4fd7-8164-9aff86259c56", nameEn: "RobotInstallation", nameAr: "تركيب الروبوتات" },
-  { id: "f86791a4-9f70-4f63-969c-217e5718a4ac", nameEn: "ArabicAlphabets", nameAr: "الحروف والاشكال بالعربية" },
-];
-
-function toExperimentOption(exp: { id: string; nameEn: string; nameAr: string }) {
-  return { value: exp.id, name: exp.nameEn, title: exp.nameEn, icon: defaultExperimentIcon };
-}
-
-export const experimentsByLevel: Record<string, { value: string; name: string; title: string; icon: any }[]> = {
-  fourthPrimary: allExperiments.filter((e) => e.levelIndices.includes(3)).map(toExperimentOption),
-  fifthPrimary: allExperiments.filter((e) => e.levelIndices.includes(4)).map(toExperimentOption),
-  sixthPrimary: allExperiments.filter((e) => e.levelIndices.includes(5)).map(toExperimentOption),
+export type HeadsetExperimentOption = {
+  value: string;
+  name: string;
+  title: string;
+  icon: any;
+  packageName: string;
 };
 
-export const nonClassroomExperimentsOptions = allExperimentsForNonLevels.map(toExperimentOption);
+function headsetExp(
+  id: string,
+  title: string,
+  nameKey: string,
+  icon: any,
+  packageName: string = PACKAGE_SCIENCE_EXPERIMENTS,
+): HeadsetExperimentOption {
+  return { value: id, title, name: nameKey, icon, packageName };
+}
 
-// Flat list of all 34 classroom experiments for backward compatibility
-export const scienceOptions = allExperiments.map(toExperimentOption);
+/** Curriculum (أول ثانوي) — Dart `allExperiments` / `packageName: ScienceExperiments`. */
+export const curriculumSecondaryExperiments: HeadsetExperimentOption[] = [
+  headsetExp("curriculum-labtech", "LabTech", "lab_tech", expIconColor1),
+  headsetExp("curriculum-size-of-mole", "SizeOfMole", "size_of_mole", expIconColor2),
+  headsetExp(
+    "curriculum-properties-of-water",
+    "PropertiesOfWater",
+    "PropertiesOfWater",
+    expIconColor3,
+  ),
+  headsetExp("curriculum-ball-rolling", "BallRolling", "BallRolling", expIconColor4),
+  headsetExp("curriculum-car-position", "CarPosition", "CarPosition", expIconColor5),
+  headsetExp("curriculum-sliding-angle", "SlidingAngle", "SlidingAngle", expIconColor6),
+  headsetExp("curriculum-force-on-train", "ForceOnTrain", "ForceOnTrain", expIconColor7),
+  headsetExp("curriculum-mass-and-volume", "MassAndVolume", "MassAndVolume", expIconColor8),
+  headsetExp("curriculum-density-of-wood", "DensityOfWood", "density_of_wood", expIconColor9),
+  headsetExp(
+    "curriculum-effective-use-bunsen-burner",
+    "EffectiveUseOfBunsenBurner",
+    "effective_use_of_bunsen_burner",
+    expIconColor10,
+  ),
+];
+
+/** Non-classroom — Dart `allExperimentsForNonLevels` / `packageName: PublicExperiments`. */
+export const nonClassroomExperimentsOptions: HeadsetExperimentOption[] = [
+  headsetExp("SolarSystemFirst", "SolarSystemFirst", "SolarSystemFirst", expIconColor, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("BloodCellsFirst", "BloodCellsFirst", "BloodCellsFirst", expIconColor1, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("EnglishLetterMatch", "EnglishLetterMatch", "EnglishLetterMatch", expIconColor2, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("ArabicAlphabets", "ArabicAlphabets", "ArabicAlphabets", expIconColor3, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("RobotInstallation", "RobotInstallation", "RobotInstallation", expIconColor4, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("PCBuild", "PCBuild", "PCBuild", expIconColor5, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("SolarEclips_Journey", "SolarEclips_Journey", "SolarEclips_Journey", expIconColor6, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("LunarEclips_Journey", "LunarEclips_Journey", "LunarEclips_Journey", expIconColor7, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("Painting_2", "Painting_2", "Painting_2", expIconColor8, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("Coloring_2", "Coloring_2", "Coloring_2", expIconColor9, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("ArabicPrepositions", "ArabicPrepositions", "ArabicPrepositions", expIconColor10, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("EnglishPrepositions", "EnglishPrepositions", "EnglishPrepositions", expIconColor, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("Prayer", "Prayer", "Prayer", expIconColor1, PACKAGE_PUBLIC_EXPERIMENTS),
+];
+
+/** Primary chapter keys kept for any stale imports; headset UI uses `firstSecondary`. */
+export const experimentsByLevel: Record<string, HeadsetExperimentOption[]> = {
+  firstSecondary: curriculumSecondaryExperiments,
+  fourthPrimary: curriculumSecondaryExperiments,
+  fifthPrimary: curriculumSecondaryExperiments,
+  sixthPrimary: curriculumSecondaryExperiments,
+};
+
+export const scienceOptions: HeadsetExperimentOption[] = [
+  ...curriculumSecondaryExperiments,
+  ...nonClassroomExperimentsOptions,
+];
+
+const nonCurriculumExperimentIdSet = new Set(
+  nonClassroomExperimentsOptions.map((o) => o.value),
+);
+
+/** Public / non-classroom experiments — not part of the science curriculum track. */
+export function isNonCurriculumExperiment(
+  exprimentId: string,
+  exprimentName?: string,
+): boolean {
+  if (nonCurriculumExperimentIdSet.has(exprimentId)) return true;
+  if (exprimentName && nonCurriculumExperimentIdSet.has(exprimentName)) {
+    return true;
+  }
+  return nonClassroomExperimentsOptions.some(
+    (o) =>
+      o.title === exprimentName ||
+      o.title === exprimentId ||
+      o.name === exprimentName,
+  );
+}
+
+type ExperimentTranslationFn = (key: string) => string;
+
+/**
+ * Localized experiment title: try API name and id, then headset registry keys (`name` / `title`).
+ */
+export function translateExperimentDisplayName(
+  exprimentId: string,
+  exprimentName: string,
+  getTranslation: ExperimentTranslationFn,
+): string {
+  const registryOption = scienceOptions.find(
+    (o) =>
+      o.value === exprimentId ||
+      o.value === exprimentName ||
+      o.title === exprimentName ||
+      o.name === exprimentName,
+  );
+
+  const keysToTry = [
+    exprimentName,
+    exprimentId,
+    registryOption?.name,
+    registryOption?.title,
+  ].filter((k): k is string => Boolean(k));
+
+  for (const key of keysToTry) {
+    const translated = getTranslation(key);
+    if (translated !== key) return translated;
+  }
+
+  return exprimentName || exprimentId;
+}
+
+type ExperimentIdLookup = Pick<HeadsetExperimentOption, "value" | "title" | "name">;
+
+function matchesExperimentRegistry(
+  exprimentId: string,
+  exprimentName: string | undefined,
+  options: readonly ExperimentIdLookup[],
+): boolean {
+  return options.some(
+    (o) =>
+      o.value === exprimentId ||
+      o.value === exprimentName ||
+      o.title === exprimentId ||
+      o.title === exprimentName ||
+      o.name === exprimentId ||
+      o.name === exprimentName,
+  );
+}
+
+/** High-level bucket from `expermients.ts` lists (curriculum VR, public apps, chemistry/physics UUIDs). */
+export type ExperimentKind =
+  | "curriculum"
+  | "non_curriculum"
+  | "chemistry"
+  | "physics"
+  | "unknown";
+
+export function getExperimentKind(
+  exprimentId: string,
+  exprimentName?: string,
+): ExperimentKind {
+  if (isNonCurriculumExperiment(exprimentId, exprimentName)) {
+    return "non_curriculum";
+  }
+  if (matchesExperimentRegistry(exprimentId, exprimentName, curriculumSecondaryExperiments)) {
+    return "curriculum";
+  }
+  if (matchesExperimentRegistry(exprimentId, exprimentName, physicsOptions)) {
+    return "physics";
+  }
+  if (matchesExperimentRegistry(exprimentId, exprimentName, chemistryOptions)) {
+    return "chemistry";
+  }
+  return "unknown";
+}
 
 // export const scienceOptions = [
 //   {

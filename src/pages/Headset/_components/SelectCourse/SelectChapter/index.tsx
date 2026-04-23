@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Select from "react-select";
 import { useThemeStore } from "@/stores/ThemeStore.ts";
 import CustomStyle from "../CustomStyle.tsx";
@@ -31,7 +31,7 @@ const DropdownIndicator = ({ selectedOption }: { selectedOption: any }) => (
 
 const SelectChapter = (props) => {
   const { dark } = useThemeStore();
-  const { language, getTranslation } = useTranslationStore();
+  const { getTranslation } = useTranslationStore();
   const [selectedOption, setSelectedOption] = useState(props.SelectedChapter);
 
   const handleChange = (selectedOption) => {

@@ -1,5 +1,5 @@
 import {
-  experimentsByLevel,
+  curriculumSecondaryExperiments,
   nonClassroomExperimentsOptions,
 } from "../../../../data/expermients";
 
@@ -8,20 +8,10 @@ const options = {
     name: "curriculum",
     value: "curriculum",
     chapters: {
-      fourthPrimary: {
-        name: "fourth_primary",
-        value: "fourthPrimary",
-        expermients: experimentsByLevel.fourthPrimary,
-      },
-      fifthPrimary: {
-        name: "fifth_primary",
-        value: "fifthPrimary",
-        expermients: experimentsByLevel.fifthPrimary,
-      },
-      sixthPrimary: {
-        name: "sixth_primary",
-        value: "sixthPrimary",
-        expermients: experimentsByLevel.sixthPrimary,
+      firstSecondary: {
+        name: "first_secondary",
+        value: "firstSecondary",
+        expermients: curriculumSecondaryExperiments,
       },
     },
   },
@@ -36,36 +26,6 @@ const options = {
       },
     },
   },
-  // Chemistry: {
-  //   icon: Chemistry,
-  //   name: 'chemistry',
-  //   value : "chemistry",
-  //   chapters : {
-  //       first : {
-  //         icon : Chemistry,
-  //         name : 'chemistry 1',
-  //         value : "first",
-  //         expermients :  [
-  //           ...chemistryOptions
-  //         ],
-  //       }
-  //   }
-  // },
-  // Physics: {
-  //   icon: Physics,
-  //   name: 'physics',
-  //   value : "physics",
-  //   chapters : {
-  //     first : {
-  //       icon : Physics,
-  //       name : 'physics 1',
-  //       value : "first",
-  //       expermients : [
-  //         ...physicsOptions
-  //     ],
-  //     }
-  //   }
-  // },
 };
 
 export default options;
