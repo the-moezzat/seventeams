@@ -27,17 +27,20 @@ import MassAndVolume from "@/assets/SelectCourse/SelectExpriment/Physics/MassAnd
 import ForceOnTrain from "@/assets/SelectCourse/SelectExpriment/Physics/ForceOnTrain.svg";
 import SlidingAngle from "@/assets/SelectCourse/SelectExpriment/Physics/SlidingAngle.svg";
 import Electroplating from "@/assets/SelectCourse/SelectExpriment/Physics/Electroplating.svg";
-import expIconColor from "@/assets/experiment-icons/color.png";
-import expIconColor1 from "@/assets/experiment-icons/color-1.png";
-import expIconColor2 from "@/assets/experiment-icons/color-2.png";
-import expIconColor3 from "@/assets/experiment-icons/color-3.png";
-import expIconColor4 from "@/assets/experiment-icons/color-4.png";
-import expIconColor5 from "@/assets/experiment-icons/color-5.png";
-import expIconColor6 from "@/assets/experiment-icons/color-6.png";
-import expIconColor7 from "@/assets/experiment-icons/color-7.png";
-import expIconColor8 from "@/assets/experiment-icons/color-8.png";
-import expIconColor9 from "@/assets/experiment-icons/color-9.png";
-import expIconColor10 from "@/assets/experiment-icons/color-10.png";
+/** Named headset icons — filenames match experiment concepts. */
+import expIconLabTools from "@/assets/experiment-icons/lab-tools.png";
+import expIconMole from "@/assets/experiment-icons/mole.png";
+import expIconWater from "@/assets/experiment-icons/water.png";
+import expIconBallRolling from "@/assets/experiment-icons/ball-rolling.png";
+import expIconCarPosition from "@/assets/experiment-icons/car-position.png";
+import expIconSlopeMovement from "@/assets/experiment-icons/slope-movement.png";
+import expIconTrainPower from "@/assets/experiment-icons/train-power.png";
+import expIconMassSize from "@/assets/experiment-icons/mass-size.png";
+import expIconWoodDensity from "@/assets/experiment-icons/wood-density.png";
+import expIconBunsenBurner from "@/assets/experiment-icons/bensin.png";
+import expIconPrayer from "@/assets/experiment-icons/prayer.png";
+/** Public VR apps without a dedicated icon yet — reuse a neutral label. */
+const expIconPublicAppDefault = expIconLabTools;
 
 export const chemistryOptions = [
   {
@@ -237,43 +240,43 @@ function headsetExp(
 
 /** Curriculum (أول ثانوي) — Dart `allExperiments` / `packageName: ScienceExperiments`. */
 export const curriculumSecondaryExperiments: HeadsetExperimentOption[] = [
-  headsetExp("curriculum-labtech", "LabTech", "lab_tech", expIconColor1),
-  headsetExp("curriculum-size-of-mole", "SizeOfMole", "size_of_mole", expIconColor2),
+  headsetExp("curriculum-labtech", "LabTech", "lab_tech", expIconLabTools),
+  headsetExp("curriculum-size-of-mole", "SizeOfMole", "size_of_mole", expIconMole),
   headsetExp(
     "curriculum-properties-of-water",
     "PropertiesOfWater",
     "PropertiesOfWater",
-    expIconColor3,
+    expIconWater,
   ),
-  headsetExp("curriculum-ball-rolling", "BallRolling", "BallRolling", expIconColor4),
-  headsetExp("curriculum-car-position", "CarPosition", "CarPosition", expIconColor5),
-  headsetExp("curriculum-sliding-angle", "SlidingAngle", "SlidingAngle", expIconColor6),
-  headsetExp("curriculum-force-on-train", "ForceOnTrain", "ForceOnTrain", expIconColor7),
-  headsetExp("curriculum-mass-and-volume", "MassAndVolume", "MassAndVolume", expIconColor8),
-  headsetExp("curriculum-density-of-wood", "DensityOfWood", "density_of_wood", expIconColor9),
+  headsetExp("curriculum-ball-rolling", "BallRolling", "BallRolling", expIconBallRolling),
+  headsetExp("curriculum-car-position", "CarPosition", "CarPosition", expIconCarPosition),
+  headsetExp("curriculum-sliding-angle", "SlidingAngle", "SlidingAngle", expIconSlopeMovement),
+  headsetExp("curriculum-force-on-train", "ForceOnTrain", "ForceOnTrain", expIconTrainPower),
+  headsetExp("curriculum-mass-and-volume", "MassAndVolume", "MassAndVolume", expIconMassSize),
+  headsetExp("curriculum-density-of-wood", "DensityOfWood", "density_of_wood", expIconWoodDensity),
   headsetExp(
     "curriculum-effective-use-bunsen-burner",
     "EffectiveUseOfBunsenBurner",
     "effective_use_of_bunsen_burner",
-    expIconColor10,
+    expIconBunsenBurner,
   ),
 ];
 
 /** Non-classroom — Dart `allExperimentsForNonLevels` / `packageName: PublicExperiments`. */
 export const nonClassroomExperimentsOptions: HeadsetExperimentOption[] = [
-  headsetExp("SolarSystemFirst", "SolarSystemFirst", "SolarSystemFirst", expIconColor, PACKAGE_PUBLIC_EXPERIMENTS),
-  headsetExp("BloodCellsFirst", "BloodCellsFirst", "BloodCellsFirst", expIconColor1, PACKAGE_PUBLIC_EXPERIMENTS),
-  headsetExp("EnglishLetterMatch", "EnglishLetterMatch", "EnglishLetterMatch", expIconColor2, PACKAGE_PUBLIC_EXPERIMENTS),
-  headsetExp("ArabicAlphabets", "ArabicAlphabets", "ArabicAlphabets", expIconColor3, PACKAGE_PUBLIC_EXPERIMENTS),
-  headsetExp("RobotInstallation", "RobotInstallation", "RobotInstallation", expIconColor4, PACKAGE_PUBLIC_EXPERIMENTS),
-  headsetExp("PCBuild", "PCBuild", "PCBuild", expIconColor5, PACKAGE_PUBLIC_EXPERIMENTS),
-  headsetExp("SolarEclips_Journey", "SolarEclips_Journey", "SolarEclips_Journey", expIconColor6, PACKAGE_PUBLIC_EXPERIMENTS),
-  headsetExp("LunarEclips_Journey", "LunarEclips_Journey", "LunarEclips_Journey", expIconColor7, PACKAGE_PUBLIC_EXPERIMENTS),
-  headsetExp("Painting_2", "Painting_2", "Painting_2", expIconColor8, PACKAGE_PUBLIC_EXPERIMENTS),
-  headsetExp("Coloring_2", "Coloring_2", "Coloring_2", expIconColor9, PACKAGE_PUBLIC_EXPERIMENTS),
-  headsetExp("ArabicPrepositions", "ArabicPrepositions", "ArabicPrepositions", expIconColor10, PACKAGE_PUBLIC_EXPERIMENTS),
-  headsetExp("EnglishPrepositions", "EnglishPrepositions", "EnglishPrepositions", expIconColor, PACKAGE_PUBLIC_EXPERIMENTS),
-  headsetExp("Prayer", "Prayer", "Prayer", expIconColor1, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("SolarSystemFirst", "SolarSystemFirst", "SolarSystemFirst", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("BloodCellsFirst", "BloodCellsFirst", "BloodCellsFirst", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("EnglishLetterMatch", "EnglishLetterMatch", "EnglishLetterMatch", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("ArabicAlphabets", "ArabicAlphabets", "ArabicAlphabets", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("RobotInstallation", "RobotInstallation", "RobotInstallation", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("PCBuild", "PCBuild", "PCBuild", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("SolarEclips_Journey", "SolarEclips_Journey", "SolarEclips_Journey", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("LunarEclips_Journey", "LunarEclips_Journey", "LunarEclips_Journey", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("Painting_2", "Painting_2", "Painting_2", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("Coloring_2", "Coloring_2", "Coloring_2", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("ArabicPrepositions", "ArabicPrepositions", "ArabicPrepositions", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("EnglishPrepositions", "EnglishPrepositions", "EnglishPrepositions", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("Prayer", "Prayer", "Prayer", expIconPrayer, PACKAGE_PUBLIC_EXPERIMENTS),
 ];
 
 /** Primary chapter keys kept for any stale imports; headset UI uses `firstSecondary`. */
