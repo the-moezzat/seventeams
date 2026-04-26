@@ -29,7 +29,7 @@ const CardItem = ({title, icon, description}: CardItemProps) => {
     <div className=' w-[240px] h-[135px] rounded-lg p-3 text-white relative'
         style={{
             backgroundImage: 
-            icon === 'user' ? "linear-gradient(258deg, #3ABD4C  -0.65%, rgba(58, 189, 76, 0.48)  96.47%)" :
+            icon === 'user' ? "linear-gradient(258deg, #4F29B5  -0.65%, rgba(79, 41, 181, 0.48)  96.47%)" :
             icon === 'activeUser' ? "linear-gradient(258deg, #35DAF1 -0.65%, #06BBD3 96.47%)" :
             icon === 'clock' ? " linear-gradient(258deg, #60A8F3 -0.65%, #1E7FEE 96.47%)" :
             icon === 'certificate' && "linear-gradient(258deg, #FDA970 -0.65%, #F98535 96.47%)" 

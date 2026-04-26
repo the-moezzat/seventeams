@@ -20,12 +20,12 @@ type StatCardProps = {
 };
 
 const gradients: Record<StatCardVariant, string> = {
-  students: "linear-gradient(135deg, #3ABD4C 0%, rgba(58, 189, 76, 0.7) 100%)",
+  students: "linear-gradient(135deg, #4F29B5 0%, rgba(79, 41, 181, 0.7) 100%)",
   active: "linear-gradient(135deg, #35DAF1 0%, #06BBD3 100%)",
   experiments: "linear-gradient(135deg, #60A8F3 0%, #1E7FEE 100%)",
   progress: "linear-gradient(135deg, #A855F7 0%, #8B5CF6 100%)",
   time: "linear-gradient(135deg, #FDA970 0%, #F98535 100%)",
-  certificates: "linear-gradient(135deg, #50D766 0%, #10B981 100%)",
+  certificates: "linear-gradient(135deg, #4F29B5 0%, #6D28D9 100%)",
 };
 
 const StatCard = ({

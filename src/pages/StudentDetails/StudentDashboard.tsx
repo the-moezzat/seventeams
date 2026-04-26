@@ -202,8 +202,8 @@ const ProgressRing = ({
               x2="100%"
               y2="0%"
             >
-              <stop offset="0%" stopColor="#3ABD4C" />
-              <stop offset="100%" stopColor="#10B981" />
+              <stop offset="0%" stopColor="#4F29B5" />
+              <stop offset="100%" stopColor="#6D28D9" />
             </linearGradient>
           </defs>
         </svg>

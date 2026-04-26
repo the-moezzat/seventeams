@@ -40,7 +40,7 @@ type DashboardLineChartProps = {
 };
 
 const colorPresets = {
-  green: { border: "#50D766", fill: "rgba(80, 215, 102, 0.2)" },
+  green: { border: "#4F29B5", fill: "rgba(79, 41, 181, 0.2)" },
   blue: { border: "#1E7FEE", fill: "rgba(30, 127, 238, 0.2)" },
   cyan: { border: "#06BBD3", fill: "rgba(6, 187, 211, 0.2)" },
   orange: { border: "#F98535", fill: "rgba(249, 133, 53, 0.2)" },

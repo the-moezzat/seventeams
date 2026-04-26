@@ -31,7 +31,7 @@ import {
   SelectedSchoolIcon,
   SchoolIcon,
 } from "../../assets/SideBar/Open";
-import Logo from "../../assets/logo_small.png";
+import Logo from "../../assets/tuwaiq-symbol.svg";
 
 // Organisation icon - using settings icon as fallback
 const OrganisationIcon = Settings;
@@ -45,8 +45,9 @@ const CollapseIcon = ({ isCollapsed }: { isCollapsed: boolean }) => (
     viewBox="0 0 24 24"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className={`transition-transform duration-300 ${isCollapsed ? "rotate-180" : ""
-      }`}
+    className={`transition-transform duration-300 ${
+      isCollapsed ? "rotate-180" : ""
+    }`}
   >
     <path
       d="M15 19L8 12L15 5"
@@ -62,7 +63,12 @@ const CollapseIcon = ({ isCollapsed }: { isCollapsed: boolean }) => (
 const MiniLogo = () => (
   <div className="w-10 h-10 rounded-sm  flex items-center justify-center ">
     {/* <span className="text-white font-bold text-lg">7</span> */}
-    <img src={Logo} width={25} height={25} className="rounded-sm transition-all duration-300" />
+    <img
+      src={Logo}
+      width={25}
+      height={25}
+      className="rounded-sm transition-all duration-300"
+    />
   </div>
 );
 
@@ -107,8 +113,9 @@ const Tooltip = ({
             style={{
               top: position.top,
               left: position.left,
-              transform: `translateY(-50%)${language === "ar" ? " translateX(-100%)" : ""
-                }`,
+              transform: `translateY(-50%)${
+                language === "ar" ? " translateX(-100%)" : ""
+              }`,
             }}
           >
             <div className="relative">
@@ -123,7 +130,7 @@ const Tooltip = ({
               </div>
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </div>
   );
@@ -132,7 +139,13 @@ const Tooltip = ({
 const SideBar = () => {
   const { dark } = useThemeStore();
   const [active, setActive] = useState("/headsets");
-  const { isCollapsed, toggleCollapsed, isMobile, isMobileOpen, setMobileOpen } = useSidebarStore();
+  const {
+    isCollapsed,
+    toggleCollapsed,
+    isMobile,
+    isMobileOpen,
+    setMobileOpen,
+  } = useSidebarStore();
   const navigate = useNavigate();
   const location = useLocation();
   const { language, getTranslation } = useTranslationStore();
@@ -165,7 +178,7 @@ const SideBar = () => {
     key: string,
     icon: { selected: string; default: string | React.ReactNode },
     text: string,
-    route: string
+    route: string,
   ) => {
     if (!hasAccess(key)) return null;
 
@@ -180,9 +193,10 @@ const SideBar = () => {
             group relative w-full flex items-center py-3 rounded-xl
             transition-all duration-300 ease-out
             ${language === "ar" ? "flex-row" : "flex-row"}
-            ${active
-              ? "bg-gradient-to-r from-primary/20 to-primary/5 dark:text-gray-400 text-gray-600 shadow-sm"
-              : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white"
+            ${
+              active
+                ? "bg-gradient-to-r from-primary/20 to-primary/5 dark:text-gray-400 text-gray-600 shadow-sm"
+                : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white"
             }
             ${isCollapsed && !isMobile ? "justify-center px-0" : "px-4 gap-x-4"}
           `}
@@ -236,9 +250,10 @@ const SideBar = () => {
             group relative w-full flex items-center py-3 rounded-xl
             transition-all duration-300 ease-out
             ${language === "ar" ? "flex-row" : "flex-row"}
-            ${active
-              ? "bg-gradient-to-r from-primary/20 to-primary/5 dark:text-gray-400 text-gray-600 shadow-sm"
-              : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white"
+            ${
+              active
+                ? "bg-gradient-to-r from-primary/20 to-primary/5 dark:text-gray-400 text-gray-600 shadow-sm"
+                : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white"
             }
             ${isCollapsed && !isMobile ? "justify-center px-0" : "px-4 gap-x-4"}
           `}
@@ -294,7 +309,11 @@ const SideBar = () => {
 
   // Determine if sidebar should be visible
   const isVisible = isMobile ? isMobileOpen : true;
-  const sidebarWidth = isMobile ? "w-[280px]" : (isCollapsed ? "w-[80px]" : "w-[240px]");
+  const sidebarWidth = isMobile
+    ? "w-[280px]"
+    : isCollapsed
+      ? "w-[80px]"
+      : "w-[240px]";
 
   return (
     <div
@@ -302,7 +321,7 @@ const SideBar = () => {
         fixed h-screen z-50
         transition-all duration-300 ease-out
         ${sidebarWidth}
-        ${isMobile ? (isMobileOpen ? "translate-x-0" : (language === "ar" ? "translate-x-full" : "-translate-x-full")) : ""}
+        ${isMobile ? (isMobileOpen ? "translate-x-0" : language === "ar" ? "translate-x-full" : "-translate-x-full") : ""}
         ${language === "ar" ? "right-0" : "left-0"}
       `}
     >
@@ -353,7 +372,16 @@ const SideBar = () => {
                 transition-all duration-300
               `}
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M18 6L6 18M6 6l12 12" />
               </svg>
             </button>
@@ -361,7 +389,8 @@ const SideBar = () => {
             <button
               onClick={toggleCollapsed}
               className={`
-                absolute ${language === "ar" ? "-left-3" : "-right-3"
+                absolute ${
+                  language === "ar" ? "-left-3" : "-right-3"
                 } top-1/2 -translate-y-1/2
                 w-6 h-6 rounded-full
                 bg-white dark:bg-gray-800
@@ -394,7 +423,7 @@ const SideBar = () => {
               "isDevicesAccess",
               { selected: SelectedHeadset, default: Headset },
               "sidebar-headset",
-              "headsets"
+              "headsets",
             )}
             {/* {renderNavItem(
               "isCoursesAccess",
@@ -407,14 +436,14 @@ const SideBar = () => {
               "isSchoolAccess",
               { selected: SelectedSchoolIcon, default: SchoolIcon },
               "sidebar-schools",
-              "schools"
+              "schools",
             )}
 
             {renderNavItem(
               "isStudentsAccess",
               { selected: SelectedStudents, default: Students },
               "sidebar-students",
-              "students"
+              "students",
             )}
 
             {/* {renderNavItem(
@@ -460,7 +489,7 @@ const SideBar = () => {
               "isCertificatesAccess",
               { selected: SelectedCertificates, default: Certificates },
               "sidebar-certificates",
-              "certificates"
+              "certificates",
             )}
             {/* {renderNavItem(
               "isDashboardAccess",
@@ -472,13 +501,13 @@ const SideBar = () => {
               "isLogsAccess",
               { selected: SelectedLogs, default: Logs },
               "sidebar-logs",
-              "logs"
+              "logs",
             )}
             {renderNavItem(
               "isRolesAccess",
               { selected: SelectedSettings, default: Settings },
               "sidebar-settings",
-              "settings"
+              "settings",
             )}
           </nav>
         ) : (
@@ -504,21 +533,21 @@ const SideBar = () => {
         }
 
         .sidebar-scroll::-webkit-scrollbar-thumb {
-          background: linear-gradient(180deg, #50D766 0%, #3ABD4C 100%);
+          background: linear-gradient(180deg, #4F29B5 0%, #3D1A7A 100%);
           border-radius: 10px;
           border: 2px solid transparent;
           background-clip: padding-box;
         }
 
         .sidebar-scroll::-webkit-scrollbar-thumb:hover {
-          background: linear-gradient(180deg, #5ee974 0%, #50D766 100%);
+          background: linear-gradient(180deg, #A78BFA 0%, #4F29B5 100%);
           background-clip: padding-box;
         }
 
         /* Firefox */
         .sidebar-scroll {
           scrollbar-width: thin;
-          scrollbar-color: #50D766 transparent;
+          scrollbar-color: #4F29B5 transparent;
         }
 
         @keyframes tooltip-in {
