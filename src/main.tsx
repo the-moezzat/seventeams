@@ -1,3 +1,4 @@
+import './constants/authStorage'
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.tsx'
@@ -9,13 +10,14 @@ import { BrowserRouter } from 'react-router-dom'
 import { ApolloClient, InMemoryCache, ApolloProvider } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
 import createUploadLink from "apollo-upload-client/createUploadLink.mjs";
+import { AUTH_TOKEN_KEY } from "./constants/authStorage";
 
 const httpLink = createUploadLink({
   uri: `${import.meta.env.VITE_API_URL}/graphql`,
 });
 
 const authLink = setContext((_, { headers }) => {
-  const token = localStorage.getItem("sevenTeamAuth");
+  const token = localStorage.getItem(AUTH_TOKEN_KEY);
   return {
     headers: {
       ...headers,

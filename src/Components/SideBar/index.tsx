@@ -62,7 +62,6 @@ const CollapseIcon = ({ isCollapsed }: { isCollapsed: boolean }) => (
 // Mini logo for collapsed state
 const MiniLogo = () => (
   <div className="w-10 h-10 rounded-sm  flex items-center justify-center ">
-    {/* <span className="text-white font-bold text-lg">7</span> */}
     <img
       src={Logo}
       width={25}

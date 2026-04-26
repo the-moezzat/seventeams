@@ -5,6 +5,8 @@
  * Permissions are stored in localStorage after login.
  */
 
+import { AUTH_TOKEN_KEY } from "@/constants/authStorage";
+
 export type Permission =
   | 'superadmin'
   | 'list_org'
@@ -132,14 +134,15 @@ export const getCurrentRole = (): string => {
  * Check if user is authenticated
  */
 export const isAuthenticated = (): boolean => {
-  return !!localStorage.getItem('sevenTeamAuth');
+  return !!localStorage.getItem(AUTH_TOKEN_KEY);
 };
 
 /**
  * Clear all auth-related items from localStorage
  */
 export const clearAuthData = (): void => {
-  localStorage.removeItem('sevenTeamAuth');
+  localStorage.removeItem(AUTH_TOKEN_KEY);
+  localStorage.removeItem("sevenTeamAuth");
   localStorage.removeItem('isAdmin');
   localStorage.removeItem('roleName');
   localStorage.removeItem('isDevicesAccess');

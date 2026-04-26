@@ -504,7 +504,7 @@
   "forgotPassword": "Forgot your password?",
   "loginButton": "Login",
   "needHelp": "Need help?",
-  "websiteLink": "www.7teamstech.com",
+  "loginDevelopedBy": "Developed by 7teams",
   "errorInvalidPassword": "Invalid password",
   "errorInvalidEmail": "Invalid email",
   "errorGeneric": "Something went wrong",

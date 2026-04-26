@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { AUTH_TOKEN_KEY } from "@/constants/authStorage";
 import { Permission, hasPermission, hasAnyPermission, clearAuthData } from "@/utils/permissions";
 
 type State = {
@@ -11,11 +12,11 @@ type State = {
 };
 
 const useAuthStore = create<State>((set, get) => ({
-  token: localStorage.getItem("sevenTeamAuth") || '',
-  isAuthenticated: !!localStorage.getItem("sevenTeamAuth"),
+  token: localStorage.getItem(AUTH_TOKEN_KEY) || "",
+  isAuthenticated: !!localStorage.getItem(AUTH_TOKEN_KEY),
   
   setToken: (token) => {
-    localStorage.setItem("sevenTeamAuth", token);
+    localStorage.setItem(AUTH_TOKEN_KEY, token);
     set({ token, isAuthenticated: !!token });
   },
   

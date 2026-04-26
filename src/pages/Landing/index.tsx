@@ -1,11 +1,12 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { AUTH_TOKEN_KEY } from "@/constants/authStorage";
 
 const Landing = () => {
   const navigate = useNavigate();
   
   useEffect(() => {
-    const token = localStorage.getItem("sevenTeamAuth");
+    const token = localStorage.getItem(AUTH_TOKEN_KEY);
     if (token) {
       // User is authenticated, go to headsets
       navigate('/headsets');
