@@ -105,7 +105,7 @@ const HeadsetCard = ({
   };
 
   const updateStudentPing = () => {
-    const deviceQuery = ref(db, `/TuwaiqAcademyDevices/${device.macAddress}`);
+    const deviceQuery = ref(db, `/MarketingDevices/${device.macAddress}`);
     set(deviceQuery, { ...device, StudentPing: false });
   };
 
@@ -126,8 +126,8 @@ const HeadsetCard = ({
                 ? idx === 0
                   ? "bg-red-400"
                   : idx === 1
-                  ? "bg-yellow-400"
-                  : "bg-primary"
+                    ? "bg-yellow-400"
+                    : "bg-primary"
                 : "bg-gray-200 dark:bg-gray-600"
             }
           `}

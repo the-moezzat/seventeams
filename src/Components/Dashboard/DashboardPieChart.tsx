@@ -26,7 +26,7 @@ type DashboardPieChartProps = {
 
 // Modern color palette
 const chartColors = [
-  "#4F29B5", // Primary
+  "#50D766", // Primary green
   "#1E7FEE", // Blue
   "#06BBD3", // Cyan
   "#F98535", // Orange

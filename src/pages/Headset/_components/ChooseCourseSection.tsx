@@ -1,16 +1,16 @@
-import SelectSubject from './SelectCourse/SelectSubject';
-import SelectChapter from './SelectCourse/SelectChapter';
-import SelectExpirment from './SelectCourse/SelectExpriment';
-import SelectHowToStart from './SelectCourse/SelectHowToOpen';
-import { Button } from '@nextui-org/react';
-import { useState } from 'react';
-import { useMutation } from '@apollo/client';
-import { CREATELOG, GETLOGS } from '@/graphql/LogsQuery';
-import options from './SelectCourse/options';
-import db from '@/config/firebase';
-import { ref, update } from 'firebase/database';
-import useTranslationStore from '@/stores/LanguageStore';
-import { PACKAGE_SCIENCE_EXPERIMENTS } from '@/data/expermients';
+import SelectSubject from "./SelectCourse/SelectSubject";
+import SelectChapter from "./SelectCourse/SelectChapter";
+import SelectExpirment from "./SelectCourse/SelectExpriment";
+import SelectHowToStart from "./SelectCourse/SelectHowToOpen";
+import { Button } from "@nextui-org/react";
+import { useState } from "react";
+import { useMutation } from "@apollo/client";
+import { CREATELOG, GETLOGS } from "@/graphql/LogsQuery";
+import options from "./SelectCourse/options";
+import db from "@/config/firebase";
+import { ref, update } from "firebase/database";
+import useTranslationStore from "@/stores/LanguageStore";
+import { PACKAGE_SCIENCE_EXPERIMENTS } from "@/data/expermients";
 
 const NON_CURRICULUM_SUBJECT = "non_curriculum";
 /** VR app mode when user skips “how to start” (non-curriculum flow). */
@@ -21,9 +21,15 @@ type ChooseCourseSectionProps = {
   setSelectedHeadsets: React.Dispatch<any>;
 };
 
-const ChooseCourseSection = ({ selectedHeadsets, setSelectedHeadsets }: ChooseCourseSectionProps) => {
-  const [createLog, { loading: loadingCreateLog, error: errorCreateLog, data: dataCreateLog }] = useMutation(CREATELOG, {
-    refetchQueries: [{ query: GETLOGS }]
+const ChooseCourseSection = ({
+  selectedHeadsets,
+  setSelectedHeadsets,
+}: ChooseCourseSectionProps) => {
+  const [
+    createLog,
+    { loading: loadingCreateLog, error: errorCreateLog, data: dataCreateLog },
+  ] = useMutation(CREATELOG, {
+    refetchQueries: [{ query: GETLOGS }],
   });
   const { language, getTranslation } = useTranslationStore();
 
@@ -39,7 +45,10 @@ const ChooseCourseSection = ({ selectedHeadsets, setSelectedHeadsets }: ChooseCo
         handelStartCourse(headset.macAddress);
         setSelectedHeadsets((prev: any) => {
           const newSelectedHeadsets = [...prev];
-          newSelectedHeadsets[headset.index] = { ...newSelectedHeadsets[headset.index], started: true };
+          newSelectedHeadsets[headset.index] = {
+            ...newSelectedHeadsets[headset.index],
+            started: true,
+          };
           return newSelectedHeadsets;
         });
         setSelectedExpriemnt(null);
@@ -52,7 +61,7 @@ const ChooseCourseSection = ({ selectedHeadsets, setSelectedHeadsets }: ChooseCo
   };
 
   const handelStartCourse = async (macAddress) => {
-    const deviceQuery = ref(db, `/TuwaiqAcademyDevices/${macAddress}`);
+    const deviceQuery = ref(db, `/MarketingDevices/${macAddress}`);
     const startType =
       SelectdSubject === NON_CURRICULUM_SUBJECT
         ? DEFAULT_NON_CURRICULUM_START_TYPE
@@ -60,19 +69,19 @@ const ChooseCourseSection = ({ selectedHeadsets, setSelectedHeadsets }: ChooseCo
     try {
       update(deviceQuery, {
         "Control-App": {
-          "Course": SelectedExpirment.packageName ?? PACKAGE_SCIENCE_EXPERIMENTS,
-          "ExperimentId": SelectedExpirment.value,
-          "ExperimentName": SelectedExpirment.title,
-          "Type": startType,
-          "Command": "Open"
-        }
+          Course: SelectedExpirment.packageName ?? PACKAGE_SCIENCE_EXPERIMENTS,
+          ExperimentId: SelectedExpirment.value,
+          ExperimentName: SelectedExpirment.title,
+          Type: startType,
+          Command: "Open",
+        },
       });
       await createLog({
         variables: {
           data: {
-            action: `Start ${startType} ${SelectedExpirment.title} on device number ${macAddress}`
-          }
-        }
+            action: `Start ${startType} ${SelectedExpirment.title} on device number ${macAddress}`,
+          },
+        },
       });
     } catch (error) {
       console.error("Error fetching data:", error);

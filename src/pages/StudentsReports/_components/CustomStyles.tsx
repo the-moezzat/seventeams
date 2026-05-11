@@ -11,7 +11,7 @@ const CustomStyles = ({selectedOption, dark} : CustomStylesProps) => {
         control: (provided) => ({
           ...provided,
           direction: language === 'ar' ? 'rtl' : 'ltr',
-          backgroundColor: selectedOption? '#4F29B5' :  dark?  '#3A3F47' :  '#444',
+          backgroundColor: selectedOption? '#50D766' :  dark?  '#3A3F47' :  '#444',
           backdropFilter: 'blur(73px)',
           borderRadius: '4px',
           cursor: 'pointer',

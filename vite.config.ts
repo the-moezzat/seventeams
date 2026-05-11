@@ -19,7 +19,7 @@ export default defineConfig({
     // Proxy API to backend in dev to avoid CORS (use VITE_API_URL=/api when using this)
     proxy: {
       "/api": {
-        target: "https://taweeq-api.b-vision.tech",
+        target: "https://f379q2rhnfbworcquz4900cx.7teamstech.com",
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ""),
       },
