@@ -1,6 +1,6 @@
 {
-  "name": "7teams-web",
-  "productName": "7Teams Web",
+  "name": "tuwaiq-web",
+  "productName": "Tuwaiq",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -38,7 +38,6 @@
     "react-select": "^5.8.0",
     "sonner": "^1.2.4",
     "tailwind-merge": "^2.3.0",
-    "xlsx": "^0.18.5",
     "xlsx": "^0.18.5",
     "zustand": "^4.4.7"
   },

@@ -14,6 +14,7 @@ import EyeDarkIcon from "../../assets/login/dark-eye.svg";
 import EyeSlashDarkIcno from "../../assets/login/dark-eye-slash.svg";
 import { useThemeStore } from "../../stores/ThemeStore";
 import useTranslationStore from "@/stores/LanguageStore";
+import { AUTH_TOKEN_KEY } from "@/constants/authStorage";
 
 const LoginPage = () => {
   const { dark } = useThemeStore();
@@ -88,7 +89,7 @@ const LoginPage = () => {
     if (adminData || userData) {
       toast.success(getTranslation("loginSuccess"));
       const token = adminData?.loginAdmin?.token || userData?.loginUser?.token;
-      localStorage.setItem("sevenTeamAuth", token);
+      localStorage.setItem(AUTH_TOKEN_KEY, token);
       localStorage.setItem(
         "name",
         adminData?.loginAdmin?.name || userData?.loginUser?.name
@@ -204,18 +205,9 @@ const LoginPage = () => {
           >
             {getTranslation("loginButton")}
           </Button>
-          <div className="mt-2 w-full flex items-center justify-between">
-            {/* <span className="text-[#3D3C3C] dark:text-white text-xs font-medium underline">
-              {getTranslation("needHelp")}
-            </span> */}
-            <a
-              href="https://www.7teamstech.com"
-              target="_black"
-              className="text-[#3D3C3C] dark:text-white text-xs font-medium underline"
-            >
-              {getTranslation("websiteLink")}
-            </a>
-          </div>
+          <p className="mt-6 w-full text-center text-[10px] text-[#3D3C3C]/70 dark:text-white/50">
+            {getTranslation("loginDevelopedBy")}
+          </p>
         </div>
       </div>
     </div>

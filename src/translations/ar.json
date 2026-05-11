@@ -508,7 +508,7 @@
   "forgotPassword": "هل نسيت كلمة المرور؟",
   "loginButton": "تسجيل الدخول",
   "needHelp": "هل تحتاج مساعدة؟",
-  "websiteLink": "www.7teamstech.com",
+  "loginDevelopedBy": "تطوير: 7teams",
   "errorInvalidPassword": "كلمة المرور غير صحيحة",
   "errorInvalidEmail": "البريد الالكتروني غير صحيح",
   "errorGeneric": "حدث خطأ ما",
