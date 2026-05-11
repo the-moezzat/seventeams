@@ -31,7 +31,7 @@ const HeadsetsSection = ({
   useEffect(() => {
     if (devices && devices?.admin.devices.length > 0) {
       const devicesMap = devices.admin.devices.map(
-        (device) => device.macAddress
+        (device) => device.macAddress,
       );
 
       const devicesWithSelect = devices.admin.devices.map((device, index) => {
@@ -47,7 +47,7 @@ const HeadsetsSection = ({
       // Merge devices from different sources into one list
       const mergedDevices = devicesWithSelect.map((device) => {
         const foundDevice = devicesList.find(
-          (listDevice) => listDevice.macAddress === device.macAddress
+          (listDevice) => listDevice.macAddress === device.macAddress,
         );
         if (foundDevice) {
           return { ...device, ...foundDevice }; // Merge with device info from Firebase
@@ -59,13 +59,13 @@ const HeadsetsSection = ({
 
       devicesMap.forEach((mac) => {
         if (devicesMap[0] === mac) setDevicesCount(0);
-        const deviceQuery = ref(db, `/TuwaiqAcademyDevices/${mac}`);
+        const deviceQuery = ref(db, `/MarketingDevices/${mac}`);
         onValue(deviceQuery, (snapshot) => {
           const deviceInfo = snapshot.val();
 
           // Find the index of the device with the same MAC address in selected headsets
           const indexToUpdate = devices.admin.devices.findIndex(
-            (device) => device.macAddress === mac
+            (device) => device.macAddress === mac,
           );
 
           if (indexToUpdate !== -1) {
@@ -125,18 +125,18 @@ const HeadsetsSection = ({
     >
       {loading || error
         ? Array(12)
-          .fill(0)
-          .map((_, index) => <HeadsetCardSkeleton key={index} />)
+            .fill(0)
+            .map((_, index) => <HeadsetCardSkeleton key={index} />)
         : selectedHeadsets.map((device, index) => (
-          <HeadsetCard
-            key={device.macAddress || index}
-            device={device}
-            index={index}
-            selectedHeadsets={selectedHeadsets[index]}
-            setSelectedHeadsets={setSelectedHeadsets}
-            showConnected={showConnected}
-          />
-        ))}
+            <HeadsetCard
+              key={device.macAddress || index}
+              device={device}
+              index={index}
+              selectedHeadsets={selectedHeadsets[index]}
+              setSelectedHeadsets={setSelectedHeadsets}
+              showConnected={showConnected}
+            />
+          ))}
     </div>
   );
 };
