@@ -2,8 +2,8 @@ import { LOGINADMIN, LOGINUSER } from "../../graphql/login";
 import { useMutation } from "@apollo/client";
 import { useRef, useState, useEffect } from "react";
 import "./style.css";
-import LoginIcon from "../../assets/tuwaiq-logo.svg";
-import LightLoginIcon from "../../assets/tuwaiq-dark.svg";
+import LoginIcon from "../../assets/login/logo.png";
+import LightLoginIcon from "../../assets/login/dark-logo.svg";
 import { Image, Button } from "@nextui-org/react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
@@ -91,7 +91,7 @@ const LoginPage = () => {
       localStorage.setItem("sevenTeamAuth", token);
       localStorage.setItem(
         "name",
-        adminData?.loginAdmin?.name || userData?.loginUser?.name,
+        adminData?.loginAdmin?.name || userData?.loginUser?.name
       );
       localStorage.setItem("email", emailRef.current.value);
       if (adminData) {
@@ -101,6 +101,7 @@ const LoginPage = () => {
         Object.keys(roles).forEach((role) => {
           // localStorage.setItem(`is${role}Access`, roles[role]);
           localStorage.setItem(`${role}`, roles[role]);
+
         });
       }
       navigate("/headsets");
@@ -129,7 +130,7 @@ const LoginPage = () => {
         </Button>
         <div className="flex flex-col w-[276.146px]">
           <div className="flex items-center justify-center">
-            <Image src={dark ? LightLoginIcon : LoginIcon} className="w-36" />
+            <Image src={dark ? LightLoginIcon : LoginIcon} />
           </div>
           <div className="flex flex-col items-center mt-[55px]">
             <div className="email flex flex-col  gap-y-[5px]">
@@ -165,18 +166,16 @@ const LoginPage = () => {
                     src={showPassword ? EyeDarkIcon : EyeSlashDarkIcno}
                     alt=""
                     onClick={() => setShowPassword(!showPassword)}
-                    className={`cursor-pointer w-6 h-6 ${
-                      isIconshowed ? "block" : "hidden"
-                    }`}
+                    className={`cursor-pointer w-6 h-6 ${isIconshowed ? "block" : "hidden"
+                      }`}
                   />
                 ) : (
                   <img
                     src={showPassword ? EyeIcon : EyeSlashIcon}
                     alt=""
                     onClick={() => setShowPassword(!showPassword)}
-                    className={`cursor-pointer ${
-                      isIconshowed ? "block" : "hidden"
-                    }`}
+                    className={`cursor-pointer ${isIconshowed ? "block" : "hidden"
+                      }`}
                   />
                 )}
                 <input

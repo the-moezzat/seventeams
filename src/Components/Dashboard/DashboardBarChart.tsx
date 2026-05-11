@@ -37,7 +37,7 @@ type DashboardBarChartProps = {
 };
 
 const colorPresets = {
-  green: { bg: "rgba(79, 41, 181, 0.8)", hover: "rgba(79, 41, 181, 1)" },
+  green: { bg: "rgba(80, 215, 102, 0.8)", hover: "rgba(80, 215, 102, 1)" },
   blue: { bg: "rgba(30, 127, 238, 0.8)", hover: "rgba(30, 127, 238, 1)" },
   cyan: { bg: "rgba(6, 187, 211, 0.8)", hover: "rgba(6, 187, 211, 1)" },
   orange: { bg: "rgba(249, 133, 53, 0.8)", hover: "rgba(249, 133, 53, 1)" },
@@ -47,7 +47,7 @@ const colorPresets = {
 
 // Generate gradient colors for bars
 const gradientColors = [
-  "rgba(79, 41, 181, 0.8)",
+  "rgba(80, 215, 102, 0.8)",
   "rgba(6, 187, 211, 0.8)",
   "rgba(30, 127, 238, 0.8)",
   "rgba(139, 92, 246, 0.8)",
