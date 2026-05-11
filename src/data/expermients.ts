@@ -29,15 +29,6 @@ import SlidingAngle from "@/assets/SelectCourse/SelectExpriment/Physics/SlidingA
 import Electroplating from "@/assets/SelectCourse/SelectExpriment/Physics/Electroplating.svg";
 /** Named headset icons — filenames match experiment concepts. */
 import expIconLabTools from "@/assets/experiment-icons/lab-tools.png";
-import expIconMole from "@/assets/experiment-icons/mole.png";
-import expIconWater from "@/assets/experiment-icons/water.png";
-import expIconBallRolling from "@/assets/experiment-icons/ball-rolling.png";
-import expIconCarPosition from "@/assets/experiment-icons/car-position.png";
-import expIconSlopeMovement from "@/assets/experiment-icons/slope-movement.png";
-import expIconTrainPower from "@/assets/experiment-icons/train-power.png";
-import expIconMassSize from "@/assets/experiment-icons/mass-size.png";
-import expIconWoodDensity from "@/assets/experiment-icons/wood-density.png";
-import expIconBunsenBurner from "@/assets/experiment-icons/bensin.png";
 import expIconPrayer from "@/assets/experiment-icons/prayer.png";
 /** Public VR apps without a dedicated icon yet — reuse a neutral label. */
 const expIconPublicAppDefault = expIconLabTools;
@@ -238,29 +229,68 @@ function headsetExp(
   return { value: id, title, name: nameKey, icon, packageName };
 }
 
-/** Curriculum (أول ثانوي) — Dart `allExperiments` / `packageName: ScienceExperiments`. */
-export const curriculumSecondaryExperiments: HeadsetExperimentOption[] = [
-  headsetExp("curriculum-labtech", "LabTech", "lab_tech", expIconLabTools),
-  headsetExp("curriculum-size-of-mole", "SizeOfMole", "size_of_mole", expIconMole),
-  headsetExp(
-    "curriculum-properties-of-water",
-    "PropertiesOfWater",
-    "PropertiesOfWater",
-    expIconWater,
-  ),
-  headsetExp("curriculum-ball-rolling", "BallRolling", "BallRolling", expIconBallRolling),
-  headsetExp("curriculum-car-position", "CarPosition", "CarPosition", expIconCarPosition),
-  headsetExp("curriculum-sliding-angle", "SlidingAngle", "SlidingAngle", expIconSlopeMovement),
-  headsetExp("curriculum-force-on-train", "ForceOnTrain", "ForceOnTrain", expIconTrainPower),
-  headsetExp("curriculum-mass-and-volume", "MassAndVolume", "MassAndVolume", expIconMassSize),
-  headsetExp("curriculum-density-of-wood", "DensityOfWood", "density_of_wood", expIconWoodDensity),
-  headsetExp(
-    "curriculum-effective-use-bunsen-burner",
-    "EffectiveUseOfBunsenBurner",
-    "effective_use_of_bunsen_burner",
-    expIconBunsenBurner,
-  ),
+/**
+ * Flutter `ConstantsData.allLevels` indices 3–5 map to رابع / خامس / سادس ابتدائي.
+ * Same experiment rows as `constants.dart` → `allExperiments`.
+ */
+const PRIMARY_EXPERIMENT_DEFINITIONS: ReadonlyArray<{
+  readonly id: string;
+  readonly levels: readonly number[];
+}> = [
+  { id: "ChemicalChanges", levels: [3, 4, 5] },
+  { id: "PhysicalChanges", levels: [3] },
+  { id: "ColloidalAndSuspension", levels: [5] },
+  { id: "MagneticLines", levels: [5] },
+  { id: "MeasuringMassAndVolume", levels: [4] },
+  { id: "Metal_NonMetal", levels: [4] },
+  { id: "ElectroMagnet", levels: [3, 5] },
+  { id: "ForceMotion", levels: [3] },
+  { id: "GlassSpeed", levels: [3] },
+  { id: "InertiaPrimary", levels: [3] },
+  { id: "MagnetEffect", levels: [3] },
+  { id: "Potential and kinetic energy", levels: [4] },
+  { id: "Solubility", levels: [5] },
+  { id: "AcidsAndBases", levels: [5] },
+  { id: "Levers", levels: [4] },
+  { id: "DensityComparison", levels: [3] },
+  { id: "Electricity", levels: [3, 5] },
+  { id: "ThermalConductionAndConvection", levels: [3] },
+  { id: "ObjectFallingAgainstAir", levels: [5] },
+  { id: "SeriesAndParallelCircuits", levels: [3] },
+  { id: "MixturesFiltering", levels: [3] },
+  { id: "WaterDistillation", levels: [3, 5] },
+  { id: "Water Soil and Gravel", levels: [3] },
+  { id: "SolarAndLunarEclipses", levels: [3, 5] },
+  { id: "MassAndChemicalChanges", levels: [4] },
+  { id: "LightReflection", levels: [4] },
+  { id: "MeltingIce", levels: [4] },
+  { id: "RainDrops", levels: [4] },
+  { id: "ConeTornado", levels: [4] },
+  { id: "MetalProperties", levels: [3] },
+  { id: "MeetingOfAirMasses", levels: [4] },
+  { id: "EnergyChangeDueToGravity", levels: [4] },
+  { id: "Energy_Measurement_Experiment", levels: [4] },
+  { id: "ElectricalConductivity", levels: [4] },
+  { id: "LightRefraction", levels: [4] },
+  { id: "LightReflection2", levels: [4] },
+  { id: "Sublimation", levels: [5] },
+  { id: "SaturatedSolution", levels: [5] },
+  { id: "FacesOfMoon", levels: [5] },
 ];
+
+function primaryHeadsetOption(row: { id: string }): HeadsetExperimentOption {
+  return headsetExp(row.id, row.id, row.id, expIconLabTools);
+}
+
+function primaryExperimentsForDartLevel(dartLevelIndex: number): HeadsetExperimentOption[] {
+  return PRIMARY_EXPERIMENT_DEFINITIONS.filter((d) => d.levels.includes(dartLevelIndex)).map(
+    primaryHeadsetOption,
+  );
+}
+
+/** Same ids / English titles / package as Flutter `allExperiments` (`ScienceExperiments`). */
+export const primaryScienceExperiments: HeadsetExperimentOption[] =
+  PRIMARY_EXPERIMENT_DEFINITIONS.map(primaryHeadsetOption);
 
 /** Non-classroom — Dart `allExperimentsForNonLevels` / `packageName: PublicExperiments`. */
 export const nonClassroomExperimentsOptions: HeadsetExperimentOption[] = [
@@ -277,18 +307,17 @@ export const nonClassroomExperimentsOptions: HeadsetExperimentOption[] = [
   headsetExp("ArabicPrepositions", "ArabicPrepositions", "ArabicPrepositions", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
   headsetExp("EnglishPrepositions", "EnglishPrepositions", "EnglishPrepositions", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
   headsetExp("Prayer", "Prayer", "Prayer", expIconPrayer, PACKAGE_PUBLIC_EXPERIMENTS),
+  headsetExp("Ablution", "Ablution", "Ablution", expIconPublicAppDefault, PACKAGE_PUBLIC_EXPERIMENTS),
 ];
 
-/** Primary chapter keys kept for any stale imports; headset UI uses `firstSecondary`. */
 export const experimentsByLevel: Record<string, HeadsetExperimentOption[]> = {
-  firstSecondary: curriculumSecondaryExperiments,
-  fourthPrimary: curriculumSecondaryExperiments,
-  fifthPrimary: curriculumSecondaryExperiments,
-  sixthPrimary: curriculumSecondaryExperiments,
+  fourthPrimary: primaryExperimentsForDartLevel(3),
+  fifthPrimary: primaryExperimentsForDartLevel(4),
+  sixthPrimary: primaryExperimentsForDartLevel(5),
 };
 
 export const scienceOptions: HeadsetExperimentOption[] = [
-  ...curriculumSecondaryExperiments,
+  ...primaryScienceExperiments,
   ...nonClassroomExperimentsOptions,
 ];
 
@@ -379,7 +408,7 @@ export function getExperimentKind(
   if (isNonCurriculumExperiment(exprimentId, exprimentName)) {
     return "non_curriculum";
   }
-  if (matchesExperimentRegistry(exprimentId, exprimentName, curriculumSecondaryExperiments)) {
+  if (matchesExperimentRegistry(exprimentId, exprimentName, primaryScienceExperiments)) {
     return "curriculum";
   }
   if (matchesExperimentRegistry(exprimentId, exprimentName, physicsOptions)) {

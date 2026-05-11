@@ -1,5 +1,5 @@
 import {
-  curriculumSecondaryExperiments,
+  experimentsByLevel,
   nonClassroomExperimentsOptions,
 } from "../../../../data/expermients";
 
@@ -8,10 +8,20 @@ const options = {
     name: "curriculum",
     value: "curriculum",
     chapters: {
-      firstSecondary: {
-        name: "first_secondary",
-        value: "firstSecondary",
-        expermients: curriculumSecondaryExperiments,
+      fourthPrimary: {
+        name: "fourth_primary",
+        value: "fourthPrimary",
+        expermients: experimentsByLevel.fourthPrimary,
+      },
+      fifthPrimary: {
+        name: "fifth_primary",
+        value: "fifthPrimary",
+        expermients: experimentsByLevel.fifthPrimary,
+      },
+      sixthPrimary: {
+        name: "sixth_primary",
+        value: "sixthPrimary",
+        expermients: experimentsByLevel.sixthPrimary,
       },
     },
   },

@@ -1,14 +1,16 @@
-export const AUTH_TOKEN_KEY = "tuwaiqAuth" as const;
-const LEGACY_AUTH_TOKEN_KEY = "sevenTeamAuth" as const;
+export const AUTH_TOKEN_KEY = "7teamsAuth" as const;
+const LEGACY_AUTH_TOKEN_KEYS = ["sevenTeamAuth", "tuwaiqAuth"] as const;
 
-/** One-time move from the old key so existing sessions keep working. */
+/** One-time move from older keys so existing sessions keep working. */
 export function migrateLegacyAuthToken(): void {
-  const legacy = localStorage.getItem(LEGACY_AUTH_TOKEN_KEY);
-  if (!legacy) return;
-  if (!localStorage.getItem(AUTH_TOKEN_KEY)) {
-    localStorage.setItem(AUTH_TOKEN_KEY, legacy);
+  for (const legacyKey of LEGACY_AUTH_TOKEN_KEYS) {
+    const legacy = localStorage.getItem(legacyKey);
+    if (!legacy) continue;
+    if (!localStorage.getItem(AUTH_TOKEN_KEY)) {
+      localStorage.setItem(AUTH_TOKEN_KEY, legacy);
+    }
+    localStorage.removeItem(legacyKey);
   }
-  localStorage.removeItem(LEGACY_AUTH_TOKEN_KEY);
 }
 
 migrateLegacyAuthToken();
